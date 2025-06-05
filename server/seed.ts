@@ -236,9 +236,9 @@ async function seed() {
   ]);
 
   // Update category product counts
-  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, roofMountsCategory.id));
+  await db.update(categories).set({ productCount: 6 }).where(eq(categories.id, roofMountsCategory.id));
   await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, cornerMountsCategory.id));
-  await db.update(categories).set({ productCount: 2 }).where(eq(categories.id, miniMountsCategory.id));
+  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, miniMountsCategory.id));
 
   console.log("Database seeded successfully!");
 }
