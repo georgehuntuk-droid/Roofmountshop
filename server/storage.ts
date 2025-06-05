@@ -525,8 +525,7 @@ export class DatabaseStorage implements IStorage {
 
   async searchProducts(query: string): Promise<Product[]> {
     return await db.select().from(products).where(
-      // Using simple LIKE matching for PostgreSQL
-      sql`${products.name} ILIKE ${'%' + query + '%'} OR ${products.description} ILIKE ${'%' + query + '%'} OR ${products.sku} ILIKE ${'%' + query + '%'}`
+      sql`${products.name} ILIKE ${`%${query}%`} OR ${products.description} ILIKE ${`%${query}%`} OR ${products.sku} ILIKE ${`%${query}%`}`
     );
   }
 
@@ -585,7 +584,7 @@ export class DatabaseStorage implements IStorage {
       // Update quantity
       const [updatedItem] = await db
         .update(cartItems)
-        .set({ quantity: existingItem.quantity + insertCartItem.quantity })
+        .set({ quantity: existingItem.quantity + (insertCartItem.quantity || 1) })
         .where(eq(cartItems.id, existingItem.id))
         .returning();
       return updatedItem;
@@ -610,7 +609,7 @@ export class DatabaseStorage implements IStorage {
 
   async removeFromCart(id: number): Promise<boolean> {
     const result = await db.delete(cartItems).where(eq(cartItems.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   async clearCart(sessionId: string): Promise<void> {
