@@ -14,6 +14,8 @@ import {
   type ProductWithCategory,
   type CartItemWithProduct
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, sql } from "drizzle-orm";
 
 export interface IStorage {
   // Categories
@@ -454,4 +456,177 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  async getCategories(): Promise<Category[]> {
+    return await db.select().from(categories);
+  }
+
+  async getCategoryBySlug(slug: string): Promise<Category | undefined> {
+    const [category] = await db.select().from(categories).where(eq(categories.slug, slug));
+    return category || undefined;
+  }
+
+  async createCategory(insertCategory: InsertCategory): Promise<Category> {
+    const [category] = await db
+      .insert(categories)
+      .values(insertCategory)
+      .returning();
+    return category;
+  }
+
+  async getProducts(): Promise<Product[]> {
+    return await db.select().from(products);
+  }
+
+  async getProductsByCategory(categoryId: number): Promise<Product[]> {
+    return await db.select().from(products).where(eq(products.categoryId, categoryId));
+  }
+
+  async getFeaturedProducts(): Promise<Product[]> {
+    return await db.select().from(products).where(eq(products.featured, true));
+  }
+
+  async getProductBySlug(slug: string): Promise<ProductWithCategory | undefined> {
+    const [result] = await db
+      .select({
+        id: products.id,
+        name: products.name,
+        slug: products.slug,
+        sku: products.sku,
+        description: products.description,
+        price: products.price,
+        categoryId: products.categoryId,
+        loadCapacity: products.loadCapacity,
+        material: products.material,
+        size: products.size,
+        angleRange: products.angleRange,
+        inStock: products.inStock,
+        featured: products.featured,
+        imageUrl: products.imageUrl,
+        category: {
+          id: categories.id,
+          name: categories.name,
+          slug: categories.slug,
+          description: categories.description,
+          productCount: categories.productCount,
+        },
+      })
+      .from(products)
+      .innerJoin(categories, eq(products.categoryId, categories.id))
+      .where(eq(products.slug, slug));
+
+    return result || undefined;
+  }
+
+  async getProductById(id: number): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product || undefined;
+  }
+
+  async searchProducts(query: string): Promise<Product[]> {
+    return await db.select().from(products).where(
+      // Using simple LIKE matching for PostgreSQL
+      sql`${products.name} ILIKE ${'%' + query + '%'} OR ${products.description} ILIKE ${'%' + query + '%'} OR ${products.sku} ILIKE ${'%' + query + '%'}`
+    );
+  }
+
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const [product] = await db
+      .insert(products)
+      .values(insertProduct)
+      .returning();
+    return product;
+  }
+
+  async getCartItems(sessionId: string): Promise<CartItemWithProduct[]> {
+    const items = await db
+      .select({
+        id: cartItems.id,
+        sessionId: cartItems.sessionId,
+        productId: cartItems.productId,
+        quantity: cartItems.quantity,
+        product: {
+          id: products.id,
+          name: products.name,
+          slug: products.slug,
+          sku: products.sku,
+          description: products.description,
+          price: products.price,
+          categoryId: products.categoryId,
+          loadCapacity: products.loadCapacity,
+          material: products.material,
+          size: products.size,
+          angleRange: products.angleRange,
+          inStock: products.inStock,
+          featured: products.featured,
+          imageUrl: products.imageUrl,
+        },
+      })
+      .from(cartItems)
+      .innerJoin(products, eq(cartItems.productId, products.id))
+      .where(eq(cartItems.sessionId, sessionId));
+
+    return items;
+  }
+
+  async addToCart(insertCartItem: InsertCartItem): Promise<CartItem> {
+    // Check if item already exists
+    const [existingItem] = await db
+      .select()
+      .from(cartItems)
+      .where(
+        and(
+          eq(cartItems.sessionId, insertCartItem.sessionId),
+          eq(cartItems.productId, insertCartItem.productId)
+        )
+      );
+
+    if (existingItem) {
+      // Update quantity
+      const [updatedItem] = await db
+        .update(cartItems)
+        .set({ quantity: existingItem.quantity + insertCartItem.quantity })
+        .where(eq(cartItems.id, existingItem.id))
+        .returning();
+      return updatedItem;
+    } else {
+      // Create new item
+      const [cartItem] = await db
+        .insert(cartItems)
+        .values(insertCartItem)
+        .returning();
+      return cartItem;
+    }
+  }
+
+  async updateCartItem(id: number, quantity: number): Promise<CartItem | undefined> {
+    const [updatedItem] = await db
+      .update(cartItems)
+      .set({ quantity })
+      .where(eq(cartItems.id, id))
+      .returning();
+    return updatedItem || undefined;
+  }
+
+  async removeFromCart(id: number): Promise<boolean> {
+    const result = await db.delete(cartItems).where(eq(cartItems.id, id));
+    return result.rowCount > 0;
+  }
+
+  async clearCart(sessionId: string): Promise<void> {
+    await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
+  }
+
+  async createQuoteRequest(insertQuoteRequest: InsertQuoteRequest): Promise<QuoteRequest> {
+    const [quoteRequest] = await db
+      .insert(quoteRequests)
+      .values({
+        ...insertQuoteRequest,
+        createdAt: new Date().toISOString(),
+      })
+      .returning();
+    return quoteRequest;
+  }
+}
+
+export const storage = new DatabaseStorage();
