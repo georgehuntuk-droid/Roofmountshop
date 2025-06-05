@@ -27,91 +27,63 @@ async function seed() {
     description: "Compact mounting systems perfect for space-constrained applications without compromising strength."
   }).returning();
 
-  // Seed roof mount products
+  // Seed roof mount products based on FLA specifications
   await db.insert(products).values([
     {
-      name: "Heavy Duty Roof Mount RHD-150",
-      slug: "heavy-duty-roof-mount-rhd-150",
-      sku: "RHD-150-HD",
-      description: "High-strength aluminum alloy construction with corrosion-resistant coating. Professional grade mounting solution for heavy commercial applications.",
-      price: "129.99",
+      name: "FLA Roof Mount Assembly 1 Corner (3.0M Pole)",
+      slug: "fla-roof-mount-assembly-1-corner-3m",
+      sku: "3/RMA/001-COMPLETE",
+      description: "Professional single corner roof mount assembly with 3 metre 114.3mm heavy duty gantry pole. Complete kit includes frame sections, bracing plates, diagonal supports and all fixings. Designed for permanent rooftop installations requiring single point mounting.",
+      price: "485.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "250kg",
-      material: "Steel Reinforced",
-      size: "200x200mm",
+      loadCapacity: "Heavy duty commercial",
+      material: "Galvanized Steel Frame",
+      size: "Complete Assembly Kit",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Standard Roof Mount SRM-100",
-      slug: "standard-roof-mount-srm-100", 
-      sku: "SRM-100-ST",
-      description: "Reliable aluminum construction perfect for standard rooftop installations. Weather-resistant and durable.",
-      price: "79.99",
+      name: "FLA Roof Mount Assembly 2 Corner (3.0M Pole)",
+      slug: "fla-roof-mount-assembly-2-corner-3m",
+      sku: "36RMA001-COMPLETE", 
+      description: "Heavy duty dual corner roof mount assembly with twin 3 metre 114.3mm gantry poles. Enhanced stability with horizontal and diagonal bracing. Complete professional installation kit with all fixings and roof mate boards.",
+      price: "685.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "150kg",
-      material: "Aluminum Alloy",
-      size: "150x150mm",
+      loadCapacity: "Extra heavy duty",
+      material: "Galvanized Steel Frame",
+      size: "Twin Pole Assembly",
       inStock: true,
-      featured: false,
+      featured: true,
       imageUrl: "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Weather Proof Mount WPM-120",
-      slug: "weather-proof-mount-wpm-120",
-      sku: "WPM-120-WR", 
-      description: "Stainless steel construction designed for extreme weather conditions. Superior corrosion resistance.",
-      price: "159.99",
+      name: "FLA Pallet Mount 1.25M Pole",
+      slug: "fla-pallet-mount-125m",
+      sku: "3/PMA/011-125M",
+      description: "Compact pallet mount system with 1.25 metre pole. Frame channel construction with wire grillage for additional ballast stability. Includes roof mate boards and complete fixing kit. Ideal for smaller installations.",
+      price: "295.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "180kg",
-      material: "Stainless Steel",
-      size: "175x175mm",
+      loadCapacity: "Standard duty",
+      material: "Steel Frame Channels",
+      size: "1.25M Pole Height",
       inStock: true,
       featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Pro Series Roof Mount PSR-200",
-      slug: "pro-series-roof-mount-psr-200",
-      sku: "PSR-200-PRO",
-      description: "Professional grade with integrated safety features and load indicators. Premium choice for critical installations.",
-      price: "149.99",
-      categoryId: roofMountsCategory.id,
-      loadCapacity: "300kg",
-      material: "Reinforced Steel",
-      size: "225x225mm",
-      inStock: true,
-      featured: true,
       imageUrl: "https://images.unsplash.com/photo-1460317442991-0ec209397118?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Adjustable Roof Mount ARM-90",
-      slug: "adjustable-roof-mount-arm-90",
-      sku: "ARM-90-ADJ",
-      description: "Variable angle adjustment from 0° to 45°. Perfect for sloped roof installations.",
-      price: "94.99",
+      name: "FLA Pallet Mount 2.50M Pole",
+      slug: "fla-pallet-mount-250m",
+      sku: "3/PMA/002-250M",
+      description: "Extended height pallet mount with 2.5 metre sectional pole (base + top sections). Enhanced with stay angles for superior stability. Wire grillage ballast system with roof mate board protection.",
+      price: "395.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "120kg",
-      material: "Aluminum",
-      size: "140x140mm",
+      loadCapacity: "Medium duty",
+      material: "Steel Frame with Stay Angles",
+      size: "2.50M Pole Height",
       inStock: true,
-      featured: false,
+      featured: true,
       imageUrl: "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Commercial Roof Mount CRM-180",
-      slug: "commercial-roof-mount-crm-180",
-      sku: "CRM-180-COM",
-      description: "Heavy-duty commercial grade mounting system. Designed for large-scale installations.",
-      price: "189.99",
-      categoryId: roofMountsCategory.id,
-      loadCapacity: "350kg",
-      material: "Galvanized Steel",
-      size: "250x250mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     }
   ]);
 
@@ -175,70 +147,42 @@ async function seed() {
     }
   ]);
 
-  // Seed mini mount products  
+  // Seed mini mount products based on FLA specifications
   await db.insert(products).values([
     {
-      name: "Mini Mount Pro MMP-30",
-      slug: "mini-mount-pro-mmp-30",
-      sku: "MMP-30-PRO",
-      description: "Compact design with maximum holding power in minimal space. Perfect for lightweight applications.",
-      price: "34.99",
+      name: "FLA Mini Mount Assembly (0.48M Pole)",
+      slug: "fla-mini-mount-assembly-048m",
+      sku: "3/MM/048-COMPLETE",
+      description: "Compact mini mount system with 0.48 metre base pole. Features channel side sections with cross channels and angles for secure ballast retention. Complete kit includes roof mate board and all M12 fixings. Perfect for lightweight installations.",
+      price: "145.00",
       categoryId: miniMountsCategory.id,
-      loadCapacity: "25kg",
-      material: "Aluminum Alloy",
-      size: "75x75mm",
+      loadCapacity: "Light duty",
+      material: "Steel Channel Construction",
+      size: "0.48M Pole Height",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Micro Mount Basic MMB-20",
-      slug: "micro-mount-basic-mmb-20",
-      sku: "MMB-20-BS",
-      description: "Ultra-compact mounting solution for space-constrained installations.",
-      price: "19.99",
+      name: "FLA Mini Mount Assembly (0.60M Pole)",
+      slug: "fla-mini-mount-assembly-060m",
+      sku: "3/MM/060-COMPLETE",
+      description: "Extended mini mount with 0.60 metre base pole for increased height. Steel channel frame with cross angles for enhanced stability. Includes paving slab guides and ballast system with roof mate board protection.",
+      price: "165.00",
       categoryId: miniMountsCategory.id,
-      loadCapacity: "15kg",
-      material: "Steel",
-      size: "50x50mm",
+      loadCapacity: "Light-medium duty",
+      material: "Steel Channel with Cross Angles",
+      size: "0.60M Pole Height",
       inStock: true,
       featured: false,
       imageUrl: "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Adjustable Mini Mount AMM-40",
-      slug: "adjustable-mini-mount-amm-40",
-      sku: "AMM-40-ADJ",
-      description: "Mini mount with tilt and rotation adjustment capabilities.",
-      price: "44.99",
-      categoryId: miniMountsCategory.id,
-      loadCapacity: "30kg",
-      material: "Aluminum",
-      size: "100x100mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1460317442991-0ec209397118?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Heavy Mini Mount HMM-50", 
-      slug: "heavy-mini-mount-hmm-50",
-      sku: "HMM-50-HVY",
-      description: "Maximum strength in compact size. Heavy-duty mini mounting solution.",
-      price: "59.99",
-      categoryId: miniMountsCategory.id,
-      loadCapacity: "45kg",
-      material: "Steel Reinforced",
-      size: "125x125mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     }
   ]);
 
   // Update category product counts
-  await db.update(categories).set({ productCount: 6 }).where(eq(categories.id, roofMountsCategory.id));
+  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, roofMountsCategory.id));
   await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, cornerMountsCategory.id));
-  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, miniMountsCategory.id));
+  await db.update(categories).set({ productCount: 2 }).where(eq(categories.id, miniMountsCategory.id));
 
   console.log("Database seeded successfully!");
 }
