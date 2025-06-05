@@ -1,13 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import heroImage from "@assets/image_1749130157937.png";
 
 export default function Hero() {
   return (
     <section className="relative bg-slate-800 text-white">
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-60"
+        className="absolute inset-0 bg-cover bg-center opacity-70"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600')"
+          backgroundImage: `url('${heroImage}')`
         }}
       />
       <div className="relative container mx-auto px-4 py-24">
