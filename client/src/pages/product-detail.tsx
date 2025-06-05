@@ -1,0 +1,217 @@
+import { useParams, useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import CartSidebar from "@/components/cart-sidebar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
+import { useCart } from "@/hooks/use-cart";
+import { useToast } from "@/hooks/use-toast";
+import type { ProductWithCategory } from "@shared/schema";
+
+export default function ProductDetail() {
+  const { slug } = useParams();
+  const [, setLocation] = useLocation();
+  const { addToCart, isAdding } = useCart();
+  const { toast } = useToast();
+
+  const { data: product, isLoading, error } = useQuery<ProductWithCategory>({
+    queryKey: [`/api/products/${slug}`],
+  });
+
+  const handleAddToCart = () => {
+    if (!product) return;
+    
+    addToCart(
+      { productId: product.id, quantity: 1 },
+      {
+        onSuccess: () => {
+          toast({
+            title: "Added to cart",
+            description: `${product.name} has been added to your cart.`,
+          });
+        },
+        onError: () => {
+          toast({
+            title: "Error",
+            description: "Failed to add product to cart. Please try again.",
+            variant: "destructive",
+          });
+        },
+      }
+    );
+  };
+
+  if (isLoading) {
+    return (
+      <>
+        <Header />
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-slate-600">Loading product...</p>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <>
+        <Header />
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-slate-800 mb-4">Product Not Found</h1>
+            <p className="text-slate-600 mb-4">The product you're looking for doesn't exist.</p>
+            <Button onClick={() => setLocation("/products")}>
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Products
+            </Button>
+          </div>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Header />
+      
+      <div className="min-h-screen bg-slate-50">
+        <div className="container mx-auto px-4 py-8">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
+            <button 
+              onClick={() => setLocation("/")}
+              className="hover:text-primary"
+            >
+              Home
+            </button>
+            <span>/</span>
+            <button 
+              onClick={() => setLocation("/products")}
+              className="hover:text-primary"
+            >
+              Products
+            </button>
+            <span>/</span>
+            <button 
+              onClick={() => setLocation(`/products/${product.category.slug}`)}
+              className="hover:text-primary"
+            >
+              {product.category.name}
+            </button>
+            <span>/</span>
+            <span>{product.name}</span>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Product Image */}
+            <div className="space-y-4">
+              <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-sm">
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Product Info */}
+            <div className="space-y-6">
+              <div>
+                <Badge variant="secondary" className="mb-2">
+                  {product.category.name}
+                </Badge>
+                <h1 className="text-3xl font-bold text-slate-800 mb-2">
+                  {product.name}
+                </h1>
+                <p className="text-sm text-slate-500 mb-4">SKU: {product.sku}</p>
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-3xl font-bold text-primary">
+                    £{product.price}
+                  </span>
+                  {product.inStock && (
+                    <div className="flex items-center gap-1 text-green-600">
+                      <CheckCircle className="h-4 w-4" />
+                      <span className="text-sm font-medium">In Stock</span>
+                    </div>
+                  )}
+                </div>
+                <p className="text-slate-700 leading-relaxed">
+                  {product.description}
+                </p>
+              </div>
+
+              <Separator />
+
+              {/* Specifications */}
+              <div>
+                <h3 className="text-lg font-semibold mb-4">Specifications</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  {product.loadCapacity && (
+                    <div>
+                      <span className="text-sm text-slate-600">Load Capacity</span>
+                      <p className="font-medium">{product.loadCapacity}</p>
+                    </div>
+                  )}
+                  {product.material && (
+                    <div>
+                      <span className="text-sm text-slate-600">Material</span>
+                      <p className="font-medium">{product.material}</p>
+                    </div>
+                  )}
+                  {product.size && (
+                    <div>
+                      <span className="text-sm text-slate-600">Size</span>
+                      <p className="font-medium">{product.size}</p>
+                    </div>
+                  )}
+                  {product.angleRange && (
+                    <div>
+                      <span className="text-sm text-slate-600">Angle Range</span>
+                      <p className="font-medium">{product.angleRange}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Add to Cart */}
+              <div className="space-y-4">
+                <Button 
+                  size="lg" 
+                  className="w-full"
+                  onClick={handleAddToCart}
+                  disabled={!product.inStock || isAdding}
+                >
+                  <ShoppingCart className="mr-2 h-4 w-4" />
+                  {isAdding ? "Adding..." : "Add to Cart"}
+                </Button>
+                
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-2 text-sm text-slate-600">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Free shipping on orders over £100</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+      <CartSidebar />
+    </>
+  );
+}
