@@ -58,20 +58,6 @@ async function seed() {
       imageUrl: "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Weather Proof Mount WPM-120",
-      slug: "weather-proof-mount-wpm-120",
-      sku: "WPM-120-WR", 
-      description: "Stainless steel construction designed for extreme weather conditions. Superior corrosion resistance.",
-      price: "159.99",
-      categoryId: roofMountsCategory.id,
-      loadCapacity: "180kg",
-      material: "Stainless Steel",
-      size: "175x175mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
       name: "Pro Series Roof Mount PSR-200",
       slug: "pro-series-roof-mount-psr-200",
       sku: "PSR-200-PRO",
@@ -84,34 +70,6 @@ async function seed() {
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1460317442991-0ec209397118?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Adjustable Roof Mount ARM-90",
-      slug: "adjustable-roof-mount-arm-90",
-      sku: "ARM-90-ADJ",
-      description: "Variable angle adjustment from 0° to 45°. Perfect for sloped roof installations.",
-      price: "94.99",
-      categoryId: roofMountsCategory.id,
-      loadCapacity: "120kg",
-      material: "Aluminum",
-      size: "140x140mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Commercial Roof Mount CRM-180",
-      slug: "commercial-roof-mount-crm-180",
-      sku: "CRM-180-COM",
-      description: "Heavy-duty commercial grade mounting system. Designed for large-scale installations.",
-      price: "189.99",
-      categoryId: roofMountsCategory.id,
-      loadCapacity: "350kg",
-      material: "Galvanized Steel",
-      size: "250x250mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     }
   ]);
 
@@ -158,20 +116,6 @@ async function seed() {
       inStock: true,
       featured: false,
       imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Precision Corner Mount PCM-85",
-      slug: "precision-corner-mount-pcm-85",
-      sku: "PCM-85-PRE",
-      description: "CNC machined precision corner mount for critical applications.",
-      price: "89.99",
-      categoryId: cornerMountsCategory.id,
-      material: "CNC Machined",
-      angleRange: "15°-165°",
-      size: "85x85mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1460317442991-0ec209397118?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     }
   ]);
 
@@ -192,34 +136,6 @@ async function seed() {
       imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Micro Mount Basic MMB-20",
-      slug: "micro-mount-basic-mmb-20",
-      sku: "MMB-20-BS",
-      description: "Ultra-compact mounting solution for space-constrained installations.",
-      price: "19.99",
-      categoryId: miniMountsCategory.id,
-      loadCapacity: "15kg",
-      material: "Steel",
-      size: "50x50mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
-      name: "Adjustable Mini Mount AMM-40",
-      slug: "adjustable-mini-mount-amm-40",
-      sku: "AMM-40-ADJ",
-      description: "Mini mount with tilt and rotation adjustment capabilities.",
-      price: "44.99",
-      categoryId: miniMountsCategory.id,
-      loadCapacity: "30kg",
-      material: "Aluminum",
-      size: "100x100mm",
-      inStock: true,
-      featured: false,
-      imageUrl: "https://images.unsplash.com/photo-1460317442991-0ec209397118?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-    },
-    {
       name: "Heavy Mini Mount HMM-50", 
       slug: "heavy-mini-mount-hmm-50",
       sku: "HMM-50-HVY",
@@ -236,9 +152,9 @@ async function seed() {
   ]);
 
   // Update category product counts
-  await db.update(categories).set({ productCount: 6 }).where(eq(categories.id, roofMountsCategory.id));
-  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, cornerMountsCategory.id));
-  await db.update(categories).set({ productCount: 4 }).where(eq(categories.id, miniMountsCategory.id));
+  await db.update(categories).set({ productCount: 3 }).where(eq(categories.id, roofMountsCategory.id));
+  await db.update(categories).set({ productCount: 3 }).where(eq(categories.id, cornerMountsCategory.id));
+  await db.update(categories).set({ productCount: 2 }).where(eq(categories.id, miniMountsCategory.id));
 
   console.log("Database seeded successfully!");
 }
