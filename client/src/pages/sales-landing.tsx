@@ -1,0 +1,330 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle, Star, Shield, Truck, Phone, Mail } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import roofMountImagePath from "@assets/image_1749130157937.png";
+
+interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  description: string;
+  price: string;
+  sku: string;
+  loadCapacity: string | null;
+  material: string | null;
+  size: string | null;
+  inStock: boolean;
+  featured: boolean;
+  imageUrl: string;
+}
+
+export default function SalesLanding() {
+  const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
+
+  const { data: products = [], isLoading } = useQuery<Product[]>({
+    queryKey: ['/api/products'],
+  });
+
+  const professionalKit = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
+  const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
+
+  const addToCart = async (productId: number) => {
+    await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
+  };
+
+  const handleGetQuote = (product: Product) => {
+    // Scroll to contact form or open quote modal
+    document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-slate-600"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="relative bg-slate-900 text-white overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+          style={{ backgroundImage: `url(${roofMountImagePath})` }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              Professional Roof Mount Solutions
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-slate-300 max-w-3xl mx-auto">
+              Choose the perfect mounting system for your installation needs. 
+              Professional-grade quality, weatherproof construction, complete installation kits.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Badge variant="secondary" className="text-lg px-4 py-2">
+                <Shield className="w-5 h-5 mr-2" />
+                Professional Grade
+              </Badge>
+              <Badge variant="secondary" className="text-lg px-4 py-2">
+                <Star className="w-5 h-5 mr-2" />
+                Complete Kits
+              </Badge>
+              <Badge variant="secondary" className="text-lg px-4 py-2">
+                <Truck className="w-5 h-5 mr-2" />
+                Fast Delivery
+              </Badge>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Selection */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+              Choose Your Mount System
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              Two professional mounting solutions designed for different installation requirements
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {/* Professional 2.5M Kit */}
+            {professionalKit && (
+              <Card className={`cursor-pointer transition-all duration-300 ${
+                selectedKit === 'professional' 
+                  ? 'ring-4 ring-slate-600 shadow-2xl scale-105' 
+                  : 'hover:shadow-xl hover:scale-102'
+              }`}
+              onClick={() => setSelectedKit('professional')}>
+                <CardContent className="p-8">
+                  <div className="text-center mb-6">
+                    <img 
+                      src={professionalKit.imageUrl} 
+                      alt={professionalKit.name}
+                      className="w-full h-64 object-cover rounded-lg mb-4"
+                    />
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                      {professionalKit.name}
+                    </h3>
+                    <div className="text-3xl font-bold text-slate-600 mb-4">
+                      £{professionalKit.price}
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4 mb-6">
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>{professionalKit.loadCapacity}</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>{professionalKit.material}</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>{professionalKit.size}</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>Complete Installation Hardware</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>Weatherproof Sealing Included</span>
+                    </div>
+                  </div>
+
+                  <p className="text-slate-600 mb-6">
+                    {professionalKit.description}
+                  </p>
+
+                  <div className="space-y-3">
+                    <Button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        addToCart(professionalKit.id);
+                      }}
+                      className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
+                    >
+                      Add to Cart - £{professionalKit.price}
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleGetQuote(professionalKit);
+                      }}
+                      className="w-full border-slate-600 text-slate-600 hover:bg-slate-50"
+                    >
+                      Get Custom Quote
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Compact Mini Kit */}
+            {compactKit && (
+              <Card className={`cursor-pointer transition-all duration-300 ${
+                selectedKit === 'compact' 
+                  ? 'ring-4 ring-slate-600 shadow-2xl scale-105' 
+                  : 'hover:shadow-xl hover:scale-102'
+              }`}
+              onClick={() => setSelectedKit('compact')}>
+                <CardContent className="p-8">
+                  <div className="text-center mb-6">
+                    <img 
+                      src={compactKit.imageUrl} 
+                      alt={compactKit.name}
+                      className="w-full h-64 object-cover rounded-lg mb-4"
+                    />
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                      {compactKit.name}
+                    </h3>
+                    <div className="text-3xl font-bold text-slate-600 mb-4">
+                      £{compactKit.price}
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4 mb-6">
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>{compactKit.loadCapacity}</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>{compactKit.material}</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>Space-Efficient Design</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>Adjustable Mounting Hardware</span>
+                    </div>
+                    <div className="flex items-center text-slate-700">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
+                      <span>Weatherproof Sealing</span>
+                    </div>
+                  </div>
+
+                  <p className="text-slate-600 mb-6">
+                    {compactKit.description}
+                  </p>
+
+                  <div className="space-y-3">
+                    <Button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        addToCart(compactKit.id);
+                      }}
+                      className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
+                    >
+                      Add to Cart - £{compactKit.price}
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleGetQuote(compactKit);
+                      }}
+                      className="w-full border-slate-600 text-slate-600 hover:bg-slate-50"
+                    >
+                      Get Custom Quote
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+              Why Choose Our Mount Systems?
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">Professional Grade</h3>
+              <p className="text-slate-600">
+                Engineered for commercial and industrial applications with superior build quality and materials.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">Complete Kits</h3>
+              <p className="text-slate-600">
+                Everything you need for installation included - no hidden costs or additional hardware required.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Truck className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">Fast Delivery</h3>
+              <p className="text-slate-600">
+                Quick dispatch and reliable delivery to get your project moving without delays.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact-section" className="py-20 bg-slate-900 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Need a Custom Quote?
+          </h2>
+          <p className="text-xl text-slate-300 mb-8">
+            Get in touch for volume discounts, custom configurations, or technical support
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+            <div className="flex items-center justify-center space-x-3">
+              <Phone className="w-6 h-6" />
+              <span className="text-lg">Call: 0800 123 4567</span>
+            </div>
+            <div className="flex items-center justify-center space-x-3">
+              <Mail className="w-6 h-6" />
+              <span className="text-lg">Email: sales@roofmountshop.com</span>
+            </div>
+          </div>
+
+          <div className="mt-12">
+            <Button 
+              size="lg" 
+              variant="secondary"
+              className="text-lg px-8 py-4"
+            >
+              Request Custom Quote
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

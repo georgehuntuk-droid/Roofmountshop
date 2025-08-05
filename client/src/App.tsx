@@ -4,7 +4,7 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import Home from "@/pages/home";
+import SalesLanding from "@/pages/sales-landing";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
 import NotFound from "@/pages/not-found";
@@ -12,7 +12,7 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={SalesLanding} />
       <Route path="/products" component={Products} />
       <Route path="/products/:category" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
