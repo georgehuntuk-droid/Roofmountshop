@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CheckCircle, Star, Shield, Truck, Phone, Mail } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import roofMountImagePath from "@assets/image_1749130157937.png";
+import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 
 interface Product {
   id: number;
@@ -113,9 +114,9 @@ export default function SalesLanding() {
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
                     <img 
-                      src={selectedProfessionalKit.imageUrl} 
-                      alt={selectedProfessionalKit.name}
-                      className="w-full h-64 object-cover rounded-lg mb-4"
+                      src={roofMountProductImage} 
+                      alt="Professional Roof Mount Kits - 1.25m and 2.5m options"
+                      className="w-full h-64 object-contain rounded-lg mb-4 bg-white"
                     />
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">
                       Professional Roof Mount Kit
