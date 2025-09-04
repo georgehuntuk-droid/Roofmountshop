@@ -226,6 +226,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ isAuthenticated });
   });
 
+  // Create Order (from Stripe payment) - Public route
+  app.post("/api/orders", async (req, res) => {
+    try {
+      const sessionId = (req as any).sessionID || 'anonymous';
+      const { customerName, customerEmail, customerPhone, customerCompany, shippingAddress, billingAddress, items, total, status } = req.body;
+      
+      // Validate required fields
+      if (!customerName || !customerEmail || !shippingAddress || !items || !total) {
+        return res.status(400).json({ message: "Missing required order information" });
+      }
+      
+      // Create order directly (not from cart since Stripe payment already processed)
+      const orderData = {
+        customerName,
+        customerEmail,
+        customerPhone: customerPhone || "",
+        customerCompany: customerCompany || "",
+        shippingAddress,
+        billingAddress: billingAddress || shippingAddress,
+        status: status || 'confirmed', // Stripe payments start as confirmed
+        items: items.map((item: any) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          price: item.price
+        }))
+      };
+      
+      const order = await storage.createOrder(orderData);
+      
+      // Send confirmation email
+      try {
+        await sendOrderStatusEmail(order, 'confirmed');
+      } catch (emailError) {
+        console.error('Failed to send confirmation email:', emailError);
+        // Don't fail the order creation if email fails
+      }
+      
+      // Clear the cart after successful order
+      await storage.clearCart(sessionId);
+      
+      res.status(201).json(order);
+    } catch (error) {
+      console.error('Order creation error:', error);
+      res.status(500).json({ message: "Failed to create order" });
+    }
+  });
+
   // Orders Management (for staff panel) - Protected routes
   app.get("/api/orders", requireStaffAuth, async (req, res) => {
     try {

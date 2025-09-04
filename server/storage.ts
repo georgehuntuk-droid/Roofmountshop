@@ -50,6 +50,7 @@ export interface IStorage {
   createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
 
   // Orders
+  createOrder(orderData: any): Promise<Order>;
   createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order>;
   getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]>;
   getOrderById(id: number): Promise<OrderWithItems | undefined>;
@@ -467,6 +468,27 @@ export class MemStorage implements IStorage {
     this.quoteRequests.set(id, quoteRequest);
     return quoteRequest;
   }
+
+  // Orders - Stub implementations (not used in production)
+  async createOrder(orderData: any): Promise<Order> {
+    throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
+  }
+
+  async createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order> {
+    throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
+  }
+
+  async getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]> {
+    return [];
+  }
+
+  async getOrderById(id: number): Promise<OrderWithItems | undefined> {
+    return undefined;
+  }
+
+  async updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined> {
+    return undefined;
+  }
 }
 
 export class DatabaseStorage implements IStorage {
@@ -690,6 +712,56 @@ export class DatabaseStorage implements IStorage {
 
     // Clear cart
     await this.clearCart(sessionId);
+
+    return order;
+  }
+
+  async createOrder(orderData: any): Promise<Order> {
+    // Calculate amounts from items (VAT already included in total from Stripe)
+    const subtotalAmount = orderData.total / 1.2; // Remove VAT to get subtotal
+    const vatRate = 20.00; // 20% VAT
+    const vatAmount = orderData.total - subtotalAmount;
+    const totalAmount = orderData.total;
+
+    // Generate order number
+    const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+
+    // Create order
+    const [order] = await db
+      .insert(orders)
+      .values({
+        customerName: orderData.customerName,
+        customerEmail: orderData.customerEmail,
+        customerPhone: orderData.customerPhone || "",
+        customerCompany: orderData.customerCompany || "",
+        shippingAddress: orderData.shippingAddress,
+        billingAddress: orderData.billingAddress || orderData.shippingAddress,
+        status: orderData.status || 'confirmed',
+        orderNumber,
+        subtotalAmount: subtotalAmount.toString(),
+        vatRate: vatRate.toString(),
+        vatAmount: vatAmount.toString(),
+        totalAmount: totalAmount.toString(),
+      })
+      .returning();
+
+    // Create order items from provided items data
+    for (const item of orderData.items) {
+      // Get product details for name and SKU
+      const product = await this.getProductById(item.productId);
+      if (product) {
+        await db.insert(orderItems).values({
+          orderId: order.id,
+          productId: item.productId,
+          productName: product.name,
+          productSku: product.sku,
+          unitPrice: item.price.toString(),
+          quantity: item.quantity,
+          totalPrice: (item.price * item.quantity).toString(),
+          productVariant: null,
+        });
+      }
+    }
 
     return order;
   }
