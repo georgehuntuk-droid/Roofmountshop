@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCartItemSchema, insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
+import { sendOrderStatusEmail } from "./emailService";
 
 // Extend Express Request type to include session
 declare module 'express-session' {
@@ -258,6 +259,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updatedOrder = await storage.updateOrderStatus(id, status, notes);
       if (!updatedOrder) {
         return res.status(404).json({ message: "Order not found" });
+      }
+      
+      // Send email notification to customer
+      try {
+        await sendOrderStatusEmail(updatedOrder, status);
+      } catch (emailError) {
+        console.error('Failed to send status email:', emailError);
+        // Don't fail the status update if email fails
       }
       
       res.json(updatedOrder);
