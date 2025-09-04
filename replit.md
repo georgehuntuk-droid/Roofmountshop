@@ -1,0 +1,78 @@
+# Overview
+
+This is a full-stack e-commerce application for "The Roof Mount Shop" - a specialized business selling professional mounting solutions for industrial and commercial applications. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes product catalog management, category filtering, shopping cart functionality, and quote request capabilities.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **Framework**: React 18 with TypeScript using Vite as the build tool
+- **Routing**: Wouter for lightweight client-side routing
+- **UI Framework**: shadcn/ui components built on Radix UI primitives with Tailwind CSS
+- **State Management**: Zustand for shopping cart state with persistence
+- **Data Fetching**: TanStack Query (React Query) for server state management
+- **Styling**: Tailwind CSS with custom design tokens for industrial branding
+
+## Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **API Design**: RESTful API with JSON responses
+- **Error Handling**: Centralized error middleware with structured error responses
+- **Request Logging**: Custom middleware for API request/response logging
+- **Development**: Hot reload via Vite integration in development mode
+
+## Database Architecture
+- **Database**: PostgreSQL with Neon serverless driver
+- **ORM**: Drizzle ORM with schema-first approach
+- **Schema**: Located in shared directory for type safety across frontend/backend
+- **Tables**: Categories, products, cart items, and quote requests
+- **Migrations**: Drizzle Kit for schema migrations and database management
+
+## Data Models
+- **Categories**: Product categorization with slugs and descriptions
+- **Products**: Full product details including pricing, specifications, and inventory
+- **Cart Items**: Session-based shopping cart with product references
+- **Quote Requests**: Customer inquiry form submissions
+
+## Authentication & Sessions
+- **Session Management**: Session-based cart management using session IDs
+- **No User Authentication**: Current implementation uses anonymous sessions for cart functionality
+
+## File Structure
+- **Monorepo**: Single repository with client, server, and shared code
+- **Shared Schema**: Common TypeScript types and Zod schemas in `/shared`
+- **Client**: React application in `/client` directory
+- **Server**: Express API in `/server` directory
+- **Assets**: Static assets in `/attached_assets`
+
+# External Dependencies
+
+## Database Services
+- **Neon Database**: Serverless PostgreSQL hosting with connection pooling
+- **Environment**: Requires `DATABASE_URL` environment variable
+
+## UI Component Libraries
+- **Radix UI**: Headless UI components for accessibility and behavior
+- **Lucide React**: Icon library for consistent iconography
+- **shadcn/ui**: Pre-built component library with customizable themes
+
+## Development Tools
+- **Vite**: Fast build tool with HMR for development
+- **esbuild**: Fast JavaScript bundler for production builds
+- **Replit Integration**: Development environment plugins for Replit platform
+
+## Runtime Dependencies
+- **React Query**: Server state management and caching
+- **Zustand**: Client-side state management for cart
+- **Wouter**: Lightweight routing library
+- **Date-fns**: Date manipulation utilities
+- **Class Variance Authority**: Utility for component variant management
+
+## Development Dependencies
+- **TypeScript**: Type safety across the entire stack
+- **Tailwind CSS**: Utility-first CSS framework
+- **PostCSS**: CSS processing with autoprefixer
+- **Drizzle Kit**: Database schema management and migrations

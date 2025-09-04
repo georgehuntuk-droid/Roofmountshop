@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CheckCircle, Star, Shield, Truck, Phone, Mail } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import roofMountImagePath from "@assets/image_1749130157937.png";
@@ -24,13 +25,17 @@ interface Product {
 
 export default function SalesLanding() {
   const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
+  const [roofMountSize, setRoofMountSize] = useState<'1.5m' | '2.5m'>('2.5m');
 
   const { data: products = [], isLoading } = useQuery<Product[]>({
     queryKey: ['/api/products'],
   });
 
-  const professionalKit = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
+  const professionalKit15m = products.find(p => p.slug === 'professional-15m-roof-mount-kit');
+  const professionalKit25m = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
   const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
+  
+  const selectedProfessionalKit = roofMountSize === '1.5m' ? professionalKit15m : professionalKit25m;
 
   const addToCart = async (productId: number) => {
     await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
@@ -97,8 +102,8 @@ export default function SalesLanding() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {/* Professional 2.5M Kit */}
-            {professionalKit && (
+            {/* Professional Roof Mount Kit with Size Selection */}
+            {selectedProfessionalKit && (
               <Card className={`cursor-pointer transition-all duration-300 ${
                 selectedKit === 'professional' 
                   ? 'ring-4 ring-slate-600 shadow-2xl scale-105' 
@@ -108,30 +113,45 @@ export default function SalesLanding() {
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
                     <img 
-                      src={professionalKit.imageUrl} 
-                      alt={professionalKit.name}
+                      src={selectedProfessionalKit.imageUrl} 
+                      alt={selectedProfessionalKit.name}
                       className="w-full h-64 object-cover rounded-lg mb-4"
                     />
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                      {professionalKit.name}
+                      Professional Roof Mount Kit
                     </h3>
+                    
+                    {/* Size Selection Dropdown */}
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-slate-700 mb-2">Size Options:</label>
+                      <Select value={roofMountSize} onValueChange={(value: '1.5m' | '2.5m') => setRoofMountSize(value)}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select kit size" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1.5m">1.5M Kit - £900</SelectItem>
+                          <SelectItem value="2.5m">2.5M Kit - £1,200</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
                     <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{professionalKit.price}
+                      £{roofMountSize === '1.5m' ? '900' : '1,200'}
                     </div>
                   </div>
                   
                   <div className="space-y-4 mb-6">
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>{professionalKit.loadCapacity}</span>
+                      <span>{selectedProfessionalKit.loadCapacity}</span>
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>{professionalKit.material}</span>
+                      <span>{selectedProfessionalKit.material}</span>
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>{professionalKit.size}</span>
+                      <span>{selectedProfessionalKit.size}</span>
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
@@ -144,24 +164,24 @@ export default function SalesLanding() {
                   </div>
 
                   <p className="text-slate-600 mb-6">
-                    {professionalKit.description}
+                    {selectedProfessionalKit.description}
                   </p>
 
                   <div className="space-y-3">
                     <Button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToCart(professionalKit.id);
+                        addToCart(selectedProfessionalKit.id);
                       }}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      Add to Cart - £{professionalKit.price}
+                      Add to Cart - £{roofMountSize === '1.5m' ? '900' : '1,200'}
                     </Button>
                     <Button 
                       variant="outline" 
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleGetQuote(professionalKit);
+                        handleGetQuote(selectedProfessionalKit);
                       }}
                       className="w-full border-slate-600 text-slate-600 hover:bg-slate-50"
                     >

@@ -30,11 +30,25 @@ async function seed() {
   // Seed roof mount products
   await db.insert(products).values([
     {
+      name: "Professional 1.5M Roof Mount Kit",
+      slug: "professional-15m-roof-mount-kit",
+      sku: "RMK-150-PRO",
+      description: "Complete professional roof mounting system with 1.5 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for compact commercial installations requiring reliable performance.",
+      price: "900.00",
+      categoryId: roofMountsCategory.id,
+      loadCapacity: "Heavy Duty - 150kg",
+      material: "Galvanized Steel Frame",
+      size: "1.5M Height, 76mm Pole",
+      inStock: true,
+      featured: true,
+      imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
+    },
+    {
       name: "Professional 2.5M Roof Mount Kit",
       slug: "professional-25m-roof-mount-kit",
       sku: "RMK-250-PRO",
-      description: "Complete professional roof mounting system with 2.5 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for commercial installations requiring reliable, long-lasting performance.",
-      price: "299.99",
+      description: "Complete professional roof mounting system with 2.5 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for commercial installations requiring maximum height and reliable performance.",
+      price: "1200.00",
       categoryId: roofMountsCategory.id,
       loadCapacity: "Heavy Duty - 200kg",
       material: "Galvanized Steel Frame",
@@ -54,7 +68,7 @@ async function seed() {
       slug: "compact-mini-mount-kit",
       sku: "MMK-COMPACT",
       description: "Complete compact mounting solution perfect for lightweight installations. Includes base plate, adjustable mounting hardware, and weatherproof sealing. Ideal for smaller equipment and space-constrained applications.",
-      price: "149.99",
+      price: "450.00",
       categoryId: miniMountsCategory.id,
       loadCapacity: "Light Duty - 50kg",
       material: "Aluminum Alloy Construction",
@@ -66,7 +80,7 @@ async function seed() {
   ]);
 
   // Update category product counts
-  await db.update(categories).set({ productCount: 1 }).where(eq(categories.id, roofMountsCategory.id));
+  await db.update(categories).set({ productCount: 2 }).where(eq(categories.id, roofMountsCategory.id));
   await db.update(categories).set({ productCount: 0 }).where(eq(categories.id, cornerMountsCategory.id));
   await db.update(categories).set({ productCount: 1 }).where(eq(categories.id, miniMountsCategory.id));
 
