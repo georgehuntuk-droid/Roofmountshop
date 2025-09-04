@@ -70,7 +70,7 @@ async function seed() {
       description: "Galvanized to BS ENISO 1461:1999. Quick and easy to install, ideal for restricted roof space. No drilling required with foot print 1200 x 600. Built in trays for additional ballast if required. Polystyrene foam base construction.",
       price: "450.00",
       categoryId: miniMountsCategory.id,
-      loadCapacity: "Light Duty - 50kg",
+      loadCapacity: "Light Duty - 95kg",
       material: "Galvanized to BS ENISO 1461:1999",
       size: "1200 x 600 Footprint",
       inStock: true,
