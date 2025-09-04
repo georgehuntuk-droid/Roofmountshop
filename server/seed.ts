@@ -67,7 +67,7 @@ async function seed() {
       name: "Compact Mini Mount Kit",
       slug: "compact-mini-mount-kit",
       sku: "MMK-COMPACT",
-      description: "Galvanized to BS ENISO 1461:1999. Quick and easy to install, ideal for restricted roof space. No drilling required with foot print 1200 x 600. Built in trays for additional ballast if required. Polystyrene foam base construction.",
+      description: "Galvanized to BS ENISO 1461:1999. Quick and easy to install, ideal for restricted roof space. No drilling required with foot print 1200 x 600. Built in trays for additional ballast if required. Polystyrene foam base construction. 60mm tube diameter.",
       price: "450.00",
       categoryId: miniMountsCategory.id,
       loadCapacity: "Light Duty - 95kg",
