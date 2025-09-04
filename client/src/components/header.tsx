@@ -51,7 +51,7 @@ export default function Header() {
               </div>
               <div className="flex items-center">
                 <Mail className="h-3 w-3 mr-2" />
-                <span>sales@roofmountshop.co.uk</span>
+                <span>sales@roofmount.co.uk</span>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">

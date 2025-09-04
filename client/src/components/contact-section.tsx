@@ -80,7 +80,7 @@ export default function ContactSection() {
                 <Mail className="text-primary mr-4 text-xl flex-shrink-0" />
                 <div>
                   <div className="font-semibold">Email</div>
-                  <div className="text-slate-300">sales@roofmountshop.co.uk</div>
+                  <div className="text-slate-300">sales@roofmount.co.uk</div>
                 </div>
               </div>
               <div className="flex items-center">
