@@ -109,7 +109,10 @@ export default function Footer() {
         
         <div className="border-t border-slate-700 mt-8 pt-8 text-center">
           <p className="text-slate-400">
-            &copy; 2024 The Roof Mount Shop. All rights reserved. Professional mounting solutions since 2010.
+            &copy; 2024 The Roof Mount Shop. All rights reserved.
+          </p>
+          <p className="text-slate-400 mt-2">
+            Company no: 13489009 | Vat no: 388187050
           </p>
         </div>
       </div>

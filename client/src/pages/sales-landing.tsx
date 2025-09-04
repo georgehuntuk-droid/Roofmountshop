@@ -395,31 +395,10 @@ export default function SalesLanding() {
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Element Engineering and Design Ltd
           </h2>
-          <p className="text-xl text-slate-300 mb-8">
-            Get in touch for volume discounts, custom configurations, or technical support
-          </p>
           
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-8">
-            <div>
-              <h3 className="text-lg font-semibold mb-3 text-slate-200">Registered Address</h3>
-              <div className="text-slate-300">
-                <p>Hunters Cottage</p>
-                <p>Sharcott</p>
-                <p>Pewsey</p>
-                <p>Wiltshire</p>
-                <p>SN9 5PA</p>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-3 text-slate-200">Delivery/Unit Address</h3>
-              <div className="text-slate-300">
-                <p>Unit 2 Drovers Yard</p>
-                <p>Sharcott</p>
-                <p>Pewsey</p>
-                <p>Wiltshire</p>
-                <p>SN9 5PA</p>
-              </div>
-            </div>
+          <div className="text-slate-300 mb-8">
+            <p>Company no: 13489009</p>
+            <p>Vat no: 388187050</p>
           </div>
 
           <div className="mt-12">
