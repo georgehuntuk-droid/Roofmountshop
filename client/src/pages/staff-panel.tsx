@@ -52,6 +52,17 @@ interface OrderWithItems extends Order {
   items: OrderItem[];
 }
 
+interface QuoteRequest {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  company?: string;
+  category: string;
+  details: string;
+  createdAt: string;
+}
+
 const statusConfig = {
   pending: { label: "Pending", color: "bg-yellow-500", icon: Clock },
   confirmed: { label: "Confirmed", color: "bg-blue-500", icon: CheckCircle },
@@ -89,6 +100,14 @@ export default function StaffPanel() {
     queryFn: async () => {
       const response = await apiRequest(`/api/orders${selectedStatus === "all" ? "" : `?status=${selectedStatus}`}`);
       return response as Order[];
+    },
+  });
+
+  const { data: quoteRequests = [], isLoading: quotesLoading, refetch: refetchQuotes } = useQuery({
+    queryKey: ['/api/staff/quote-requests'],
+    queryFn: async () => {
+      const response = await apiRequest('/api/staff/quote-requests');
+      return response as QuoteRequest[];
     },
   });
 
@@ -182,8 +201,9 @@ export default function StaffPanel() {
         </div>
 
         <Tabs defaultValue="orders" className="space-y-6">
-          <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsList className="grid w-full max-w-lg grid-cols-3">
             <TabsTrigger value="orders">Orders</TabsTrigger>
+            <TabsTrigger value="quotes">Quote Requests</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
 
@@ -376,6 +396,79 @@ export default function StaffPanel() {
                               )}
                             </SheetContent>
                           </Sheet>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="quotes" className="space-y-6">
+            {/* Quote Requests List */}
+            <div className="grid gap-4">
+              {quotesLoading ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600 mx-auto mb-2"></div>
+                    <p className="text-slate-500">Loading quote requests...</p>
+                  </CardContent>
+                </Card>
+              ) : !quoteRequests || quoteRequests.length === 0 ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <p className="text-slate-500">No quote requests found.</p>
+                  </CardContent>
+                </Card>
+              ) : (
+                quoteRequests.map((quote: QuoteRequest) => (
+                  <Card key={quote.id} className="hover:shadow-lg transition-shadow">
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-start">
+                        <div className="space-y-2 flex-1">
+                          <div className="flex items-center gap-3">
+                            <h3 className="font-semibold text-lg">Quote Request #{quote.id}</h3>
+                            <Badge variant="outline" className="text-blue-600 border-blue-600">
+                              {quote.category}
+                            </Badge>
+                          </div>
+                          <div className="text-sm text-slate-600 space-y-1">
+                            <p><strong>Customer:</strong> {quote.firstName} {quote.lastName}</p>
+                            <p><strong>Email:</strong> {quote.email}</p>
+                            {quote.company && (
+                              <p><strong>Company:</strong> {quote.company}</p>
+                            )}
+                            <p><strong>Created:</strong> {formatDate(quote.createdAt)}</p>
+                          </div>
+                          <div className="mt-3">
+                            <p className="text-sm font-medium text-slate-700 mb-1">Project Details:</p>
+                            <p className="text-sm text-slate-600 bg-slate-50 p-3 rounded">{quote.details}</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex gap-2 ml-4">
+                          <Button 
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              // Copy email to clipboard
+                              navigator.clipboard.writeText(quote.email);
+                            }}
+                          >
+                            Copy Email
+                          </Button>
+                          <Button 
+                            size="sm"
+                            onClick={() => {
+                              // Open email client
+                              const subject = `Quote Request #${quote.id} - ${quote.category}`;
+                              const body = `Dear ${quote.firstName},\n\nThank you for your quote request regarding ${quote.category}.\n\nYour requirements:\n${quote.details}\n\nWe'll prepare a detailed quote for you shortly.\n\nBest regards,\nRoofMount Team`;
+                              window.location.href = `mailto:${quote.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                            }}
+                          >
+                            Reply
+                          </Button>
                         </div>
                       </div>
                     </CardContent>

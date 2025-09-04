@@ -344,6 +344,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Staff: Get all quote requests
+  app.get("/api/staff/quote-requests", async (req, res) => {
+    try {
+      const quoteRequests = await storage.getAllQuoteRequests();
+      res.json(quoteRequests);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch quote requests" });
+    }
+  });
+
   // Stripe payment route for one-time payments
   app.post("/api/create-payment-intent", async (req, res) => {
     try {

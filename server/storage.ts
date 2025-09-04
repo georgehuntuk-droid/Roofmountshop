@@ -48,6 +48,7 @@ export interface IStorage {
 
   // Quote Requests
   createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
+  getAllQuoteRequests(): Promise<QuoteRequest[]>;
 
   // Orders
   createOrder(orderData: any): Promise<Order>;
@@ -469,6 +470,10 @@ export class MemStorage implements IStorage {
     return quoteRequest;
   }
 
+  async getAllQuoteRequests(): Promise<QuoteRequest[]> {
+    return Array.from(this.quoteRequests.values()).sort((a, b) => b.id - a.id);
+  }
+
   // Orders - Stub implementations (not used in production)
   async createOrder(orderData: any): Promise<Order> {
     throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
@@ -660,6 +665,10 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return quoteRequest;
+  }
+
+  async getAllQuoteRequests(): Promise<QuoteRequest[]> {
+    return await db.select().from(quoteRequests).orderBy(desc(quoteRequests.id));
   }
 
   async createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order> {

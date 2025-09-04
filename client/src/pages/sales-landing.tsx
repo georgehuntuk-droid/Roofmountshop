@@ -10,6 +10,7 @@ import { useLocation } from "wouter";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
+import ContactSection from "@/components/contact-section";
 
 interface Product {
   id: number;
@@ -392,29 +393,7 @@ export default function SalesLanding() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact-section" className="py-20 bg-slate-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Element Engineering and Design Ltd
-          </h2>
-          
-          <div className="text-slate-300 mb-8">
-            <p>Company no: 13489009</p>
-            <p>Vat no: 388187050</p>
-            <p>sales@roofmount.co.uk</p>
-          </div>
-
-          <div className="mt-12">
-            <Button 
-              size="lg" 
-              variant="secondary"
-              className="text-lg px-8 py-4"
-            >
-              Request Custom Quote
-            </Button>
-          </div>
-        </div>
-      </section>
+      <ContactSection />
     </div>
   );
 }
