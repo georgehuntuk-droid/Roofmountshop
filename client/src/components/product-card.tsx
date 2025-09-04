@@ -114,7 +114,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           </div>
           
           <div className="flex justify-between items-center mb-3">
-            <span className="text-lg font-bold text-primary">£{product.price}</span>
+            <span className="text-lg font-bold text-primary">£{product.price}<span className="text-xs text-slate-500 ml-1">+ VAT</span></span>
             {product.inStock ? (
               <Badge variant="secondary" className="text-green-600">
                 In Stock

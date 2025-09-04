@@ -202,14 +202,15 @@ export default function SalesLanding() {
                           <SelectValue placeholder="Select kit size" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1.25m">1.25M Kit - £995</SelectItem>
-                          <SelectItem value="2.5m">2.5M Kit - £1,340</SelectItem>
+                          <SelectItem value="1.25m">1.25M Kit - £995 + VAT</SelectItem>
+                          <SelectItem value="2.5m">2.5M Kit - £1,340 + VAT</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     
                     <div className="text-3xl font-bold text-slate-600 mb-4">
                       £{roofMountSize === '1.25m' ? '995' : '1,340'}
+                      <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                     </div>
                   </div>
                   
@@ -249,7 +250,7 @@ export default function SalesLanding() {
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{roofMountSize === '1.25m' ? '995' : '1,340'}
+                      Add to Cart - £{roofMountSize === '1.25m' ? '995' : '1,340'} + VAT
                     </Button>
                     <Button 
                       variant="outline" 
@@ -286,6 +287,7 @@ export default function SalesLanding() {
                     </h3>
                     <div className="text-3xl font-bold text-slate-600 mb-4">
                       £{compactKit.price}
+                      <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                     </div>
                   </div>
                   
@@ -325,7 +327,7 @@ export default function SalesLanding() {
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{compactKit.price}
+                      Add to Cart - £{compactKit.price} + VAT
                     </Button>
                     <Button 
                       variant="outline" 

@@ -136,6 +136,7 @@ export default function ProductDetail() {
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-3xl font-bold text-primary">
                     £{product.price}
+                    <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                   </span>
                   {product.inStock && (
                     <div className="flex items-center gap-1 text-green-600">
