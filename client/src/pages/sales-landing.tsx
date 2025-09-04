@@ -399,6 +399,7 @@ export default function SalesLanding() {
           <div className="text-slate-300 mb-8">
             <p>Company no: 13489009</p>
             <p>Vat no: 388187050</p>
+            <p>sales@roofmount.co.uk</p>
           </div>
 
           <div className="mt-12">

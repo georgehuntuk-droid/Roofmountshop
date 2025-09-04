@@ -112,7 +112,7 @@ export default function Footer() {
             &copy; 2024 The Roof Mount Shop. All rights reserved.
           </p>
           <p className="text-slate-400 mt-2">
-            Company no: 13489009 | Vat no: 388187050
+            Company no: 13489009 | Vat no: 388187050 | sales@roofmount.co.uk
           </p>
         </div>
       </div>
