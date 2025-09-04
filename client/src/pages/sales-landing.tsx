@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle, Star, Shield, Truck, Phone, Mail } from "lucide-react";
+import { CheckCircle, Star, Shield, Truck, Phone, Mail, ShoppingCart, Settings } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { useLocation } from "wouter";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
@@ -25,12 +26,29 @@ interface Product {
   imageUrl: string;
 }
 
+interface CartItemWithProduct {
+  id: number;
+  sessionId: string;
+  productId: number;
+  quantity: number;
+  product: {
+    id: number;
+    name: string;
+    price: string;
+  };
+}
+
 export default function SalesLanding() {
   const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
   const [roofMountSize, setRoofMountSize] = useState<'1.25m' | '2.5m'>('2.5m');
+  const [, setLocation] = useLocation();
 
   const { data: products = [], isLoading } = useQuery<Product[]>({
     queryKey: ['/api/products'],
+  });
+  
+  const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({
+    queryKey: ['/api/cart'],
   });
 
   const professionalKit125m = products.find(p => p.slug === 'professional-125m-roof-mount-kit');
@@ -40,7 +58,21 @@ export default function SalesLanding() {
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const addToCart = async (productId: number) => {
-    await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
+    try {
+      await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
+      // The cart query will automatically refetch due to query invalidation
+    } catch (error) {
+      console.error('Failed to add item to cart:', error);
+      alert('Failed to add item to cart. Please try again.');
+    }
+  };
+  
+  const getTotalItems = () => {
+    return cartItems.reduce((total, item) => total + item.quantity, 0);
+  };
+  
+  const getTotalPrice = () => {
+    return cartItems.reduce((total, item) => total + (parseFloat(item.product.price) * item.quantity), 0);
   };
 
   const handleGetQuote = (product: Product) => {
@@ -58,6 +90,40 @@ export default function SalesLanding() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <h1 className="text-xl font-bold text-slate-900">Element Engineering</h1>
+            </div>
+            <div className="flex items-center space-x-4">
+              {cartItems.length > 0 && (
+                <Button
+                  variant="outline"
+                  onClick={() => setLocation('/checkout')}
+                  className="relative"
+                >
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  Cart ({getTotalItems()})
+                  <span className="ml-2 text-sm font-medium">
+                    £{getTotalPrice().toFixed(2)}
+                  </span>
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setLocation('/staff')}
+                className="text-slate-600"
+              >
+                <Settings className="w-4 h-4 mr-1" />
+                Staff
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
       {/* Hero Section */}
       <section className="relative bg-slate-900 text-white overflow-hidden">
         <div 
@@ -177,6 +243,7 @@ export default function SalesLanding() {
                       }}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
+                      <ShoppingCart className="w-5 h-5 mr-2" />
                       Add to Cart - £{roofMountSize === '1.25m' ? '900' : '1,200'}
                     </Button>
                     <Button 
@@ -252,6 +319,7 @@ export default function SalesLanding() {
                       }}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
+                      <ShoppingCart className="w-5 h-5 mr-2" />
                       Add to Cart - £{compactKit.price}
                     </Button>
                     <Button 

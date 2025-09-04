@@ -3,19 +3,26 @@ import {
   products, 
   cartItems, 
   quoteRequests,
+  orders,
+  orderItems,
   type Category, 
   type Product, 
   type CartItem, 
   type QuoteRequest,
+  type Order,
+  type OrderItem,
   type InsertCategory, 
   type InsertProduct, 
   type InsertCartItem, 
   type InsertQuoteRequest,
+  type InsertOrder,
+  type InsertOrderItem,
   type ProductWithCategory,
-  type CartItemWithProduct
+  type CartItemWithProduct,
+  type OrderWithItems
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, sql, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Categories
@@ -41,6 +48,12 @@ export interface IStorage {
 
   // Quote Requests
   createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
+
+  // Orders
+  createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order>;
+  getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]>;
+  getOrderById(id: number): Promise<OrderWithItems | undefined>;
+  updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -584,7 +597,7 @@ export class DatabaseStorage implements IStorage {
       // Update quantity
       const [updatedItem] = await db
         .update(cartItems)
-        .set({ quantity: existingItem.quantity + (insertCartItem.quantity || 1) })
+        .set({ quantity: existingItem.quantity + insertCartItem.quantity })
         .where(eq(cartItems.id, existingItem.id))
         .returning();
       return updatedItem;
@@ -625,6 +638,110 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return quoteRequest;
+  }
+
+  async createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order> {
+    // Get cart items
+    const cartItemsList = await this.getCartItems(sessionId);
+    
+    if (cartItemsList.length === 0) {
+      throw new Error('Cart is empty');
+    }
+
+    // Calculate total amount
+    const totalAmount = cartItemsList.reduce((total, item) => {
+      const itemTotal = parseFloat(item.product.price) * item.quantity;
+      return total + itemTotal;
+    }, 0);
+
+    // Generate order number
+    const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+
+    // Create order
+    const [order] = await db
+      .insert(orders)
+      .values({
+        ...orderData,
+        orderNumber,
+        totalAmount: totalAmount.toString(),
+      })
+      .returning();
+
+    // Create order items
+    for (const cartItem of cartItemsList) {
+      await db.insert(orderItems).values({
+        orderId: order.id,
+        productId: cartItem.productId,
+        productName: cartItem.product.name,
+        productSku: cartItem.product.sku,
+        unitPrice: cartItem.product.price,
+        quantity: cartItem.quantity,
+        totalPrice: (parseFloat(cartItem.product.price) * cartItem.quantity).toString(),
+        productVariant: null, // Can be extended for size variants later
+      });
+    }
+
+    // Clear cart
+    await this.clearCart(sessionId);
+
+    return order;
+  }
+
+  async getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]> {
+    const offset = (options.page - 1) * options.limit;
+    
+    let query = db.select().from(orders);
+    
+    if (options.status) {
+      query = query.where(eq(orders.status, options.status));
+    }
+    
+    return await query
+      .orderBy(desc(orders.createdAt))
+      .limit(options.limit)
+      .offset(offset);
+  }
+
+  async getOrderById(id: number): Promise<OrderWithItems | undefined> {
+    const [order] = await db.select().from(orders).where(eq(orders.id, id));
+    
+    if (!order) return undefined;
+
+    const orderItemsResult = await db
+      .select()
+      .from(orderItems)
+      .where(eq(orderItems.orderId, id));
+
+    const items = [];
+    for (const orderItem of orderItemsResult) {
+      const product = await this.getProductById(orderItem.productId);
+      if (product) {
+        items.push({
+          ...orderItem,
+          product
+        });
+      }
+    }
+
+    return {
+      ...order,
+      items: items,
+    };
+  }
+
+  async updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined> {
+    const updateData: any = { status, updatedAt: new Date() };
+    if (notes) {
+      updateData.notes = notes;
+    }
+
+    const [updatedOrder] = await db
+      .update(orders)
+      .set(updateData)
+      .where(eq(orders.id, id))
+      .returning();
+    
+    return updatedOrder || undefined;
   }
 }
 

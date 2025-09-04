@@ -7,6 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import SalesLanding from "@/pages/sales-landing";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
+import Checkout from "@/pages/checkout";
+import StaffPanel from "@/pages/staff-panel";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +18,8 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/products/:category" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
+      <Route path="/checkout" component={Checkout} />
+      <Route path="/staff" component={StaffPanel} />
       <Route component={NotFound} />
     </Switch>
   );

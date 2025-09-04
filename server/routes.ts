@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCartItemSchema, insertQuoteRequestSchema } from "@shared/schema";
+import { insertCartItemSchema, insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -69,7 +69,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Cart
   app.get("/api/cart", async (req, res) => {
     try {
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || 'anonymous';
       const cartItems = await storage.getCartItems(sessionId);
       res.json(cartItems);
     } catch (error) {
@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/cart", async (req, res) => {
     try {
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || 'anonymous';
       const cartItemData = insertCartItemSchema.parse({ 
         ...req.body, 
         sessionId 
@@ -132,11 +132,76 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete("/api/cart", async (req, res) => {
     try {
-      const sessionId = req.sessionID || 'anonymous';
+      const sessionId = (req as any).sessionID || 'anonymous';
       await storage.clearCart(sessionId);
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ message: "Failed to clear cart" });
+    }
+  });
+
+  // Checkout - Convert cart to order
+  app.post("/api/checkout", async (req, res) => {
+    try {
+      const sessionId = (req as any).sessionID || 'anonymous';
+      const orderData = insertOrderSchema.parse(req.body);
+      
+      const order = await storage.createOrderFromCart(sessionId, orderData);
+      res.status(201).json(order);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid order data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to create order" });
+    }
+  });
+
+  // Orders Management (for staff panel)
+  app.get("/api/orders", async (req, res) => {
+    try {
+      const { status, page = 1, limit = 20 } = req.query;
+      const orders = await storage.getOrders({
+        status: status as string,
+        page: parseInt(page as string),
+        limit: parseInt(limit as string)
+      });
+      res.json(orders);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch orders" });
+    }
+  });
+
+  app.get("/api/orders/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const order = await storage.getOrderById(id);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      res.json(order);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch order" });
+    }
+  });
+
+  app.patch("/api/orders/:id/status", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { status, notes } = req.body;
+      
+      const validStatuses = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
+      if (!validStatuses.includes(status)) {
+        return res.status(400).json({ message: "Invalid order status" });
+      }
+      
+      const updatedOrder = await storage.updateOrderStatus(id, status, notes);
+      if (!updatedOrder) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      res.json(updatedOrder);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update order status" });
     }
   });
 
