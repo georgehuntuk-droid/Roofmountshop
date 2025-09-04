@@ -8,6 +8,7 @@ import { CheckCircle, Star, Shield, Truck, Phone, Mail } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
+import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
 
 interface Product {
   id: number;
@@ -204,9 +205,9 @@ export default function SalesLanding() {
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
                     <img 
-                      src={compactKit.imageUrl} 
-                      alt={compactKit.name}
-                      className="w-full h-64 object-cover rounded-lg mb-4"
+                      src={miniMountProductImage} 
+                      alt="Compact Mini Mount Kit"
+                      className="w-full h-64 object-contain rounded-lg mb-4 bg-white"
                     />
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">
                       {compactKit.name}
