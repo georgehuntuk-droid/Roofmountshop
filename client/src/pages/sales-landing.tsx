@@ -317,20 +317,32 @@ export default function SalesLanding() {
       <section id="contact-section" className="py-20 bg-slate-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Need a Custom Quote?
+            Element Engineering and Design Ltd
           </h2>
           <p className="text-xl text-slate-300 mb-8">
             Get in touch for volume discounts, custom configurations, or technical support
           </p>
           
-          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-            <div className="flex items-center justify-center space-x-3">
-              <Phone className="w-6 h-6" />
-              <span className="text-lg">Call: 0800 123 4567</span>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-8">
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-slate-200">Registered Address</h3>
+              <div className="text-slate-300">
+                <p>Hunters Cottage</p>
+                <p>Sharcott</p>
+                <p>Pewsey</p>
+                <p>Wiltshire</p>
+                <p>SN9 5PA</p>
+              </div>
             </div>
-            <div className="flex items-center justify-center space-x-3">
-              <Mail className="w-6 h-6" />
-              <span className="text-lg">Email: sales@roofmountshop.com</span>
+            <div>
+              <h3 className="text-lg font-semibold mb-3 text-slate-200">Delivery/Unit Address</h3>
+              <div className="text-slate-300">
+                <p>Unit 2 Drovers Yard</p>
+                <p>Sharcott</p>
+                <p>Pewsey</p>
+                <p>Wiltshire</p>
+                <p>SN9 5PA</p>
+              </div>
             </div>
           </div>
 
