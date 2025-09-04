@@ -27,17 +27,17 @@ interface Product {
 
 export default function SalesLanding() {
   const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
-  const [roofMountSize, setRoofMountSize] = useState<'1.5m' | '2.5m'>('2.5m');
+  const [roofMountSize, setRoofMountSize] = useState<'1.25m' | '2.5m'>('2.5m');
 
   const { data: products = [], isLoading } = useQuery<Product[]>({
     queryKey: ['/api/products'],
   });
 
-  const professionalKit15m = products.find(p => p.slug === 'professional-15m-roof-mount-kit');
+  const professionalKit125m = products.find(p => p.slug === 'professional-125m-roof-mount-kit');
   const professionalKit25m = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
   const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
   
-  const selectedProfessionalKit = roofMountSize === '1.5m' ? professionalKit15m : professionalKit25m;
+  const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const addToCart = async (productId: number) => {
     await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
@@ -126,19 +126,19 @@ export default function SalesLanding() {
                     {/* Size Selection Dropdown */}
                     <div className="mb-4">
                       <label className="block text-sm font-medium text-slate-700 mb-2">Size Options:</label>
-                      <Select value={roofMountSize} onValueChange={(value: '1.5m' | '2.5m') => setRoofMountSize(value)}>
+                      <Select value={roofMountSize} onValueChange={(value: '1.25m' | '2.5m') => setRoofMountSize(value)}>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select kit size" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1.5m">1.5M Kit - £900</SelectItem>
+                          <SelectItem value="1.25m">1.25M Kit - £900</SelectItem>
                           <SelectItem value="2.5m">2.5M Kit - £1,200</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     
                     <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{roofMountSize === '1.5m' ? '900' : '1,200'}
+                      £{roofMountSize === '1.25m' ? '900' : '1,200'}
                     </div>
                   </div>
                   
@@ -177,7 +177,7 @@ export default function SalesLanding() {
                       }}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      Add to Cart - £{roofMountSize === '1.5m' ? '900' : '1,200'}
+                      Add to Cart - £{roofMountSize === '1.25m' ? '900' : '1,200'}
                     </Button>
                     <Button 
                       variant="outline" 

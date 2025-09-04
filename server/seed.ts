@@ -30,15 +30,15 @@ async function seed() {
   // Seed roof mount products
   await db.insert(products).values([
     {
-      name: "Professional 1.5M Roof Mount Kit",
-      slug: "professional-15m-roof-mount-kit",
-      sku: "RMK-150-PRO",
-      description: "Complete professional roof mounting system with 1.5 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for compact commercial installations requiring reliable performance.",
+      name: "Professional 1.25M Roof Mount Kit",
+      slug: "professional-125m-roof-mount-kit",
+      sku: "RMK-125-PRO",
+      description: "Complete professional roof mounting system with 1.25 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for compact commercial installations requiring reliable performance.",
       price: "900.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "Heavy Duty - 150kg",
+      loadCapacity: "Heavy Duty - 123kg",
       material: "Galvanized Steel Frame",
-      size: "1.5M Height, 76mm Pole",
+      size: "1.25M Height, 76mm Pole",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
@@ -50,7 +50,7 @@ async function seed() {
       description: "Complete professional roof mounting system with 2.5 metre 76mm top pole. Includes heavy-duty base plate, weatherproof sealing, and all installation hardware. Perfect for commercial installations requiring maximum height and reliable performance.",
       price: "1200.00",
       categoryId: roofMountsCategory.id,
-      loadCapacity: "Heavy Duty - 200kg",
+      loadCapacity: "Heavy Duty - 174kg",
       material: "Galvanized Steel Frame",
       size: "2.5M Height, 76mm Pole",
       inStock: true,
