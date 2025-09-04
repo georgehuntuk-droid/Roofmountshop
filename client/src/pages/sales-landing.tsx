@@ -169,6 +169,11 @@ export default function SalesLanding() {
             </p>
           </div>
 
+          {isLoading ? (
+            <div className="text-center text-slate-600">Loading products...</div>
+          ) : products.length === 0 ? (
+            <div className="text-center text-slate-600">No products available.</div>
+          ) : (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Professional Roof Mount Kit with Size Selection */}
             {selectedProfessionalKit && (
@@ -337,6 +342,7 @@ export default function SalesLanding() {
               </Card>
             )}
           </div>
+          )}
         </div>
       </section>
 
