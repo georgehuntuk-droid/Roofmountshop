@@ -45,11 +45,7 @@ export default function SalesLanding() {
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
     queryKey: ['/api/products'],
-    retry: 1,
   });
-
-  // Debug logging
-  console.log('Products query:', { products, isLoading, error, productsLength: products.length });
   
   const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({
     queryKey: ['/api/cart'],
@@ -60,14 +56,6 @@ export default function SalesLanding() {
   const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
   
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
-  
-  // Debug product matching
-  console.log('Product matching:', { 
-    professionalKit125m: professionalKit125m?.name, 
-    professionalKit25m: professionalKit25m?.name, 
-    compactKit: compactKit?.name,
-    selectedProfessionalKit: selectedProfessionalKit?.name
-  });
 
   const addToCart = async (productId: number) => {
     try {
@@ -183,10 +171,8 @@ export default function SalesLanding() {
 
           {isLoading ? (
             <div className="text-center text-slate-600">Loading products...</div>
-          ) : error ? (
-            <div className="text-center text-red-600">Error loading products: {error.message}</div>
           ) : products.length === 0 ? (
-            <div className="text-center text-slate-600">No products available. (Fetched {products.length} products)</div>
+            <div className="text-center text-slate-600">No products available.</div>
           ) : (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Professional Roof Mount Kit with Size Selection */}
