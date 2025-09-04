@@ -114,7 +114,7 @@ export default function SalesLanding() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setLocation('/staff')}
+                onClick={() => setLocation('/staff/login')}
                 className="text-slate-600"
               >
                 <Settings className="w-4 h-4 mr-1" />

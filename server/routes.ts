@@ -2,6 +2,30 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCartItemSchema, insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
+
+// Extend Express Request type to include session
+declare module 'express-session' {
+  interface SessionData {
+    staffUser?: {
+      username: string;
+      isAuthenticated: boolean;
+    };
+  }
+}
+
+// Authentication middleware
+const requireStaffAuth = (req: any, res: any, next: any) => {
+  if (req.session?.staffUser?.isAuthenticated) {
+    return next();
+  }
+  return res.status(401).json({ message: 'Unauthorized - Staff login required' });
+};
+
+// Simple staff credentials (in production, use proper user management)
+const STAFF_CREDENTIALS = {
+  username: 'staff',
+  password: 'roofmount2024' // Change this in production!
+};
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -156,8 +180,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Orders Management (for staff panel)
-  app.get("/api/orders", async (req, res) => {
+  // Staff Authentication
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (username === STAFF_CREDENTIALS.username && password === STAFF_CREDENTIALS.password) {
+        (req as any).session.staffUser = {
+          username,
+          isAuthenticated: true
+        };
+        res.json({ success: true, message: 'Login successful' });
+      } else {
+        res.status(401).json({ message: 'Invalid credentials' });
+      }
+    } catch (error) {
+      res.status(500).json({ message: 'Login failed' });
+    }
+  });
+
+  app.post("/api/auth/logout", async (req, res) => {
+    try {
+      (req as any).session.destroy((err: any) => {
+        if (err) {
+          return res.status(500).json({ message: 'Logout failed' });
+        }
+        res.json({ success: true, message: 'Logout successful' });
+      });
+    } catch (error) {
+      res.status(500).json({ message: 'Logout failed' });
+    }
+  });
+
+  app.get("/api/auth/check", async (req, res) => {
+    const isAuthenticated = (req as any).session?.staffUser?.isAuthenticated || false;
+    res.json({ isAuthenticated });
+  });
+
+  // Orders Management (for staff panel) - Protected routes
+  app.get("/api/orders", requireStaffAuth, async (req, res) => {
     try {
       const { status, page = 1, limit = 20 } = req.query;
       const orders = await storage.getOrders({
@@ -171,7 +232,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/orders/:id", async (req, res) => {
+  app.get("/api/orders/:id", requireStaffAuth, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const order = await storage.getOrderById(id);
@@ -184,7 +245,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/orders/:id/status", async (req, res) => {
+  app.patch("/api/orders/:id/status", requireStaffAuth, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const { status, notes } = req.body;

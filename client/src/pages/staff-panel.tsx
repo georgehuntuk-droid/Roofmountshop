@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -8,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Eye, Package, Truck, CheckCircle, XCircle, Clock, AlertCircle } from "lucide-react";
+import { Eye, Package, Truck, CheckCircle, XCircle, Clock, AlertCircle, LogOut } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 interface Order {
@@ -61,7 +62,24 @@ export default function StaffPanel() {
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<OrderWithItems | null>(null);
   const [statusUpdateNotes, setStatusUpdateNotes] = useState("");
+  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
+
+  // Check authentication
+  const { data: authCheck, isLoading: authLoading } = useQuery({
+    queryKey: ['/api/auth/check'],
+    queryFn: async () => {
+      const response = await apiRequest('/api/auth/check');
+      return response as { isAuthenticated: boolean };
+    },
+  });
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!authLoading && authCheck && !authCheck.isAuthenticated) {
+      setLocation('/staff/login');
+    }
+  }, [authCheck, authLoading, setLocation]);
 
   const { data: orders = [], isLoading, refetch } = useQuery({
     queryKey: ['/api/orders', selectedStatus === "all" ? "" : selectedStatus],
@@ -120,7 +138,16 @@ export default function StaffPanel() {
     );
   };
 
-  if (isLoading) {
+  const handleLogout = async () => {
+    try {
+      await apiRequest('/api/auth/logout', 'POST');
+      setLocation('/staff/login');
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+  };
+
+  if (authLoading || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-slate-600"></div>
@@ -128,12 +155,27 @@ export default function StaffPanel() {
     );
   }
 
+  // Don't render if not authenticated (will redirect)
+  if (!authCheck?.isAuthenticated) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 p-6">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">Staff Panel</h1>
-          <p className="text-slate-600">Manage orders and customer requests for Element Engineering and Design Ltd</p>
+        <div className="mb-8 flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900 mb-2">Staff Panel</h1>
+            <p className="text-slate-600">Manage orders and customer requests for RoofMount</p>
+          </div>
+          <Button 
+            variant="outline" 
+            onClick={handleLogout}
+            className="text-slate-600 hover:text-slate-900"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logout
+          </Button>
         </div>
 
         <Tabs defaultValue="orders" className="space-y-6">
