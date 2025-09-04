@@ -244,7 +244,7 @@ export default function SalesLanding() {
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{roofMountSize === '1.25m' ? '900' : '1,200'}
+                      Add to Cart - £{roofMountSize === '1.25m' ? '1,010' : '1,340'}
                     </Button>
                     <Button 
                       variant="outline" 
