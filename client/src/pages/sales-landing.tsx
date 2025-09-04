@@ -197,14 +197,14 @@ export default function SalesLanding() {
                           <SelectValue placeholder="Select kit size" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1.25m">1.25M Kit - £1,010</SelectItem>
+                          <SelectItem value="1.25m">1.25M Kit - £995</SelectItem>
                           <SelectItem value="2.5m">2.5M Kit - £1,340</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     
                     <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{roofMountSize === '1.25m' ? '1,010' : '1,340'}
+                      £{roofMountSize === '1.25m' ? '995' : '1,340'}
                     </div>
                   </div>
                   
@@ -244,7 +244,7 @@ export default function SalesLanding() {
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{roofMountSize === '1.25m' ? '1,010' : '1,340'}
+                      Add to Cart - £{roofMountSize === '1.25m' ? '995' : '1,340'}
                     </Button>
                     <Button 
                       variant="outline" 

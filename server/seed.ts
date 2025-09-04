@@ -34,7 +34,7 @@ async function seed() {
       slug: "professional-125m-roof-mount-kit",
       sku: "RMK-125-PRO",
       description: "Galvanized to BS ENISO 1461:1999. 1.25 metre pole without stays, 76Ø support poles standard. Lightweight construction with foot print 1200 x 1200. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. Concrete ballast not supplied.",
-      price: "1010.00",
+      price: "995.00",
       categoryId: roofMountsCategory.id,
       loadCapacity: "Heavy Duty - 123kg",
       material: "Galvanized to BS ENISO 1461:1999",
