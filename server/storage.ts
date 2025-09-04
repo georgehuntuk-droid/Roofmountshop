@@ -648,11 +648,15 @@ export class DatabaseStorage implements IStorage {
       throw new Error('Cart is empty');
     }
 
-    // Calculate total amount
-    const totalAmount = cartItemsList.reduce((total, item) => {
+    // Calculate amounts with VAT
+    const subtotalAmount = cartItemsList.reduce((total, item) => {
       const itemTotal = parseFloat(item.product.price) * item.quantity;
       return total + itemTotal;
     }, 0);
+    
+    const vatRate = 20.00; // 20% VAT
+    const vatAmount = (subtotalAmount * vatRate) / 100;
+    const totalAmount = subtotalAmount + vatAmount;
 
     // Generate order number
     const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
@@ -663,6 +667,9 @@ export class DatabaseStorage implements IStorage {
       .values({
         ...orderData,
         orderNumber,
+        subtotalAmount: subtotalAmount.toString(),
+        vatRate: vatRate.toString(),
+        vatAmount: vatAmount.toString(),
         totalAmount: totalAmount.toString(),
       })
       .returning();

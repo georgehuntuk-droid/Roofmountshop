@@ -54,6 +54,9 @@ export const orders = pgTable("orders", {
   customerCompany: text("customer_company"),
   shippingAddress: text("shipping_address").notNull(),
   billingAddress: text("billing_address"),
+  subtotalAmount: decimal("subtotal_amount", { precision: 10, scale: 2 }).notNull(),
+  vatRate: decimal("vat_rate", { precision: 5, scale: 2 }).notNull().default("20.00"), // VAT rate percentage
+  vatAmount: decimal("vat_amount", { precision: 10, scale: 2 }).notNull(),
   totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
   status: text("status").notNull().default("pending"), // pending, confirmed, processing, shipped, delivered, cancelled
   notes: text("notes"),

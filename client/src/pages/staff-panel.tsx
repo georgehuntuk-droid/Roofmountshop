@@ -21,6 +21,9 @@ interface Order {
   customerCompany?: string;
   shippingAddress: string;
   billingAddress?: string;
+  subtotalAmount: string;
+  vatRate: string;
+  vatAmount: string;
   totalAmount: string;
   status: string;
   notes?: string;
@@ -307,9 +310,17 @@ export default function StaffPanel() {
                                           </div>
                                         </div>
                                       ))}
-                                      <div className="border-t pt-3">
-                                        <div className="flex justify-between items-center font-semibold">
-                                          <span>Total:</span>
+                                      <div className="border-t pt-3 space-y-2">
+                                        <div className="flex justify-between items-center">
+                                          <span>Subtotal:</span>
+                                          <span>{formatCurrency(selectedOrder.subtotalAmount)}</span>
+                                        </div>
+                                        <div className="flex justify-between items-center text-sm text-slate-600">
+                                          <span>VAT ({selectedOrder.vatRate}%):</span>
+                                          <span>{formatCurrency(selectedOrder.vatAmount)}</span>
+                                        </div>
+                                        <div className="flex justify-between items-center font-semibold text-lg border-t pt-2">
+                                          <span>Total (inc. VAT):</span>
                                           <span>{formatCurrency(selectedOrder.totalAmount)}</span>
                                         </div>
                                       </div>

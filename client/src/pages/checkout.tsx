@@ -75,10 +75,19 @@ export default function Checkout() {
     },
   });
 
-  const calculateTotal = () => {
+  const calculateSubtotal = () => {
     return cartItems.reduce((total, item) => {
       return total + (parseFloat(item.product.price) * item.quantity);
     }, 0);
+  };
+  
+  const calculateVAT = () => {
+    const subtotal = calculateSubtotal();
+    return subtotal * 0.2; // 20% VAT
+  };
+  
+  const calculateTotal = () => {
+    return calculateSubtotal() + calculateVAT();
   };
 
   const formatCurrency = (amount: number) => {
@@ -162,9 +171,20 @@ export default function Checkout() {
                   
                   <Separator />
                   
-                  <div className="flex justify-between items-center font-semibold text-lg">
-                    <span>Total:</span>
-                    <span>{formatCurrency(calculateTotal())}</span>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span>Subtotal:</span>
+                      <span>{formatCurrency(calculateSubtotal())}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm text-slate-600">
+                      <span>VAT (20%):</span>
+                      <span>{formatCurrency(calculateVAT())}</span>
+                    </div>
+                    <Separator />
+                    <div className="flex justify-between items-center font-semibold text-lg">
+                      <span>Total (inc. VAT):</span>
+                      <span>{formatCurrency(calculateTotal())}</span>
+                    </div>
                   </div>
                 </div>
               </CardContent>
