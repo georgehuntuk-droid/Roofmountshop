@@ -11,6 +11,8 @@ export default function CartSidebar() {
   const { isOpen, closeCart, getTotalPrice } = useCartStore();
   const { items, updateCart, removeFromCart, clearCart, isUpdating, isRemoving } = useCart();
 
+  console.log('🔶 [DEBUG] Cart Sidebar - items:', items, 'isOpen:', isOpen);
+  
   const totalPrice = getTotalPrice();
 
   const handleQuantityChange = (id: number, currentQuantity: number, delta: number) => {

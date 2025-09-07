@@ -15,8 +15,11 @@ export function useCart() {
     refetchOnWindowFocus: true,
   });
 
+  console.log('🔷 [DEBUG] useCart - cartItems from query:', cartItems, 'isLoading:', isLoading);
+
   // Update Zustand store when cart data changes
   React.useEffect(() => {
+    console.log('🔷 [DEBUG] useCart - updating Zustand store with items:', cartItems);
     if (cartItems) {
       setItems(cartItems);
     }

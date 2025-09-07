@@ -155,7 +155,9 @@ export default function SalesLanding() {
       console.log('🔵 [DEBUG] Add to cart response:', response);
       
       // Invalidate and refetch cart data
+      console.log('🔵 [DEBUG] Invalidating cart queries');
       await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+      console.log('🔵 [DEBUG] Cart queries invalidated, should refetch now');
       
       // Show success feedback  
       toast({
