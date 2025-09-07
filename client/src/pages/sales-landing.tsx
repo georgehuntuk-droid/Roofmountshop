@@ -9,7 +9,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
-import { useCart } from "@/hooks/use-cart";
+import { useSimpleCart } from "@/hooks/use-simple-cart";
 import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/structured-data";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
@@ -31,17 +31,6 @@ interface Product {
   imageUrl: string;
 }
 
-interface CartItemWithProduct {
-  id: number;
-  sessionId: string;
-  productId: number;
-  quantity: number;
-  product: {
-    id: number;
-    name: string;
-    price: string;
-  };
-}
 
 export default function SalesLanding() {
   const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
@@ -73,7 +62,7 @@ export default function SalesLanding() {
     refetchOnMount: true
   });
   
-  const { items: cartItems, addToCart: mutateAddToCart, clearCart: mutateClearCart, totalItems } = useCart();
+  const { items: cartItems, addToCart, clearCart, totalItems, totalPrice, openCart, closeCart, updateQuantity, removeFromCart } = useSimpleCart();
 
   // Debug logging for production issues
   if (error) {
@@ -145,72 +134,24 @@ export default function SalesLanding() {
   
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
-  const addToCart = async (productId: number, quantity: number = 1) => {
-    setAddingToCart(productId);
-    try {
-      mutateAddToCart({ productId, quantity });
-      
-      // Show success feedback  
-      toast({
-        title: "Added to Cart!",
-        description: `${quantity} ${quantity === 1 ? 'kit' : 'kits'} added successfully`,
-        variant: "default",
-      });
-      
-      setShowCartSidebar(true);
-      
-    } catch (error) {
-      console.error('Failed to add item to cart:', error);
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : 'Failed to add item to cart. Please try again.',
-        variant: "destructive",
-      });
-    } finally {
-      setAddingToCart(null);
-    }
-  };
-
-  const updateCartQuantity = async (itemId: number, newQuantity: number) => {
-    try {
-      await apiRequest(`/api/cart/${itemId}`, 'PATCH', { quantity: newQuantity });
-      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
-      toast({
-        title: "Cart Updated",
-        description: "Quantity updated successfully",
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to update quantity",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const removeFromCart = async (itemId: number) => {
-    try {
-      await apiRequest(`/api/cart/${itemId}`, 'DELETE');
-      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
-      toast({
-        title: "Removed from Cart",
-        description: "Item removed successfully",
-      });
-    } catch (error) {
-      toast({
-        title: "Error", 
-        description: "Failed to remove item",
-        variant: "destructive",
-      });
-    }
-  };
-  
-  const getTotalItems = () => {
-    return totalItems;
-  };
-  
-  const getTotalPrice = () => {
-    return cartItems.reduce((total: number, item: CartItemWithProduct) => total + (parseFloat(item.product.price) * item.quantity), 0);
+  const handleAddToCart = (product: Product, quantity: number = 1) => {
+    setAddingToCart(product.id);
+    
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      sku: product.sku
+    }, quantity);
+    
+    toast({
+      title: "Added to Cart!",
+      description: `${quantity} ${quantity === 1 ? 'kit' : 'kits'} added successfully`,
+      variant: "default",
+    });
+    
+    openCart();
+    setAddingToCart(null);
   };
 
   const handleGetQuote = (product: Product) => {
@@ -271,9 +212,9 @@ export default function SalesLanding() {
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 Cart
-                {getTotalItems() > 0 && (
+                {totalItems > 0 && (
                   <span className="absolute -top-1 -right-1 bg-slate-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {getTotalItems()}
+                    {totalItems}
                   </span>
                 )}
               </Button>
@@ -354,7 +295,7 @@ export default function SalesLanding() {
                       <p className="text-slate-600 mb-4 text-sm">{product.description}</p>
                       <div className="space-y-2">
                         <Button 
-                          onClick={() => addToCart(product.id)}
+                          onClick={() => handleAddToCart(product)}
                           className="w-full bg-slate-600 hover:bg-slate-700"
                         >
                           <ShoppingCart className="w-4 h-4 mr-2" />
@@ -468,7 +409,7 @@ export default function SalesLanding() {
                       onClick={(e) => {
                         console.log('🟢 [DEBUG] Professional Kit button clicked:', { e, productId: selectedProfessionalKit.id, quantity: professionalQuantity });
                         e.stopPropagation();
-                        addToCart(selectedProfessionalKit.id, professionalQuantity);
+                        handleAddToCart(selectedProfessionalKit, professionalQuantity);
                       }}
                       disabled={addingToCart === selectedProfessionalKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
@@ -577,7 +518,7 @@ export default function SalesLanding() {
                     <Button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToCart(compactKit.id, compactQuantity);
+                        handleAddToCart(compactKit, compactQuantity);
                       }}
                       disabled={addingToCart === compactKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
@@ -693,17 +634,17 @@ export default function SalesLanding() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {cartItems.map((item: CartItemWithProduct) => (
-                      <div key={item.id} className="flex items-center space-x-4 p-4 bg-slate-50 rounded-lg">
+                    {cartItems.map((item) => (
+                      <div key={item.productId} className="flex items-center space-x-4 p-4 bg-slate-50 rounded-lg">
                         <div className="flex-1">
-                          <h3 className="font-semibold text-slate-900">{item.product.name}</h3>
-                          <p className="text-slate-600">£{item.product.price} + VAT</p>
+                          <h3 className="font-semibold text-slate-900">{item.productName}</h3>
+                          <p className="text-slate-600">£{item.productPrice} + VAT</p>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => updateCartQuantity(item.id, Math.max(1, item.quantity - 1))}
+                            onClick={() => updateQuantity(item.productId, Math.max(1, item.quantity - 1))}
                             className="w-8 h-8 p-0"
                           >
                             <Minus className="w-4 h-4" />
@@ -712,7 +653,7 @@ export default function SalesLanding() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
+                            onClick={() => updateQuantity(item.productId, item.quantity + 1))
                             className="w-8 h-8 p-0"
                           >
                             <Plus className="w-4 h-4" />
@@ -721,7 +662,7 @@ export default function SalesLanding() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => removeFromCart(item.id)}
+                          onClick={() => removeFromCart(item.productId)}
                           className="text-red-500 hover:text-red-700"
                         >
                           <X className="w-4 h-4" />
@@ -737,7 +678,7 @@ export default function SalesLanding() {
                 <div className="border-t p-6 space-y-4">
                   <div className="flex justify-between text-lg font-semibold">
                     <span>Total:</span>
-                    <span>£{getTotalPrice().toFixed(2)} + VAT</span>
+                    <span>£{totalPrice.toFixed(2)} + VAT</span>
                   </div>
                   <div className="space-y-2">
                     <Button
