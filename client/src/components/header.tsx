@@ -51,10 +51,6 @@ export default function Header() {
           <div className="flex justify-between items-center py-2 text-sm text-slate-600">
             <div className="flex items-center space-x-4">
               <div className="flex items-center">
-                <Phone className="h-3 w-3 mr-2" />
-                <span>+44 (0) 123 456 7890</span>
-              </div>
-              <div className="flex items-center">
                 <Mail className="h-3 w-3 mr-2" />
                 <span>sales@roofmount.co.uk</span>
               </div>
