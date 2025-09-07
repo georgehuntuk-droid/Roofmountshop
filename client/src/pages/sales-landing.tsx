@@ -9,6 +9,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
+import { useCart } from "@/hooks/use-cart";
 import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/structured-data";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
@@ -72,9 +73,7 @@ export default function SalesLanding() {
     refetchOnMount: true
   });
   
-  const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({
-    queryKey: ['/api/cart'],
-  });
+  const { items: cartItems, addToCart: mutateAddToCart, clearCart: mutateClearCart, totalItems } = useCart();
 
   // Debug logging for production issues
   if (error) {
@@ -147,17 +146,9 @@ export default function SalesLanding() {
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const addToCart = async (productId: number, quantity: number = 1) => {
-    console.log('🔵 [DEBUG] addToCart function called:', { productId, quantity });
     setAddingToCart(productId);
     try {
-      console.log(`🔵 [DEBUG] Making API request to add to cart: productId=${productId}, quantity=${quantity}`);
-      const response = await apiRequest('/api/cart', 'POST', { productId, quantity });
-      console.log('🔵 [DEBUG] Add to cart response:', response);
-      
-      // Invalidate and refetch cart data
-      console.log('🔵 [DEBUG] Invalidating cart queries');
-      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
-      console.log('🔵 [DEBUG] Cart queries invalidated, should refetch now');
+      mutateAddToCart({ productId, quantity });
       
       // Show success feedback  
       toast({
@@ -165,6 +156,8 @@ export default function SalesLanding() {
         description: `${quantity} ${quantity === 1 ? 'kit' : 'kits'} added successfully`,
         variant: "default",
       });
+      
+      setShowCartSidebar(true);
       
     } catch (error) {
       console.error('Failed to add item to cart:', error);
@@ -213,7 +206,7 @@ export default function SalesLanding() {
   };
   
   const getTotalItems = () => {
-    return cartItems.reduce((total, item) => total + item.quantity, 0);
+    return totalItems;
   };
   
   const getTotalPrice = () => {

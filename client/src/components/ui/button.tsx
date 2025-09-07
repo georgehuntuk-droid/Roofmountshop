@@ -40,25 +40,12 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, onClick, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
-    
-    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      console.log('🟡 [DEBUG] Button clicked:', { variant, size, disabled: props.disabled });
-      if (onClick && !props.disabled) {
-        try {
-          onClick(e);
-        } catch (error) {
-          console.error('🔴 [DEBUG] Button onClick error:', error);
-        }
-      }
-    };
-    
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
-        onClick={asChild ? onClick : handleClick}
         {...props}
       />
     )

@@ -1,65 +1,55 @@
-import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
-import { useCartStore } from '@/lib/cart-store';
 import type { CartItemWithProduct, InsertCartItem } from '@shared/schema';
 
 export function useCart() {
   const queryClient = useQueryClient();
-  const { setItems, addItem, removeItem, updateQuantity, clearCart } = useCartStore();
 
-  const { data: cartItems = [], isLoading } = useQuery<CartItemWithProduct[]>({
+  const { data: cartItems = [], isLoading, refetch } = useQuery<CartItemWithProduct[]>({
     queryKey: ['/api/cart'],
     staleTime: 0,
     refetchOnMount: true,
     refetchOnWindowFocus: true,
   });
 
-  console.log('🔷 [DEBUG] useCart - cartItems from query:', cartItems, 'isLoading:', isLoading);
-
-  // Update Zustand store when cart data changes
-  React.useEffect(() => {
-    console.log('🔷 [DEBUG] useCart - updating Zustand store with items:', cartItems);
-    if (cartItems) {
-      setItems(cartItems);
-    }
-  }, [cartItems, setItems]);
-
   const addToCartMutation = useMutation({
     mutationFn: async (data: Omit<InsertCartItem, 'sessionId'>) => {
-      const response = await apiRequest('POST', '/api/cart', data);
-      return response.json();
+      return await apiRequest('/api/cart', 'POST', data);
     },
-    onSuccess: (newItem) => {
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+    onSuccess: async () => {
+      // Force immediate refetch instead of just invalidating
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
     },
   });
 
   const updateCartMutation = useMutation({
     mutationFn: async ({ id, quantity }: { id: number; quantity: number }) => {
-      const response = await apiRequest('PATCH', `/api/cart/${id}`, { quantity });
-      return response.json();
+      return await apiRequest(`/api/cart/${id}`, 'PATCH', { quantity });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+    onSuccess: async () => {
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
     },
   });
 
   const removeFromCartMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest('DELETE', `/api/cart/${id}`);
+      return await apiRequest(`/api/cart/${id}`, 'DELETE');
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+    onSuccess: async () => {
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
     },
   });
 
   const clearCartMutation = useMutation({
     mutationFn: async () => {
-      await apiRequest('DELETE', '/api/cart');
+      return await apiRequest('/api/cart', 'DELETE');
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+    onSuccess: async () => {
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
     },
   });
 
@@ -74,5 +64,7 @@ export function useCart() {
     isUpdating: updateCartMutation.isPending,
     isRemoving: removeFromCartMutation.isPending,
     isClearing: clearCartMutation.isPending,
+    totalItems: cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    totalPrice: cartItems.reduce((sum, item) => sum + (parseFloat(item.product.price) * item.quantity), 0),
   };
 }

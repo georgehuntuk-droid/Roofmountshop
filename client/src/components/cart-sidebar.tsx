@@ -8,12 +8,8 @@ import { X, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function CartSidebar() {
-  const { isOpen, closeCart, getTotalPrice } = useCartStore();
-  const { items, updateCart, removeFromCart, clearCart, isUpdating, isRemoving } = useCart();
-
-  console.log('🔶 [DEBUG] Cart Sidebar - items:', items, 'isOpen:', isOpen);
-  
-  const totalPrice = getTotalPrice();
+  const { isOpen, closeCart } = useCartStore();
+  const { items, totalPrice, updateCart, removeFromCart, clearCart, isUpdating, isRemoving } = useCart();
 
   const handleQuantityChange = (id: number, currentQuantity: number, delta: number) => {
     const newQuantity = currentQuantity + delta;
