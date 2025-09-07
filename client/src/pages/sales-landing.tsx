@@ -207,7 +207,7 @@ export default function SalesLanding() {
               {/* Cart Button - Always Visible */}
               <Button 
                 variant="ghost" 
-                onClick={() => setShowCartSidebar(true)}
+                onClick={openCart}
                 className="text-slate-600 hover:text-slate-900 relative"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
@@ -600,8 +600,8 @@ export default function SalesLanding() {
       {/* Contact Section */}
       <ContactSection />
 
-      {/* Cart Sidebar */}
-      {showCartSidebar && (
+      {/* Cart Sidebar is now managed by useSimpleCart hook */}
+      {false && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           {/* Overlay */}
           <div 
@@ -653,7 +653,7 @@ export default function SalesLanding() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => updateQuantity(item.productId, item.quantity + 1))
+                            onClick={() => updateQuantity(item.productId, item.quantity + 1)}
                             className="w-8 h-8 p-0"
                           >
                             <Plus className="w-4 h-4" />
