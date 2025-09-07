@@ -47,11 +47,11 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Session middleware for staff authentication
+// Session middleware for cart and authentication
 app.use(session({
   secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
   resave: false,
-  saveUninitialized: false,
+  saveUninitialized: true, // Create sessions immediately for cart functionality
   cookie: {
     secure: process.env.NODE_ENV === 'production', // Enable secure cookies in production
     httpOnly: true,

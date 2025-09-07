@@ -223,7 +223,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Cart (now supports both anonymous and authenticated users)
   app.get("/api/cart", optionalCustomerAuth, async (req, res) => {
     try {
-      const sessionId = (req as any).sessionID || 'anonymous';
+      // Ensure session is created if it doesn't exist
+      if (!req.session) {
+        return res.status(500).json({ message: "Session not available" });
+      }
+      
+      const sessionId = req.sessionID;
       const customerId = (req as any).customer?.id;
       const cartItems = await storage.getCartItems(sessionId, customerId);
       console.log(`[API] /api/cart - Found ${cartItems.length} items for ${customerId ? `customer ${customerId}` : `session ${sessionId}`}`);
@@ -239,7 +244,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/cart", optionalCustomerAuth, async (req, res) => {
     try {
-      const sessionId = (req as any).sessionID || 'anonymous';
+      // Ensure session is created if it doesn't exist
+      if (!req.session) {
+        return res.status(500).json({ message: "Session not available" });
+      }
+      
+      const sessionId = req.sessionID;
       const customerId = (req as any).customer?.id;
       
       const cartItemData = insertCartItemSchema.parse({ 
