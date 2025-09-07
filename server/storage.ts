@@ -5,18 +5,23 @@ import {
   quoteRequests,
   orders,
   orderItems,
+  customers,
   type Category, 
   type Product, 
   type CartItem, 
   type QuoteRequest,
   type Order,
   type OrderItem,
+  type Customer,
   type InsertCategory, 
   type InsertProduct, 
   type InsertCartItem, 
   type InsertQuoteRequest,
   type InsertOrder,
   type InsertOrderItem,
+  type InsertCustomer,
+  type CustomerLogin,
+  type CustomerRegister,
   type ProductWithCategory,
   type CartItemWithProduct,
   type OrderWithItems
@@ -39,12 +44,19 @@ export interface IStorage {
   searchProducts(query: string): Promise<Product[]>;
   createProduct(product: InsertProduct): Promise<Product>;
 
+  // Customers
+  createCustomer(customer: InsertCustomer): Promise<Customer>;
+  getCustomerByEmail(email: string): Promise<Customer | undefined>;
+  getCustomerById(id: number): Promise<Customer | undefined>;
+  updateCustomer(id: number, updates: Partial<InsertCustomer>): Promise<Customer | undefined>;
+
   // Cart
-  getCartItems(sessionId: string): Promise<CartItemWithProduct[]>;
+  getCartItems(sessionId?: string, customerId?: number): Promise<CartItemWithProduct[]>;
   addToCart(cartItem: InsertCartItem): Promise<CartItem>;
   updateCartItem(id: number, quantity: number): Promise<CartItem | undefined>;
   removeFromCart(id: number): Promise<boolean>;
-  clearCart(sessionId: string): Promise<void>;
+  clearCart(sessionId?: string, customerId?: number): Promise<void>;
+  transferCartToCustomer(sessionId: string, customerId: number): Promise<void>;
 
   // Quote Requests
   createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
@@ -52,8 +64,8 @@ export interface IStorage {
 
   // Orders
   createOrder(orderData: any): Promise<Order>;
-  createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order>;
-  getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]>;
+  createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order>;
+  getOrders(options: { status?: string; page: number; limit: number; customerId?: number }): Promise<Order[]>;
   getOrderById(id: number): Promise<OrderWithItems | undefined>;
   updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined>;
 }
