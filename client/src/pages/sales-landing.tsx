@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -44,7 +44,9 @@ export default function SalesLanding() {
   const [roofMountSize, setRoofMountSize] = useState<'1.25m' | '2.5m'>('2.5m');
   const [professionalQuantity, setProfessionalQuantity] = useState(1);
   const [compactQuantity, setCompactQuantity] = useState(1);
+  const [addingToCart, setAddingToCart] = useState<number | null>(null);
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
     queryKey: ['/api/products'],
@@ -129,12 +131,27 @@ export default function SalesLanding() {
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const addToCart = async (productId: number, quantity: number = 1) => {
+    setAddingToCart(productId);
     try {
-      await apiRequest('/api/cart', 'POST', { productId, quantity });
-      // The cart query will automatically refetch due to query invalidation
+      console.log(`Adding to cart: productId=${productId}, quantity=${quantity}`);
+      const response = await apiRequest('/api/cart', 'POST', { productId, quantity });
+      console.log('Add to cart response:', response);
+      
+      // Invalidate and refetch cart data
+      await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+      
+      // Show success feedback
+      alert(`Added ${quantity} ${quantity === 1 ? 'kit' : 'kits'} to cart successfully!`);
+      
     } catch (error) {
       console.error('Failed to add item to cart:', error);
-      alert('Failed to add item to cart. Please try again.');
+      if (error instanceof Error) {
+        alert(`Failed to add item to cart: ${error.message}`);
+      } else {
+        alert('Failed to add item to cart. Please try again.');
+      }
+    } finally {
+      setAddingToCart(null);
     }
   };
   
@@ -392,10 +409,20 @@ export default function SalesLanding() {
                         e.stopPropagation();
                         addToCart(selectedProfessionalKit.id, professionalQuantity);
                       }}
+                      disabled={addingToCart === selectedProfessionalKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add {professionalQuantity} {professionalQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity).toLocaleString()} + VAT
+                      {addingToCart === selectedProfessionalKit.id ? (
+                        <>
+                          <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                          Adding...
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-5 h-5 mr-2" />
+                          Add {professionalQuantity} {professionalQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity).toLocaleString()} + VAT
+                        </>
+                      )}
                     </Button>
                     <Button 
                       variant="outline" 
@@ -491,10 +518,20 @@ export default function SalesLanding() {
                         e.stopPropagation();
                         addToCart(compactKit.id, compactQuantity);
                       }}
+                      disabled={addingToCart === compactKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add {compactQuantity} {compactQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{(590 * compactQuantity).toLocaleString()} + VAT
+                      {addingToCart === compactKit.id ? (
+                        <>
+                          <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                          Adding...
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-5 h-5 mr-2" />
+                          Add {compactQuantity} {compactQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{(590 * compactQuantity).toLocaleString()} + VAT
+                        </>
+                      )}
                     </Button>
                     <Button 
                       variant="outline" 
