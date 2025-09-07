@@ -263,6 +263,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const cartItem = await storage.addToCart(cartItemData);
       console.log(`[API] /api/cart POST - Added item to cart for ${customerId ? `customer ${customerId}` : `session ${sessionId}`}:`, cartItem);
+      
+      // Ensure the session is saved
+      req.session.save((err) => {
+        if (err) {
+          console.error('[API] Session save error:', err);
+        }
+      });
+      
       res.status(201).json(cartItem);
     } catch (error) {
       console.error('[API] Error adding item to cart:', error);

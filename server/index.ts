@@ -51,16 +51,18 @@ app.use(express.urlencoded({ extended: false }));
 
 // Session middleware for cart and authentication
 const isProduction = process.env.NODE_ENV === 'production' || !!process.env.REPL_SLUG;
+
+// For deployment, we need different settings to work with Replit's environment
 const sessionConfig = {
   secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
   resave: false,
   saveUninitialized: true, // Create sessions immediately for cart functionality
   name: 'roofmount.sid', // Custom session name
   cookie: {
-    secure: isProduction, // Enable secure cookies in production/deployment
+    secure: false, // Set to false for Replit deployment to avoid HTTPS issues
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24, // 24 hours
-    sameSite: isProduction ? 'none' as const : 'lax' as const, // Allow cross-site cookies in production
+    sameSite: 'lax' as const, // Use lax for better compatibility
   }
 };
 
@@ -70,7 +72,7 @@ app.use(session(sessionConfig));
 // Session debugging middleware
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/cart')) {
-    console.log(`[Session Debug] ${req.method} ${req.path} - Session ID: ${req.sessionID}, Session exists: ${!!req.session}`);
+    console.log(`[Session Debug] ${req.method} ${req.path} - Session ID: ${req.sessionID}, Session exists: ${!!req.session}, Headers: ${JSON.stringify(req.headers.cookie)}`);
   }
   next();
 });
