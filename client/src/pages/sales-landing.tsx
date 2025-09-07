@@ -58,11 +58,18 @@ export default function SalesLanding() {
   }
   if (products.length > 0) {
     console.log('Products loaded successfully:', products.length);
+    console.log('All products:', products.map(p => ({ id: p.id, name: p.name, slug: p.slug })));
   }
 
   const professionalKit125m = products.find(p => p.slug === 'professional-125m-roof-mount-kit');
   const professionalKit25m = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
   const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
+  
+  console.log('Product filtering results:', {
+    professionalKit125m: professionalKit125m ? professionalKit125m.name : 'NOT FOUND',
+    professionalKit25m: professionalKit25m ? professionalKit25m.name : 'NOT FOUND',
+    compactKit: compactKit ? compactKit.name : 'NOT FOUND'
+  });
   
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
@@ -200,6 +207,11 @@ export default function SalesLanding() {
             <div className="text-center text-slate-600">Loading products...</div>
           ) : products.length === 0 ? (
             <div className="text-center text-slate-600">No products available.</div>
+          ) : !selectedProfessionalKit && !compactKit ? (
+            <div className="text-center text-slate-600">
+              <p>Products loaded but none matched expected slugs.</p>
+              <p className="text-sm">Found {products.length} products: {products.map(p => p.slug).join(', ')}</p>
+            </div>
           ) : (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Professional Roof Mount Kit with Size Selection */}
