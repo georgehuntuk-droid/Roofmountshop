@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/lib/cart-store";
+import { useCustomerAuth } from "@/hooks/useCustomerAuth";
 import { 
   Search, 
   ShoppingCart, 
@@ -11,7 +12,10 @@ import {
   Phone, 
   Mail, 
   Settings,
-  ChevronDown 
+  ChevronDown,
+  User,
+  LogIn,
+  UserPlus
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -29,6 +33,7 @@ export default function Header() {
   const [location] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const { toggleCart, getTotalItems } = useCartStore();
+  const { customer, isLoggedIn } = useCustomerAuth();
   const totalItems = getTotalItems();
 
   const handleSearch = (e: React.FormEvent) => {
@@ -55,6 +60,27 @@ export default function Header() {
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
+              {isLoggedIn ? (
+                <>
+                  <Link href="/account" className="hover:text-primary transition-colors flex items-center">
+                    <User className="h-3 w-3 mr-1" />
+                    {customer?.firstName}
+                  </Link>
+                  <span>|</span>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="hover:text-primary transition-colors flex items-center">
+                    <LogIn className="h-3 w-3 mr-1" />
+                    Login
+                  </Link>
+                  <Link href="/register" className="hover:text-primary transition-colors flex items-center">
+                    <UserPlus className="h-3 w-3 mr-1" />
+                    Register
+                  </Link>
+                  <span>|</span>
+                </>
+              )}
               <Link href="#" className="hover:text-primary transition-colors">
                 Trade Account
               </Link>
@@ -168,6 +194,23 @@ export default function Header() {
                   <Link href="/products/mini-mounts" className="text-lg font-medium">Mini Mounts</Link>
                   <Link href="/about" className="text-lg font-medium">About</Link>
                   <Link href="/contact" className="text-lg font-medium">Contact</Link>
+                  {isLoggedIn ? (
+                    <Link href="/account" className="text-lg font-medium flex items-center border-t pt-4">
+                      <User className="h-4 w-4 mr-2" />
+                      My Account
+                    </Link>
+                  ) : (
+                    <>
+                      <Link href="/login" className="text-lg font-medium flex items-center border-t pt-4">
+                        <LogIn className="h-4 w-4 mr-2" />
+                        Login
+                      </Link>
+                      <Link href="/register" className="text-lg font-medium flex items-center">
+                        <UserPlus className="h-4 w-4 mr-2" />
+                        Register
+                      </Link>
+                    </>
+                  )}
                 </nav>
               </SheetContent>
             </Sheet>
