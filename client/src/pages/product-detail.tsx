@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import type { ProductWithCategory } from "@shared/schema";
 
 export default function ProductDetail() {
@@ -20,6 +21,17 @@ export default function ProductDetail() {
 
   const { data: product, isLoading, error } = useQuery<ProductWithCategory>({
     queryKey: [`/api/products/${slug}`],
+  });
+
+  // SEO optimization for product pages
+  useSEO({
+    title: product ? `${product.name} - Professional Roof Mounting | The Roof Mount Shop` : `Product Details - The Roof Mount Shop`,
+    description: product ? `${product.description.slice(0, 150)}... Professional UK supplier with fast delivery and expert support. Price: ${product.price} + VAT.` : `Professional roof mounting systems with expert support and fast UK delivery.`,
+    keywords: product ? `${product.name}, roof mount, ${product.sku}, professional mounting, UK supplier` : `roof mount, professional mounting, UK supplier`,
+    ogTitle: product ? `${product.name} | The Roof Mount Shop` : `Product | The Roof Mount Shop`,
+    ogDescription: product ? `${product.description.slice(0, 100)}... Price: ${product.price} + VAT. Fast UK delivery.` : `Professional roof mounting systems with fast UK delivery.`,
+    ogUrl: `https://roofmount.co.uk/product/${slug}`,
+    canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
 
   const handleAddToCart = () => {

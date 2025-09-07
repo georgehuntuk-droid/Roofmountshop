@@ -8,6 +8,7 @@ import { CheckCircle, Star, Shield, Truck, Phone, Mail, ShoppingCart, Settings, 
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
@@ -50,6 +51,17 @@ export default function SalesLanding() {
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // SEO optimization for home page
+  useSEO({
+    title: "The Roof Mount Shop - Professional Roof Mounting Systems | UK's Leading Supplier",
+    description: "Premium roof mounting systems in the UK. Professional Roof Mount Kits (1.25m & 2.5m) from £1,085, Compact Mini Mount Kits from £590. Fast delivery, expert support, competitive prices + VAT.",
+    keywords: "roof mount kit UK, professional roof mounting, mini mount kit, roofmount systems, industrial mounting solutions, UK roof equipment, commercial mounting",
+    ogTitle: "Professional Roof Mounting Systems | The Roof Mount Shop UK",
+    ogDescription: "UK's leading supplier of professional roof mounting systems. Shop Professional & Compact kits with fast delivery and expert support.",
+    ogUrl: "https://roofmount.co.uk/",
+    canonicalUrl: "https://roofmount.co.uk/"
+  });
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
     queryKey: ['/api/products'],
