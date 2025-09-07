@@ -210,7 +210,32 @@ export default function SalesLanding() {
           {isLoading ? (
             <div className="text-center text-slate-600">Loading products...</div>
           ) : products.length === 0 ? (
-            <div className="text-center text-slate-600">No products available.</div>
+            <div className="text-center text-slate-600">
+              <p className="mb-4">Unable to load products from database.</p>
+              <div className="space-y-4">
+                <div className="p-4 bg-white border rounded shadow">
+                  <h3 className="text-xl font-bold mb-2">Professional 1.25M Roof Mount Kit</h3>
+                  <p className="text-2xl font-bold text-slate-600 mb-2">£1,085 + VAT</p>
+                  <Button className="w-full bg-slate-600 hover:bg-slate-700">
+                    Contact for Availability
+                  </Button>
+                </div>
+                <div className="p-4 bg-white border rounded shadow">
+                  <h3 className="text-xl font-bold mb-2">Professional 2.5M Roof Mount Kit</h3>
+                  <p className="text-2xl font-bold text-slate-600 mb-2">£1,430 + VAT</p>
+                  <Button className="w-full bg-slate-600 hover:bg-slate-700">
+                    Contact for Availability
+                  </Button>
+                </div>
+                <div className="p-4 bg-white border rounded shadow">
+                  <h3 className="text-xl font-bold mb-2">Compact Mini Mount Kit</h3>
+                  <p className="text-2xl font-bold text-slate-600 mb-2">£590 + VAT</p>
+                  <Button className="w-full bg-slate-600 hover:bg-slate-700">
+                    Contact for Availability
+                  </Button>
+                </div>
+              </div>
+            </div>
           ) : !selectedProfessionalKit && !compactKit ? (
             // Fallback: Show all products as simple cards if filtering fails
             <div className="space-y-8">
