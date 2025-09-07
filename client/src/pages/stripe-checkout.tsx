@@ -13,8 +13,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { ShoppingCart, CreditCard, User, MapPin } from "lucide-react";
-import { useLocation } from "wouter";
+import { ShoppingCart, CreditCard, User, MapPin, LogIn, UserPlus } from "lucide-react";
+import { useLocation, Link } from "wouter";
+import { useCustomerAuth } from "@/hooks/useCustomerAuth";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
@@ -322,6 +323,7 @@ export default function StripeCheckout() {
   const [clientSecret, setClientSecret] = useState("");
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  const { customer, isLoggedIn } = useCustomerAuth();
 
   const { data: cartItems = [], isLoading } = useQuery<CartItemWithProduct[]>({
     queryKey: ['/api/cart'],
@@ -337,7 +339,7 @@ export default function StripeCheckout() {
   const total = calculateTotal();
 
   useEffect(() => {
-    if (cartItems.length > 0) {
+    if (cartItems.length > 0 && total > 0 && isLoggedIn) {
       // Create PaymentIntent as soon as the page loads with items
       apiRequest('/api/create-payment-intent', 'POST', { amount: total })
         .then((res) => res.json())
@@ -347,13 +349,13 @@ export default function StripeCheckout() {
         .catch((error) => {
           console.error('Error creating payment intent:', error);
           toast({
-            title: "Payment Setup Failed",
+            title: "Payment Setup Failed", 
             description: "Unable to initialize payment. Please refresh and try again.",
             variant: "destructive",
           });
         });
     }
-  }, [cartItems, total, toast]);
+  }, [cartItems.length, total, isLoggedIn, toast]);
 
   if (isLoading) {
     return (
@@ -375,6 +377,67 @@ export default function StripeCheckout() {
           <Button onClick={() => setLocation('/')}>
             Continue Shopping
           </Button>
+        </div>
+      </div>
+    );
+  }
+
+  // Customer authentication prompt for checkout
+  if (!isLoggedIn) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-8">
+            <User className="h-16 w-16 text-primary mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-slate-800 mb-2">Account Required</h1>
+            <p className="text-slate-600">Please login or create an account to complete your order</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <LogIn className="mr-2 h-5 w-5" />
+                  Existing Customer
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600 mb-4">
+                  Already have an account? Sign in to access your order history and saved information.
+                </p>
+                <Link href="/login">
+                  <Button className="w-full">
+                    Sign In
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <UserPlus className="mr-2 h-5 w-5" />
+                  New Customer
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600 mb-4">
+                  Create an account for faster checkout, order tracking, and exclusive offers.
+                </p>
+                <Link href="/register">
+                  <Button variant="outline" className="w-full">
+                    Create Account
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-8 text-center">
+            <Button variant="ghost" onClick={() => setLocation("/")}>
+              ← Continue Shopping
+            </Button>
+          </div>
         </div>
       </div>
     );

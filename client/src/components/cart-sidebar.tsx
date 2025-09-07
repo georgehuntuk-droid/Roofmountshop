@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { X, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import { Link } from "wouter";
 
 export default function CartSidebar() {
   const { isOpen, closeCart, getTotalPrice } = useCartStore();
@@ -120,9 +121,11 @@ export default function CartSidebar() {
                 </div>
 
                 <div className="space-y-2">
-                  <Button className="w-full" size="lg">
-                    Proceed to Checkout
-                  </Button>
+                  <Link href="/checkout">
+                    <Button className="w-full" size="lg">
+                      Proceed to Checkout
+                    </Button>
+                  </Link>
                   
                   <Button 
                     variant="outline" 
