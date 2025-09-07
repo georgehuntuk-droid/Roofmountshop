@@ -17,6 +17,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
   const { toast } = useToast();
 
   const handleAddToCart = (e: React.MouseEvent) => {
+    console.log('🟢 [DEBUG] Product card add to cart clicked:', { productId: product.id, event: e });
     e.preventDefault();
     e.stopPropagation();
     

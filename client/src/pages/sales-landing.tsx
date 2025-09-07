@@ -147,11 +147,12 @@ export default function SalesLanding() {
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const addToCart = async (productId: number, quantity: number = 1) => {
+    console.log('🔵 [DEBUG] addToCart function called:', { productId, quantity });
     setAddingToCart(productId);
     try {
-      console.log(`Adding to cart: productId=${productId}, quantity=${quantity}`);
+      console.log(`🔵 [DEBUG] Making API request to add to cart: productId=${productId}, quantity=${quantity}`);
       const response = await apiRequest('/api/cart', 'POST', { productId, quantity });
-      console.log('Add to cart response:', response);
+      console.log('🔵 [DEBUG] Add to cart response:', response);
       
       // Invalidate and refetch cart data
       await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
@@ -470,6 +471,7 @@ export default function SalesLanding() {
                   <div className="space-y-3">
                     <Button 
                       onClick={(e) => {
+                        console.log('🟢 [DEBUG] Professional Kit button clicked:', { e, productId: selectedProfessionalKit.id, quantity: professionalQuantity });
                         e.stopPropagation();
                         addToCart(selectedProfessionalKit.id, professionalQuantity);
                       }}
