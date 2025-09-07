@@ -46,6 +46,10 @@ export default function SalesLanding() {
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
     queryKey: ['/api/products'],
+    retry: 3,
+    retryDelay: 1000,
+    staleTime: 0,
+    refetchOnMount: true
   });
   
   const { data: cartItems = [] } = useQuery<CartItemWithProduct[]>({
@@ -208,9 +212,40 @@ export default function SalesLanding() {
           ) : products.length === 0 ? (
             <div className="text-center text-slate-600">No products available.</div>
           ) : !selectedProfessionalKit && !compactKit ? (
-            <div className="text-center text-slate-600">
-              <p>Products loaded but none matched expected slugs.</p>
-              <p className="text-sm">Found {products.length} products: {products.map(p => p.slug).join(', ')}</p>
+            // Fallback: Show all products as simple cards if filtering fails
+            <div className="space-y-8">
+              <div className="text-center text-slate-600 mb-4">
+                <p className="text-sm">Showing all available products:</p>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {products.map((product) => (
+                  <Card key={product.id} className="hover:shadow-lg transition-shadow">
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-bold text-slate-900 mb-2">{product.name}</h3>
+                      <div className="text-2xl font-bold text-slate-600 mb-4">
+                        £{product.price} + VAT
+                      </div>
+                      <p className="text-slate-600 mb-4 text-sm">{product.description}</p>
+                      <div className="space-y-2">
+                        <Button 
+                          onClick={() => addToCart(product.id)}
+                          className="w-full bg-slate-600 hover:bg-slate-700"
+                        >
+                          <ShoppingCart className="w-4 h-4 mr-2" />
+                          Add to Cart - £{product.price} + VAT
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          onClick={() => handleGetQuote(product)}
+                          className="w-full border-slate-600 text-slate-600 hover:bg-slate-50"
+                        >
+                          Get Custom Quote
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           ) : (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">

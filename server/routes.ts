@@ -46,7 +46,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: "healthy", 
         timestamp: new Date().toISOString(),
         productsCount: dbCheck.length,
-        environment: process.env.NODE_ENV || 'development'
+        environment: process.env.NODE_ENV || 'development',
+        products: dbCheck.map(p => ({ id: p.id, name: p.name, slug: p.slug })),
+        origin: req.headers.origin || 'no-origin',
+        userAgent: req.headers['user-agent'] || 'no-user-agent'
       });
     } catch (error) {
       console.error('[API] Health check failed:', error);
@@ -54,6 +57,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: "unhealthy", 
         error: error instanceof Error ? error.message : 'Unknown error',
         timestamp: new Date().toISOString()
+      });
+    }
+  });
+
+  // Simple debug endpoint that bypasses all complex logic
+  app.get("/api/debug/products", async (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    
+    try {
+      const products = await storage.getProducts();
+      console.log('[DEBUG] Products endpoint called, returning:', products.length, 'products');
+      res.json({
+        success: true,
+        count: products.length,
+        products: products
+      });
+    } catch (error) {
+      console.error('[DEBUG] Error in debug products endpoint:', error);
+      res.status(500).json({
+        success: false,
+        error: error instanceof Error ? error.message : 'Unknown error'
       });
     }
   });
