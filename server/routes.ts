@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCartItemSchema, insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
+import { insertCartItemSchema, insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema, customerLoginSchema, customerRegisterSchema } from "@shared/schema";
+import { authenticateCustomer, optionalCustomerAuth, registerCustomer, loginCustomer } from "./customer-auth";
 import { sendOrderStatusEmail } from "./emailService";
 import Stripe from "stripe";
 
@@ -19,6 +20,7 @@ declare module 'express-session' {
       username: string;
       isAuthenticated: boolean;
     };
+    customerId?: number;
   }
 }
 
@@ -152,12 +154,79 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Cart
-  app.get("/api/cart", async (req, res) => {
+  // Customer Authentication Routes
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const customerData = customerRegisterSchema.parse(req.body);
+      const customer = await registerCustomer(customerData);
+      
+      // Auto-login after registration
+      (req.session as any).customerId = customer.id;
+      
+      res.status(201).json({
+        id: customer.id,
+        email: customer.email,
+        firstName: customer.firstName,
+        lastName: customer.lastName,
+        phone: customer.phone,
+        company: customer.company
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid registration data", errors: error.errors });
+      }
+      res.status(400).json({ message: error instanceof Error ? error.message : "Registration failed" });
+    }
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const loginData = customerLoginSchema.parse(req.body);
+      const customer = await loginCustomer(loginData);
+      
+      // Store customer ID in session
+      (req.session as any).customerId = customer.id;
+      
+      res.json({
+        id: customer.id,
+        email: customer.email,
+        firstName: customer.firstName,
+        lastName: customer.lastName,
+        phone: customer.phone,
+        company: customer.company
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid login data", errors: error.errors });
+      }
+      res.status(401).json({ message: error instanceof Error ? error.message : "Login failed" });
+    }
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    (req.session as any).customerId = undefined;
+    res.json({ message: "Logged out successfully" });
+  });
+
+  app.get("/api/auth/me", authenticateCustomer, (req, res) => {
+    const customer = (req as any).customer;
+    res.json({
+      id: customer.id,
+      email: customer.email,
+      firstName: customer.firstName,
+      lastName: customer.lastName,
+      phone: customer.phone,
+      company: customer.company
+    });
+  });
+
+  // Cart (now supports both anonymous and authenticated users)
+  app.get("/api/cart", optionalCustomerAuth, async (req, res) => {
     try {
       const sessionId = (req as any).sessionID || 'anonymous';
-      const cartItems = await storage.getCartItems(sessionId);
-      console.log(`[API] /api/cart - Found ${cartItems.length} items for session ${sessionId}`);
+      const customerId = (req as any).customer?.id;
+      const cartItems = await storage.getCartItems(sessionId, customerId);
+      console.log(`[API] /api/cart - Found ${cartItems.length} items for ${customerId ? `customer ${customerId}` : `session ${sessionId}`}`);
       res.json(cartItems);
     } catch (error) {
       console.error('[API] Error fetching cart items:', error);

@@ -589,11 +589,36 @@ export class DatabaseStorage implements IStorage {
     return product;
   }
 
-  async getCartItems(sessionId: string): Promise<CartItemWithProduct[]> {
-    const items = await db
+  // Customer operations
+  async createCustomer(customer: InsertCustomer): Promise<Customer> {
+    const [newCustomer] = await db.insert(customers).values(customer).returning();
+    return newCustomer;
+  }
+
+  async getCustomerByEmail(email: string): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.email, email));
+    return customer;
+  }
+
+  async getCustomerById(id: number): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.id, id));
+    return customer;
+  }
+
+  async updateCustomer(id: number, updates: Partial<InsertCustomer>): Promise<Customer | undefined> {
+    const [customer] = await db.update(customers)
+      .set(updates)
+      .where(eq(customers.id, id))
+      .returning();
+    return customer;
+  }
+
+  async getCartItems(sessionId?: string, customerId?: number): Promise<CartItemWithProduct[]> {
+    let query = db
       .select({
         id: cartItems.id,
         sessionId: cartItems.sessionId,
+        customerId: cartItems.customerId,
         productId: cartItems.productId,
         quantity: cartItems.quantity,
         product: {
@@ -614,29 +639,37 @@ export class DatabaseStorage implements IStorage {
         },
       })
       .from(cartItems)
-      .innerJoin(products, eq(cartItems.productId, products.id))
-      .where(eq(cartItems.sessionId, sessionId));
+      .innerJoin(products, eq(cartItems.productId, products.id));
 
-    return items;
+    if (customerId) {
+      query = query.where(eq(cartItems.customerId, customerId));
+    } else if (sessionId) {
+      query = query.where(and(eq(cartItems.sessionId, sessionId), sql`${cartItems.customerId} IS NULL`));
+    }
+
+    return await query;
   }
 
   async addToCart(insertCartItem: InsertCartItem): Promise<CartItem> {
     // Check if item already exists
+    const whereConditions = [eq(cartItems.productId, insertCartItem.productId)];
+    
+    if (insertCartItem.customerId) {
+      whereConditions.push(eq(cartItems.customerId, insertCartItem.customerId));
+    } else if (insertCartItem.sessionId) {
+      whereConditions.push(eq(cartItems.sessionId, insertCartItem.sessionId));
+    }
+
     const [existingItem] = await db
       .select()
       .from(cartItems)
-      .where(
-        and(
-          eq(cartItems.sessionId, insertCartItem.sessionId),
-          eq(cartItems.productId, insertCartItem.productId)
-        )
-      );
+      .where(and(...whereConditions));
 
     if (existingItem) {
       // Update quantity
       const [updatedItem] = await db
         .update(cartItems)
-        .set({ quantity: existingItem.quantity + insertCartItem.quantity })
+        .set({ quantity: existingItem.quantity + (insertCartItem.quantity || 1) })
         .where(eq(cartItems.id, existingItem.id))
         .returning();
       return updatedItem;
@@ -644,7 +677,10 @@ export class DatabaseStorage implements IStorage {
       // Create new item
       const [cartItem] = await db
         .insert(cartItems)
-        .values(insertCartItem)
+        .values({
+          ...insertCartItem,
+          quantity: insertCartItem.quantity || 1
+        })
         .returning();
       return cartItem;
     }
@@ -664,8 +700,18 @@ export class DatabaseStorage implements IStorage {
     return (result.rowCount || 0) > 0;
   }
 
-  async clearCart(sessionId: string): Promise<void> {
-    await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
+  async clearCart(sessionId?: string, customerId?: number): Promise<void> {
+    if (customerId) {
+      await db.delete(cartItems).where(eq(cartItems.customerId, customerId));
+    } else if (sessionId) {
+      await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
+    }
+  }
+
+  async transferCartToCustomer(sessionId: string, customerId: number): Promise<void> {
+    await db.update(cartItems)
+      .set({ customerId, sessionId: null })
+      .where(eq(cartItems.sessionId, sessionId));
   }
 
   async createQuoteRequest(insertQuoteRequest: InsertQuoteRequest): Promise<QuoteRequest> {
