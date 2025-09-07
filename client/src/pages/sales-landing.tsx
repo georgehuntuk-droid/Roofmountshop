@@ -210,7 +210,7 @@ export default function SalesLanding() {
   };
   
   const getTotalPrice = () => {
-    return cartItems.reduce((total, item) => total + (parseFloat(item.product.price) * item.quantity), 0);
+    return cartItems.reduce((total: number, item: CartItemWithProduct) => total + (parseFloat(item.product.price) * item.quantity), 0);
   };
 
   const handleGetQuote = (product: Product) => {
@@ -693,7 +693,7 @@ export default function SalesLanding() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {cartItems.map((item) => (
+                    {cartItems.map((item: CartItemWithProduct) => (
                       <div key={item.id} className="flex items-center space-x-4 p-4 bg-slate-50 rounded-lg">
                         <div className="flex-1">
                           <h3 className="font-semibold text-slate-900">{item.product.name}</h3>
