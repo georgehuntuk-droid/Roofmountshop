@@ -1,3 +1,4 @@
+import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useCartStore } from '@/lib/cart-store';
@@ -9,10 +10,17 @@ export function useCart() {
 
   const { data: cartItems = [], isLoading } = useQuery<CartItemWithProduct[]>({
     queryKey: ['/api/cart'],
-    onSuccess: (data) => {
-      setItems(data);
-    },
+    staleTime: 0,
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
   });
+
+  // Update Zustand store when cart data changes
+  React.useEffect(() => {
+    if (cartItems) {
+      setItems(cartItems);
+    }
+  }, [cartItems, setItems]);
 
   const addToCartMutation = useMutation({
     mutationFn: async (data: Omit<InsertCartItem, 'sessionId'>) => {

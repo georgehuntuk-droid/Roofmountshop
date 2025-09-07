@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { Phone, Mail, Clock } from "lucide-react";
+import { Mail, Clock } from "lucide-react";
 import type { InsertQuoteRequest } from "@shared/schema";
 
 export default function ContactSection() {
@@ -69,13 +69,6 @@ export default function ContactSection() {
             </p>
             
             <div className="space-y-4">
-              <div className="flex items-center">
-                <Phone className="text-primary mr-4 text-xl flex-shrink-0" />
-                <div>
-                  <div className="font-semibold">Phone Support</div>
-                  <div className="text-slate-300">+44 (0) 123 456 7890</div>
-                </div>
-              </div>
               <div className="flex items-center">
                 <Mail className="text-primary mr-4 text-xl flex-shrink-0" />
                 <div>
