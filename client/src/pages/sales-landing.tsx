@@ -52,6 +52,14 @@ export default function SalesLanding() {
     queryKey: ['/api/cart'],
   });
 
+  // Debug logging for production issues
+  if (error) {
+    console.error('Products API error:', error);
+  }
+  if (products.length > 0) {
+    console.log('Products loaded successfully:', products.length);
+  }
+
   const professionalKit125m = products.find(p => p.slug === 'professional-125m-roof-mount-kit');
   const professionalKit25m = products.find(p => p.slug === 'professional-25m-roof-mount-kit');
   const compactKit = products.find(p => p.slug === 'compact-mini-mount-kit');
@@ -85,6 +93,24 @@ export default function SalesLanding() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-slate-600"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Products</h2>
+          <p className="text-gray-600 mb-4">Unable to load product data from the server.</p>
+          <p className="text-sm text-gray-500">Error: {error instanceof Error ? error.message : 'Unknown error'}</p>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     );
   }
@@ -203,14 +229,14 @@ export default function SalesLanding() {
                           <SelectValue placeholder="Select kit size" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1.25m">1.25M Kit - £995 + VAT</SelectItem>
-                          <SelectItem value="2.5m">2.5M Kit - £1,340 + VAT</SelectItem>
+                          <SelectItem value="1.25m">1.25M Kit - £1,085 + VAT</SelectItem>
+                          <SelectItem value="2.5m">2.5M Kit - £1,430 + VAT</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     
                     <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{roofMountSize === '1.25m' ? '995' : '1,340'}
+                      £{roofMountSize === '1.25m' ? '1,085' : '1,430'}
                       <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                     </div>
                   </div>
@@ -251,7 +277,7 @@ export default function SalesLanding() {
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{roofMountSize === '1.25m' ? '995' : '1,340'} + VAT
+                      Add to Cart - £{roofMountSize === '1.25m' ? '1,085' : '1,430'} + VAT
                     </Button>
                     <Button 
                       variant="outline" 

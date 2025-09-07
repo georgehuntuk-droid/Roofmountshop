@@ -38,6 +38,26 @@ const STAFF_CREDENTIALS = {
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Health check endpoint for debugging production issues
+  app.get("/api/health", async (req, res) => {
+    try {
+      const dbCheck = await storage.getProducts();
+      res.json({ 
+        status: "healthy", 
+        timestamp: new Date().toISOString(),
+        productsCount: dbCheck.length,
+        environment: process.env.NODE_ENV || 'development'
+      });
+    } catch (error) {
+      console.error('[API] Health check failed:', error);
+      res.status(500).json({ 
+        status: "unhealthy", 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        timestamp: new Date().toISOString()
+      });
+    }
+  });
+
   // Categories
   app.get("/api/categories", async (req, res) => {
     try {
@@ -81,9 +101,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         products = await storage.getProducts();
       }
       
+      // Add debug logging for production
+      console.log(`[API] /api/products - Found ${products.length} products`);
+      
       res.json(products);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch products" });
+      console.error('[API] Error fetching products:', error);
+      res.status(500).json({ 
+        message: "Failed to fetch products",
+        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+      });
     }
   });
 
@@ -104,9 +131,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const sessionId = (req as any).sessionID || 'anonymous';
       const cartItems = await storage.getCartItems(sessionId);
+      console.log(`[API] /api/cart - Found ${cartItems.length} items for session ${sessionId}`);
       res.json(cartItems);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch cart items" });
+      console.error('[API] Error fetching cart items:', error);
+      res.status(500).json({ 
+        message: "Failed to fetch cart items",
+        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+      });
     }
   });
 
