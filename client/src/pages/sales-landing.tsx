@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle, Star, Shield, Truck, Phone, Mail, ShoppingCart, Settings } from "lucide-react";
+import { CheckCircle, Star, Shield, Truck, Phone, Mail, ShoppingCart, Settings, X, Plus, Minus } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
@@ -45,8 +46,10 @@ export default function SalesLanding() {
   const [professionalQuantity, setProfessionalQuantity] = useState(1);
   const [compactQuantity, setCompactQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState<number | null>(null);
+  const [showCartSidebar, setShowCartSidebar] = useState(false);
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
     queryKey: ['/api/products'],
@@ -140,16 +143,20 @@ export default function SalesLanding() {
       // Invalidate and refetch cart data
       await queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
       
-      // Show success feedback
-      alert(`Added ${quantity} ${quantity === 1 ? 'kit' : 'kits'} to cart successfully!`);
+      // Show success feedback  
+      toast({
+        title: "Added to Cart!",
+        description: `${quantity} ${quantity === 1 ? 'kit' : 'kits'} added successfully`,
+        variant: "default",
+      });
       
     } catch (error) {
       console.error('Failed to add item to cart:', error);
-      if (error instanceof Error) {
-        alert(`Failed to add item to cart: ${error.message}`);
-      } else {
-        alert('Failed to add item to cart. Please try again.');
-      }
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : 'Failed to add item to cart. Please try again.',
+        variant: "destructive",
+      });
     } finally {
       setAddingToCart(null);
     }
