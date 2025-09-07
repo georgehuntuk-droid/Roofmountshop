@@ -52,27 +52,36 @@ app.use(express.urlencoded({ extended: false }));
 // Session middleware for cart and authentication
 const isProduction = process.env.NODE_ENV === 'production' || !!process.env.REPL_SLUG;
 
-// For deployment, we need different settings to work with Replit's environment
+// Dynamic session configuration for different environments
+const isDevelopment = process.env.NODE_ENV === 'development';
+const isReplit = !!process.env.REPL_SLUG;
+
 const sessionConfig = {
   secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
   resave: false,
   saveUninitialized: true, // Create sessions immediately for cart functionality
   name: 'roofmount.sid', // Custom session name
   cookie: {
-    secure: false, // Set to false for Replit deployment to avoid HTTPS issues
+    // Use secure cookies for production domains
+    secure: !isDevelopment && isReplit,
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24, // 24 hours
-    sameSite: 'lax' as const, // Use lax for better compatibility
+    sameSite: isDevelopment ? 'lax' as const : 'none' as const, // 'none' for cross-domain in production
+    // Set domain for production to allow subdomains
+    // Don't set domain for now to fix cross-domain issues
+    domain: undefined,
   }
 };
 
-console.log(`[Session] Starting with config: production=${isProduction}, secure=${sessionConfig.cookie.secure}, sameSite=${sessionConfig.cookie.sameSite}`);
+console.log(`[Session] Starting with config: production=${isProduction}, isDev=${isDevelopment}, secure=${sessionConfig.cookie.secure}, sameSite=${sessionConfig.cookie.sameSite}, domain=${sessionConfig.cookie.domain}`);
 app.use(session(sessionConfig));
 
-// Session debugging middleware
+// Session debugging middleware with detailed domain info
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/cart')) {
-    console.log(`[Session Debug] ${req.method} ${req.path} - Session ID: ${req.sessionID}, Session exists: ${!!req.session}, Headers: ${JSON.stringify(req.headers.cookie)}`);
+    console.log(`[Session Debug] ${req.method} ${req.path} - Session ID: ${req.sessionID}, Session exists: ${!!req.session}`);
+    console.log(`[Session Debug] Host: ${req.headers.host}, Origin: ${req.headers.origin}, User-Agent: ${req.headers['user-agent']?.substring(0, 50)}`);
+    console.log(`[Session Debug] Cookie header: ${req.headers.cookie}`);
   }
   next();
 });
