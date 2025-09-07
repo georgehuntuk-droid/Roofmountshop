@@ -8,8 +8,8 @@ import { CheckCircle, Star, Shield, Truck, Phone, Mail, ShoppingCart, Settings }
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import roofMountImagePath from "@assets/image_1749130157937.png";
-import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
-import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
+import professionalMountImage from "@assets/generated_images/Professional_roof_mount_kit_0d7f0623.png";
+import compactMountImage from "@assets/generated_images/Compact_mini_mount_kit_46fbfe38.png";
 import ContactSection from "@/components/contact-section";
 
 interface Product {
@@ -42,6 +42,9 @@ interface CartItemWithProduct {
 export default function SalesLanding() {
   const [selectedKit, setSelectedKit] = useState<'professional' | 'compact'>('professional');
   const [roofMountSize, setRoofMountSize] = useState<'1.25m' | '2.5m'>('2.5m');
+  const [professionalQuantity, setProfessionalQuantity] = useState(1);
+  const [compactQuantity, setCompactQuantity] = useState(1);
+  const [installationOption, setInstallationOption] = useState<'self' | 'guided' | 'professional'>('self');
   const [, setLocation] = useLocation();
 
   const { data: products = [], isLoading, error } = useQuery<Product[]>({
@@ -77,9 +80,9 @@ export default function SalesLanding() {
   
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
-  const addToCart = async (productId: number) => {
+  const addToCart = async (productId: number, quantity: number = 1) => {
     try {
-      await apiRequest('/api/cart', 'POST', { productId, quantity: 1 });
+      await apiRequest('/api/cart', 'POST', { productId, quantity });
       // The cart query will automatically refetch due to query invalidation
     } catch (error) {
       console.error('Failed to add item to cart:', error);
@@ -284,32 +287,83 @@ export default function SalesLanding() {
               onClick={() => setSelectedKit('professional')}>
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
-                    <img 
-                      src={roofMountProductImage} 
-                      alt="Professional Roof Mount Kits - 1.25m and 2.5m options"
-                      className="w-full h-64 object-contain rounded-lg mb-4 bg-white"
-                    />
+                    <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-slate-50 to-white p-4 mb-4">
+                      <img 
+                        src={professionalMountImage} 
+                        alt="Professional Roof Mount Kits - 1.25m and 2.5m options"
+                        className="w-full h-64 object-contain rounded-lg transition-transform hover:scale-105"
+                      />
+                      <div className="absolute top-2 right-2 bg-slate-600 text-white px-2 py-1 rounded text-xs font-bold">
+                        PROFESSIONAL
+                      </div>
+                    </div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">
                       Professional Roof Mount Kit
                     </h3>
                     
-                    {/* Size Selection Dropdown */}
-                    <div className="mb-4">
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Size Options:</label>
-                      <Select value={roofMountSize} onValueChange={(value: '1.25m' | '2.5m') => setRoofMountSize(value)}>
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select kit size" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1.25m">1.25M Kit - £1,085 + VAT</SelectItem>
-                          <SelectItem value="2.5m">2.5M Kit - £1,430 + VAT</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    {/* Enhanced Options Section */}
+                    <div className="space-y-4 mb-6">
+                      {/* Size Selection Dropdown */}
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">🔧 Kit Size:</label>
+                        <Select value={roofMountSize} onValueChange={(value: '1.25m' | '2.5m') => setRoofMountSize(value)}>
+                          <SelectTrigger className="w-full border-2 border-slate-200 hover:border-slate-400">
+                            <SelectValue placeholder="Select kit size" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="1.25m">📏 1.25M Kit - £1,085 + VAT (Compact Installation)</SelectItem>
+                            <SelectItem value="2.5m">📏 2.5M Kit - £1,430 + VAT (Extended Coverage)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      {/* Quantity Selection */}
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">📦 Quantity:</label>
+                        <Select value={professionalQuantity.toString()} onValueChange={(value) => setProfessionalQuantity(parseInt(value))}>
+                          <SelectTrigger className="w-full border-2 border-slate-200 hover:border-slate-400">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {[1,2,3,4,5,10].map(num => (
+                              <SelectItem key={num} value={num.toString()}>
+                                {num} {num === 1 ? 'Kit' : 'Kits'} {num >= 5 ? '(Bulk Order)' : ''}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      {/* Installation Support Option */}
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">🛠️ Installation Support:</label>
+                        <Select value={installationOption} onValueChange={(value: 'self' | 'guided' | 'professional') => setInstallationOption(value)}>
+                          <SelectTrigger className="w-full border-2 border-slate-200 hover:border-slate-400">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="self">🔨 Self Installation (Instructions Included)</SelectItem>
+                            <SelectItem value="guided">📞 Guided Support (+£50)</SelectItem>
+                            <SelectItem value="professional">👷 Professional Install (Quote Required)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
                     </div>
                     
-                    <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{roofMountSize === '1.25m' ? '1,085' : '1,430'}
-                      <span className="text-sm text-slate-500 ml-2">+ VAT</span>
+                    <div className="bg-slate-50 rounded-lg p-4 mb-4">
+                      <div className="text-3xl font-bold text-slate-600 mb-2">
+                        £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity + (installationOption === 'guided' ? 50 : 0)).toLocaleString()}
+                        <span className="text-sm text-slate-500 ml-2">+ VAT</span>
+                      </div>
+                      {professionalQuantity > 1 && (
+                        <div className="text-sm text-slate-500">
+                          £{(roofMountSize === '1.25m' ? 1085 : 1430).toLocaleString()} per kit × {professionalQuantity} kits
+                          {installationOption === 'guided' && ' + £50 guided support'}
+                        </div>
+                      )}
+                      {installationOption === 'guided' && professionalQuantity === 1 && (
+                        <div className="text-sm text-slate-500">Includes £50 guided support</div>
+                      )}
                     </div>
                   </div>
                   
@@ -344,12 +398,12 @@ export default function SalesLanding() {
                     <Button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToCart(selectedProfessionalKit.id);
+                        addToCart(selectedProfessionalKit.id, professionalQuantity);
                       }}
-                      className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
+                      className="w-full bg-gradient-to-r from-slate-600 to-slate-700 hover:from-slate-700 hover:to-slate-800 text-lg py-3 shadow-lg hover:shadow-xl transition-all"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{roofMountSize === '1.25m' ? '1,085' : '1,430'} + VAT
+                      Add {professionalQuantity} {professionalQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity + (installationOption === 'guided' ? 50 : 0)).toLocaleString()} + VAT
                     </Button>
                     <Button 
                       variant="outline" 
@@ -376,17 +430,49 @@ export default function SalesLanding() {
               onClick={() => setSelectedKit('compact')}>
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
-                    <img 
-                      src={miniMountProductImage} 
-                      alt="Compact Mini Mount Kit"
-                      className="w-full h-64 object-contain rounded-lg mb-4 bg-white"
-                    />
+                    <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-blue-50 to-white p-4 mb-4">
+                      <img 
+                        src={compactMountImage} 
+                        alt="Compact Mini Mount Kit"
+                        className="w-full h-64 object-contain rounded-lg transition-transform hover:scale-105"
+                      />
+                      <div className="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">
+                        COMPACT
+                      </div>
+                    </div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-2">
                       {compactKit.name}
                     </h3>
-                    <div className="text-3xl font-bold text-slate-600 mb-4">
-                      £{compactKit.price}
-                      <span className="text-sm text-slate-500 ml-2">+ VAT</span>
+                    {/* Compact Kit Options */}
+                    <div className="space-y-4 mb-6">
+                      {/* Quantity Selection for Compact Kit */}
+                      <div>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">📦 Quantity:</label>
+                        <Select value={compactQuantity.toString()} onValueChange={(value) => setCompactQuantity(parseInt(value))}>
+                          <SelectTrigger className="w-full border-2 border-slate-200 hover:border-slate-400">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {[1,2,3,4,5,10].map(num => (
+                              <SelectItem key={num} value={num.toString()}>
+                                {num} {num === 1 ? 'Kit' : 'Kits'} {num >= 5 ? '(Bulk Order)' : ''}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-blue-50 rounded-lg p-4 mb-4">
+                      <div className="text-3xl font-bold text-slate-600 mb-2">
+                        £{(590 * compactQuantity).toLocaleString()}
+                        <span className="text-sm text-slate-500 ml-2">+ VAT</span>
+                      </div>
+                      {compactQuantity > 1 && (
+                        <div className="text-sm text-slate-500">
+                          £590 per kit × {compactQuantity} kits
+                        </div>
+                      )}
                     </div>
                   </div>
                   
@@ -421,12 +507,12 @@ export default function SalesLanding() {
                     <Button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToCart(compactKit.id);
+                        addToCart(compactKit.id, compactQuantity);
                       }}
-                      className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
+                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-lg py-3 shadow-lg hover:shadow-xl transition-all"
                     >
                       <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart - £{compactKit.price} + VAT
+                      Add {compactQuantity} {compactQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{(590 * compactQuantity).toLocaleString()} + VAT
                     </Button>
                     <Button 
                       variant="outline" 
