@@ -62,13 +62,11 @@ const sessionConfig = {
   saveUninitialized: true, // Create sessions immediately for cart functionality
   name: 'roofmount.sid', // Custom session name
   cookie: {
-    // Use secure cookies for production domains
-    secure: !isDevelopment && isReplit,
+    // Use secure=false for Replit deployments to avoid HTTPS issues
+    secure: false,
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24, // 24 hours
-    sameSite: isDevelopment ? 'lax' as const : 'none' as const, // 'none' for cross-domain in production
-    // Set domain for production to allow subdomains
-    // Don't set domain for now to fix cross-domain issues
+    sameSite: 'lax' as const, // Use lax for better compatibility
     domain: undefined,
   }
 };
