@@ -17,11 +17,13 @@ app.use(cors({
       return callback(null, true);
     }
     
-    // In production, allow roofmount.co.uk and any subdomain
+    // In production, allow roofmount.co.uk and any subdomain, plus Replit domains
     const allowedOrigins = [
       'https://roofmount.co.uk',
       'https://www.roofmount.co.uk',
-      /^https:\/\/.*\.roofmount\.co\.uk$/
+      /^https:\/\/.*\.roofmount\.co\.uk$/,
+      /^https:\/\/.*\.replit\.app$/,
+      /^https:\/\/.*\.repl\.co$/
     ];
     
     const isAllowed = allowedOrigins.some(allowedOrigin => {
@@ -48,17 +50,30 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Session middleware for cart and authentication
-app.use(session({
+const isProduction = process.env.NODE_ENV === 'production' || !!process.env.REPL_SLUG;
+const sessionConfig = {
   secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
   resave: false,
   saveUninitialized: true, // Create sessions immediately for cart functionality
+  name: 'roofmount.sid', // Custom session name
   cookie: {
-    secure: process.env.NODE_ENV === 'production', // Enable secure cookies in production
+    secure: isProduction, // Enable secure cookies in production/deployment
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24, // 24 hours
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax' // Allow cross-site cookies in production
+    sameSite: isProduction ? 'none' as const : 'lax' as const, // Allow cross-site cookies in production
   }
-}));
+};
+
+console.log(`[Session] Starting with config: production=${isProduction}, secure=${sessionConfig.cookie.secure}, sameSite=${sessionConfig.cookie.sameSite}`);
+app.use(session(sessionConfig));
+
+// Session debugging middleware
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/cart')) {
+    console.log(`[Session Debug] ${req.method} ${req.path} - Session ID: ${req.sessionID}, Session exists: ${!!req.session}`);
+  }
+  next();
+});
 
 app.use((req, res, next) => {
   const start = Date.now();

@@ -246,11 +246,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Ensure session is created if it doesn't exist
       if (!req.session) {
+        console.log('[API] /api/cart POST - No session available');
         return res.status(500).json({ message: "Session not available" });
       }
       
       const sessionId = req.sessionID;
       const customerId = (req as any).customer?.id;
+      
+      console.log(`[API] /api/cart POST - Session ID: ${sessionId}, Customer ID: ${customerId}, Body:`, req.body);
       
       const cartItemData = insertCartItemSchema.parse({ 
         ...req.body, 
@@ -264,11 +267,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('[API] Error adding item to cart:', error);
       if (error instanceof z.ZodError) {
+        console.log('[API] Validation error:', error.errors);
         return res.status(400).json({ message: "Invalid cart item data", errors: error.errors });
       }
       res.status(500).json({ 
         message: "Failed to add item to cart",
-        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+        error: error instanceof Error ? error.message : 'Unknown error'
       });
     }
   });
