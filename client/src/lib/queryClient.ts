@@ -12,6 +12,8 @@ export async function apiRequest(
   method: string = 'GET',
   data?: unknown | undefined,
 ): Promise<any> {
+  console.log(`[API Request] ${method} ${url}`, data);
+  
   const res = await fetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
@@ -19,6 +21,8 @@ export async function apiRequest(
     credentials: "include",
   });
 
+  console.log(`[API Response] ${method} ${url} - Status: ${res.status}`);
+  
   await throwIfResNotOk(res);
   return await res.json();
 }
