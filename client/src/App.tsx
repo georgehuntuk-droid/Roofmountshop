@@ -12,6 +12,9 @@ import StripeCheckout from "@/pages/stripe-checkout";
 import OrderSuccess from "@/pages/order-success";
 import StaffPanel from "@/pages/staff-panel";
 import StaffLogin from "@/pages/staff-login";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
+import Account from "@/pages/account";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +26,9 @@ function Router() {
       <Route path="/product/:slug" component={ProductDetail} />
       <Route path="/checkout" component={StripeCheckout} />
       <Route path="/order-success" component={OrderSuccess} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
+      <Route path="/account" component={Account} />
       <Route path="/staff" component={StaffPanel} />
       <Route path="/staff/login" component={StaffLogin} />
       <Route component={NotFound} />

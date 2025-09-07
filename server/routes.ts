@@ -237,21 +237,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/cart", async (req, res) => {
+  app.post("/api/cart", optionalCustomerAuth, async (req, res) => {
     try {
       const sessionId = (req as any).sessionID || 'anonymous';
+      const customerId = (req as any).customer?.id;
+      
       const cartItemData = insertCartItemSchema.parse({ 
         ...req.body, 
-        sessionId 
+        sessionId: customerId ? null : sessionId,
+        customerId: customerId || null
       });
       
       const cartItem = await storage.addToCart(cartItemData);
+      console.log(`[API] /api/cart POST - Added item to cart for ${customerId ? `customer ${customerId}` : `session ${sessionId}`}:`, cartItem);
       res.status(201).json(cartItem);
     } catch (error) {
+      console.error('[API] Error adding item to cart:', error);
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid cart item data", errors: error.errors });
       }
-      res.status(500).json({ message: "Failed to add item to cart" });
+      res.status(500).json({ 
+        message: "Failed to add item to cart",
+        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+      });
     }
   });
 
@@ -290,10 +298,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/cart", async (req, res) => {
+  app.delete("/api/cart", optionalCustomerAuth, async (req, res) => {
     try {
       const sessionId = (req as any).sessionID || 'anonymous';
-      await storage.clearCart(sessionId);
+      const customerId = (req as any).customer?.id;
+      await storage.clearCart(sessionId, customerId);
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ message: "Failed to clear cart" });

@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
-import { useCartStore } from '@/store/cartStore';
 
 export interface Customer {
   id: number;
@@ -29,7 +28,6 @@ export interface RegisterData {
 export function useCustomerAuth() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const refreshCart = useCartStore(state => state.refreshCart);
 
   // Get current customer data
   const { data: customer, isLoading, error } = useQuery<Customer>({
@@ -44,7 +42,7 @@ export function useCustomerAuth() {
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['/api/auth/me'], data);
-      refreshCart(); // Refresh cart to merge session cart with customer cart
+      queryClient.invalidateQueries({ queryKey: ['/api/cart'] }); // Refresh cart to merge session cart with customer cart
       toast({
         title: "Welcome back!",
         description: "Successfully logged in.",
@@ -66,7 +64,7 @@ export function useCustomerAuth() {
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['/api/auth/me'], data);
-      refreshCart(); // Refresh cart to associate with new customer
+      queryClient.invalidateQueries({ queryKey: ['/api/cart'] }); // Refresh cart to associate with new customer
       toast({
         title: "Welcome!",
         description: "Account created successfully.",
@@ -89,7 +87,7 @@ export function useCustomerAuth() {
     onSuccess: () => {
       queryClient.setQueryData(['/api/auth/me'], null);
       queryClient.clear(); // Clear all cached data
-      refreshCart(); // Refresh cart to go back to session-based cart
+      queryClient.invalidateQueries({ queryKey: ['/api/cart'] }); // Refresh cart to go back to session-based cart
       toast({
         title: "Goodbye!",
         description: "Successfully logged out.",
