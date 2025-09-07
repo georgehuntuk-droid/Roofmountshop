@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useCustomerAuth } from '@/hooks/useCustomerAuth';
+import { useSEO } from '@/hooks/useSEO';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 
 const registerSchema = z.object({
@@ -30,6 +31,14 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { register, registerLoading, isLoggedIn } = useCustomerAuth();
+
+  // SEO for register page
+  useSEO({
+    title: "Create Account - The Roof Mount Shop | Join Today for Better Service",
+    description: "Create your Roof Mount Shop customer account for faster checkout, order tracking, and exclusive access to professional roof mounting systems. Join thousands of satisfied customers.",
+    keywords: "create account, register, roof mount shop, customer benefits, professional mounting systems",
+    canonicalUrl: "https://roofmount.co.uk/register"
+  });
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),

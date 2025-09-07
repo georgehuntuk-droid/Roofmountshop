@@ -11,6 +11,7 @@ import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
+import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
 import type { ProductWithCategory } from "@shared/schema";
 
 export default function ProductDetail() {
@@ -93,6 +94,24 @@ export default function ProductDetail() {
 
   return (
     <>
+      {/* Structured Data for SEO */}
+      {product && (
+        <>
+          <ProductStructuredData 
+            product={product}
+            url={`https://roofmount.co.uk/product/${product.slug}`}
+          />
+          <BreadcrumbStructuredData 
+            items={[
+              { name: "Home", url: "https://roofmount.co.uk/" },
+              { name: "Products", url: "https://roofmount.co.uk/products" },
+              { name: product.category.name, url: `https://roofmount.co.uk/products/${product.category.slug}` },
+              { name: product.name, url: `https://roofmount.co.uk/product/${product.slug}` }
+            ]}
+          />
+        </>
+      )}
+      
       <Header />
       
       <div className="min-h-screen bg-slate-50">

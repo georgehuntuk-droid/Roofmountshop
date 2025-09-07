@@ -9,6 +9,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
+import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/structured-data";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
 import miniMountProductImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1756980011446.png";
@@ -249,6 +250,15 @@ export default function SalesLanding() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Structured Data for SEO */}
+      <OrganizationStructuredData 
+        name="The Roof Mount Shop"
+        url="https://roofmount.co.uk"
+        description="UK's leading supplier of professional roof mounting systems with fast delivery and expert support"
+        email="sales@roofmount.co.uk"
+      />
+      <WebsiteStructuredData />
+      
       {/* Navigation */}
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

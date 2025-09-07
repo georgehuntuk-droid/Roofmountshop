@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useCustomerAuth } from '@/hooks/useCustomerAuth';
+import { useSEO } from '@/hooks/useSEO';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 
 const loginSchema = z.object({
@@ -21,6 +22,14 @@ export default function Login() {
   const [, setLocation] = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const { login, loginLoading, isLoggedIn } = useCustomerAuth();
+
+  // SEO for login page
+  useSEO({
+    title: "Customer Login - The Roof Mount Shop | Access Your Account",
+    description: "Login to your Roof Mount Shop customer account. Access your order history, manage your profile, and enjoy faster checkout for professional roof mounting systems.",
+    keywords: "login, customer account, roof mount shop, order history, customer portal",
+    canonicalUrl: "https://roofmount.co.uk/login"
+  });
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
