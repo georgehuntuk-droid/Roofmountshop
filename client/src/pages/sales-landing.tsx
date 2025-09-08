@@ -9,7 +9,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
-import { useSimpleCart } from "@/hooks/use-simple-cart";
+import { useCartStore } from "@/lib/cart-store";
 import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/structured-data";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
@@ -62,7 +62,7 @@ export default function SalesLanding() {
     refetchOnMount: true
   });
   
-  const { items: cartItems, addToCart, clearCart, totalItems, totalPrice, openCart, closeCart, updateQuantity, removeFromCart } = useSimpleCart();
+  const { items: cartItems, addItem, clearCart, openCart, closeCart, updateQuantity, removeItem, getTotalItems, getTotalPrice } = useCartStore();
 
   // Debug logging for production issues
   if (error) {
@@ -137,7 +137,7 @@ export default function SalesLanding() {
   const handleAddToCart = (product: Product, quantity: number = 1) => {
     setAddingToCart(product.id);
     
-    addToCart({
+    addItem({
       id: product.id,
       name: product.name,
       price: product.price,
@@ -212,9 +212,9 @@ export default function SalesLanding() {
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 Cart
-                {totalItems > 0 && (
+                {getTotalItems() > 0 && (
                   <span className="absolute -top-1 -right-1 bg-slate-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {totalItems}
+                    {getTotalItems()}
                   </span>
                 )}
               </Button>

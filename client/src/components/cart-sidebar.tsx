@@ -1,4 +1,4 @@
-import { useSimpleCart } from "@/hooks/use-simple-cart";
+import { useCartStore } from "@/lib/cart-store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -7,7 +7,7 @@ import { X, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function CartSidebar() {
-  const { items, totalPrice, isCartOpen, closeCart, updateQuantity, removeFromCart, clearCart } = useSimpleCart();
+  const { items, isOpen, closeCart, updateQuantity, removeItem, clearCart, getTotalPrice } = useCartStore();
 
   const handleQuantityChange = (productId: number, currentQuantity: number, delta: number) => {
     const newQuantity = currentQuantity + delta;
@@ -15,15 +15,17 @@ export default function CartSidebar() {
   };
 
   const handleRemoveItem = (productId: number) => {
-    removeFromCart(productId);
+    removeItem(productId);
   };
 
   const handleClearCart = () => {
     clearCart();
   };
 
+  const totalPrice = getTotalPrice();
+
   return (
-    <Sheet open={isCartOpen} onOpenChange={closeCart}>
+    <Sheet open={isOpen} onOpenChange={closeCart}>
       <SheetContent className="w-96 sm:w-[400px]">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">

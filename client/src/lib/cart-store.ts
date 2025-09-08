@@ -1,14 +1,21 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CartItemWithProduct } from '@shared/schema';
+
+interface CartItem {
+  productId: number;
+  productName: string;
+  productPrice: string;
+  productSku: string;
+  quantity: number;
+}
 
 interface CartStore {
-  items: CartItemWithProduct[];
+  items: CartItem[];
   isOpen: boolean;
-  setItems: (items: CartItemWithProduct[]) => void;
-  addItem: (item: CartItemWithProduct) => void;
-  removeItem: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  setItems: (items: CartItem[]) => void;
+  addItem: (product: { id: number; name: string; price: string; sku: string }, quantity?: number) => void;
+  removeItem: (productId: number) => void;
+  updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
   openCart: () => void;
   closeCart: () => void;
@@ -25,29 +32,41 @@ export const useCartStore = create<CartStore>()(
       
       setItems: (items) => set({ items }),
       
-      addItem: (item) => set((state) => {
-        const existingItem = state.items.find(i => i.productId === item.productId);
+      addItem: (product, quantity = 1) => set((state) => {
+        const existingItem = state.items.find(i => i.productId === product.id);
         if (existingItem) {
           return {
             items: state.items.map(i => 
-              i.productId === item.productId 
-                ? { ...i, quantity: i.quantity + item.quantity }
+              i.productId === product.id 
+                ? { ...i, quantity: i.quantity + quantity }
                 : i
             )
           };
         }
-        return { items: [...state.items, item] };
+        return { items: [...state.items, {
+          productId: product.id,
+          productName: product.name,
+          productPrice: product.price,
+          productSku: product.sku,
+          quantity
+        }] };
       }),
       
-      removeItem: (id) => set((state) => ({
-        items: state.items.filter(item => item.id !== id)
+      removeItem: (productId) => set((state) => ({
+        items: state.items.filter(item => item.productId !== productId)
       })),
       
-      updateQuantity: (id, quantity) => set((state) => ({
-        items: state.items.map(item => 
-          item.id === id ? { ...item, quantity } : item
-        )
-      })),
+      updateQuantity: (productId, quantity) => {
+        if (quantity <= 0) {
+          get().removeItem(productId);
+          return;
+        }
+        set((state) => ({
+          items: state.items.map(item => 
+            item.productId === productId ? { ...item, quantity } : item
+          )
+        }));
+      },
       
       clearCart: () => set({ items: [] }),
       
@@ -63,7 +82,7 @@ export const useCartStore = create<CartStore>()(
       getTotalPrice: () => {
         const { items } = get();
         return items.reduce((total, item) => {
-          return total + (parseFloat(item.product.price) * item.quantity);
+          return total + (parseFloat(item.productPrice) * item.quantity);
         }, 0);
       },
     }),
