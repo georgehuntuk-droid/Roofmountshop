@@ -264,6 +264,98 @@ export default function SalesLanding() {
         </div>
       </section>
 
+      {/* Product Information & Use Cases */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+              Non-Penetrating Roof Mount Systems
+            </h2>
+            <p className="text-xl text-slate-600 max-w-4xl mx-auto mb-8">
+              Professional mounting solutions designed for antennas, satellites, and camera installations 
+              without any roof penetration or drilling required.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">No Roof Damage</h3>
+              <p className="text-slate-600">
+                No drilling or penetration required. Sits securely on high compression foam panels 
+                to prevent any damage to your roof surface.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">Ballast Weighted</h3>
+              <p className="text-slate-600">
+                Engineered steel construction with ballast weighting system provides 
+                exceptional stability and wind resistance without roof attachment.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Star className="w-8 h-8 text-slate-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-slate-900 mb-3">Multi-Purpose Design</h3>
+              <p className="text-slate-600">
+                Perfect for mounting antennas, satellite dishes, security cameras, 
+                and other telecommunications equipment on flat or low-slope roofs.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 rounded-lg p-8">
+            <h3 className="text-2xl font-bold text-slate-900 mb-4 text-center">Key Features & Benefits</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Premium steel construction for maximum durability</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">High compression foam pads protect roof surface</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Ballast weighting eliminates need for penetrations</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Weather-resistant galvanized finish</span>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Suitable for flat and low-slope roof applications</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Complete installation kit with all hardware included</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Professional-grade engineering and testing</span>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700">Fast installation with minimal tools required</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Product Selection */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
