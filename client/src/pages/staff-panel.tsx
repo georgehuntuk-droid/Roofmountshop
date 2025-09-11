@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Eye, Package, Truck, CheckCircle, XCircle, Clock, AlertCircle, LogOut } from "lucide-react";
@@ -149,6 +150,16 @@ export default function StaffPanel() {
         // Refresh the selected order details
         getOrderDetails(selectedOrder.id);
       }
+    },
+  });
+
+  const updateCustomerMutation = useMutation({
+    mutationFn: async ({ customerId, updates }: { customerId: number; updates: any }) => {
+      return apiRequest(`/api/staff/customers/${customerId}`, 'PUT', updates);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/staff/customers'] });
+      refetchCustomers();
     },
   });
 
@@ -429,6 +440,210 @@ export default function StaffPanel() {
                     </CardContent>
                   </Card>
                 ))
+              )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="customers" className="space-y-6">
+            {/* Customer Management Header */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Customer Management</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex gap-4">
+                  <div className="flex-1">
+                    <Label htmlFor="customer-search">Search Customers</Label>
+                    <Input
+                      id="customer-search"
+                      placeholder="Search by name, email, or company..."
+                      value={customerSearchTerm}
+                      onChange={(e) => setCustomerSearchTerm(e.target.value)}
+                    />
+                  </div>
+                  <div className="flex items-end">
+                    <Button onClick={() => refetchCustomers()} variant="outline">
+                      Refresh
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Customers List */}
+            <div className="grid gap-4">
+              {customersLoading ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-600 mx-auto mb-2"></div>
+                    <p className="text-slate-500">Loading customers...</p>
+                  </CardContent>
+                </Card>
+              ) : !customers || customers.length === 0 ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <p className="text-slate-500">No customers found.</p>
+                  </CardContent>
+                </Card>
+              ) : (
+                customers
+                  .filter((customer: Customer) => {
+                    if (!customerSearchTerm) return true;
+                    const searchLower = customerSearchTerm.toLowerCase();
+                    return (
+                      customer.firstName.toLowerCase().includes(searchLower) ||
+                      customer.lastName.toLowerCase().includes(searchLower) ||
+                      customer.email.toLowerCase().includes(searchLower) ||
+                      (customer.company && customer.company.toLowerCase().includes(searchLower))
+                    );
+                  })
+                  .map((customer: Customer) => (
+                    <Card key={customer.id} className="hover:shadow-lg transition-shadow">
+                      <CardContent className="p-6">
+                        <div className="flex justify-between items-start">
+                          <div className="space-y-2 flex-1">
+                            <div className="flex items-center gap-3">
+                              <h3 className="font-semibold text-lg">
+                                {customer.firstName} {customer.lastName}
+                              </h3>
+                              <Badge 
+                                variant={customer.isActive ? "default" : "destructive"}
+                              >
+                                {customer.isActive ? "Active" : "Inactive"}
+                              </Badge>
+                              {customer.emailVerified && (
+                                <Badge variant="outline" className="text-green-600 border-green-600">
+                                  Verified
+                                </Badge>
+                              )}
+                            </div>
+                            <div className="text-sm text-slate-600 space-y-1">
+                              <p><strong>Email:</strong> {customer.email}</p>
+                              {customer.phone && (
+                                <p><strong>Phone:</strong> {customer.phone}</p>
+                              )}
+                              {customer.company && (
+                                <p><strong>Company:</strong> {customer.company}</p>
+                              )}
+                              <p><strong>Member since:</strong> {formatDate(customer.createdAt)}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex gap-2">
+                            <Sheet>
+                              <SheetTrigger asChild>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => setSelectedCustomer(customer)}
+                                >
+                                  <Eye className="w-4 h-4 mr-1" />
+                                  View Details
+                                </Button>
+                              </SheetTrigger>
+                              {selectedCustomer && (
+                                <SheetContent className="w-[600px] sm:w-[700px] overflow-y-auto">
+                                  <SheetHeader>
+                                    <SheetTitle>Customer Details</SheetTitle>
+                                    <SheetDescription>
+                                      Manage customer information and view order history
+                                    </SheetDescription>
+                                  </SheetHeader>
+                                  
+                                  <div className="space-y-6 mt-6">
+                                    {/* Customer Information */}
+                                    <div>
+                                      <h4 className="font-medium mb-3">Personal Information</h4>
+                                      <div className="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                          <span className="font-medium">Name:</span> {selectedCustomer.firstName} {selectedCustomer.lastName}
+                                        </div>
+                                        <div>
+                                          <span className="font-medium">Email:</span> {selectedCustomer.email}
+                                        </div>
+                                        <div>
+                                          <span className="font-medium">Phone:</span> {selectedCustomer.phone || 'Not provided'}
+                                        </div>
+                                        <div>
+                                          <span className="font-medium">Company:</span> {selectedCustomer.company || 'Not provided'}
+                                        </div>
+                                        <div>
+                                          <span className="font-medium">Status:</span> 
+                                          <Badge className="ml-2" variant={selectedCustomer.isActive ? "default" : "destructive"}>
+                                            {selectedCustomer.isActive ? "Active" : "Inactive"}
+                                          </Badge>
+                                        </div>
+                                        <div>
+                                          <span className="font-medium">Email Verified:</span> 
+                                          <Badge className="ml-2" variant={selectedCustomer.emailVerified ? "default" : "outline"}>
+                                            {selectedCustomer.emailVerified ? "Yes" : "No"}
+                                          </Badge>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    {/* Addresses */}
+                                    {(selectedCustomer.defaultShippingAddress || selectedCustomer.defaultBillingAddress) && (
+                                      <div>
+                                        <h4 className="font-medium mb-3">Addresses</h4>
+                                        <div className="space-y-3 text-sm">
+                                          {selectedCustomer.defaultShippingAddress && (
+                                            <div>
+                                              <span className="font-medium">Shipping:</span>
+                                              <p className="text-slate-600 mt-1">{selectedCustomer.defaultShippingAddress}</p>
+                                            </div>
+                                          )}
+                                          {selectedCustomer.defaultBillingAddress && (
+                                            <div>
+                                              <span className="font-medium">Billing:</span>
+                                              <p className="text-slate-600 mt-1">{selectedCustomer.defaultBillingAddress}</p>
+                                            </div>
+                                          )}
+                                        </div>
+                                      </div>
+                                    )}
+
+                                    {/* Customer Actions */}
+                                    <div>
+                                      <h4 className="font-medium mb-3">Actions</h4>
+                                      <div className="flex gap-2">
+                                        <Button 
+                                          variant={selectedCustomer.isActive ? "destructive" : "default"}
+                                          size="sm"
+                                          onClick={() => {
+                                            updateCustomerMutation.mutate({
+                                              customerId: selectedCustomer.id,
+                                              updates: { isActive: !selectedCustomer.isActive }
+                                            });
+                                            setSelectedCustomer({
+                                              ...selectedCustomer,
+                                              isActive: !selectedCustomer.isActive
+                                            });
+                                          }}
+                                          disabled={updateCustomerMutation.isPending}
+                                        >
+                                          {updateCustomerMutation.isPending ? "Updating..." : 
+                                           selectedCustomer.isActive ? "Deactivate" : "Activate"} Account
+                                        </Button>
+                                      </div>
+                                    </div>
+
+                                    {/* Order History */}
+                                    <div>
+                                      <h4 className="font-medium mb-3">Order History</h4>
+                                      <p className="text-sm text-slate-500">
+                                        Customer order history will be displayed here once implemented.
+                                      </p>
+                                    </div>
+                                  </div>
+                                </SheetContent>
+                              )}
+                            </Sheet>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))
               )}
             </div>
           </TabsContent>
