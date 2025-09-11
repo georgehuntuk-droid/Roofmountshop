@@ -335,9 +335,10 @@ export default function StripeCheckout() {
   useEffect(() => {
     if (cartItems.length > 0 && total > 0 && isLoggedIn) {
       // Create PaymentIntent as soon as the page loads with items
+      console.log('Creating payment intent for amount:', total);
       apiRequest('/api/create-payment-intent', 'POST', { amount: total })
-        .then((res) => res.json())
         .then((data) => {
+          console.log('Payment intent response:', data);
           setClientSecret(data.clientSecret)
         })
         .catch((error) => {
