@@ -101,9 +101,9 @@ export default function StaffPanel() {
 
   // Check authentication
   const { data: authCheck, isLoading: authLoading } = useQuery({
-    queryKey: ['/api/auth/check'],
+    queryKey: ['/api/staff/auth/check'],
     queryFn: async () => {
-      const response = await apiRequest('/api/auth/check');
+      const response = await apiRequest('/api/staff/auth/check');
       return response as { isAuthenticated: boolean };
     },
   });
@@ -200,7 +200,7 @@ export default function StaffPanel() {
 
   const handleLogout = async () => {
     try {
-      await apiRequest('/api/auth/logout', 'POST');
+      await apiRequest('/api/staff/auth/logout', 'POST');
       setLocation('/staff/login');
     } catch (error) {
       console.error('Logout failed:', error);

@@ -35,8 +35,8 @@ export default function StaffLogin() {
     setError("");
     
     try {
-      await apiRequest('/api/auth/login', 'POST', data);
-      setLocation('/staff');
+      await apiRequest('/api/staff/auth/login', 'POST', data);
+      setLocation('/staff-panel');
     } catch (error) {
       console.error('Login failed:', error);
       setError('Invalid username or password');

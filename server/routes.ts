@@ -348,7 +348,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Staff Authentication
-  app.post("/api/auth/login", async (req, res) => {
+  app.post("/api/staff/auth/login", async (req, res) => {
     try {
       const { username, password } = req.body;
       
@@ -366,7 +366,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/auth/logout", async (req, res) => {
+  app.post("/api/staff/auth/logout", async (req, res) => {
     try {
       (req as any).session.destroy((err: any) => {
         if (err) {
@@ -379,7 +379,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/auth/check", async (req, res) => {
+  app.get("/api/staff/auth/check", async (req, res) => {
     const isAuthenticated = (req as any).session?.staffUser?.isAuthenticated || false;
     res.json({ isAuthenticated });
   });
