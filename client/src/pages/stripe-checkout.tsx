@@ -101,7 +101,7 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
       const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: `${window.location.origin}/order-success?payment_intent_client_secret=${clientSecret}`,
+          return_url: `${window.location.origin}/order-success`,
         },
       });
 
