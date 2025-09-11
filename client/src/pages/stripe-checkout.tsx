@@ -98,14 +98,30 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
     setIsSubmitting(true);
 
     try {
-      const { error } = await stripe.confirmPayment({
+      // Store customer data in localStorage for SCA/3DS redirect flows
+      // This ensures we can create the order even after redirect
+      const customerData = {
+        customerName: data.customerName,
+        customerEmail: data.customerEmail,
+        customerPhone: data.customerPhone || "",
+        customerCompany: data.customerCompany || "",
+        shippingAddress: data.shippingAddress,
+        billingAddress: data.billingAddress || data.shippingAddress,
+        timestamp: Date.now() // For cleanup of old data
+      };
+      localStorage.setItem('pending_order_customer_data', JSON.stringify(customerData));
+
+      // Confirm payment with Stripe
+      const { error, paymentIntent } = await stripe.confirmPayment({
         elements,
         confirmParams: {
           return_url: `${window.location.origin}/order-success`,
         },
+        redirect: 'if_required', // Redirect for SCA/3DS when needed
       });
 
       if (error) {
+        console.error('[Payment] Payment confirmation error:', error);
         toast({
           title: "Payment Failed",
           description: error.message,
@@ -115,7 +131,29 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
         return;
       }
 
-      // Payment succeeded, create the order
+
+      // If no paymentIntent returned, user was redirected for SCA/3DS
+      // Order creation will happen in order-success page
+      if (!paymentIntent) {
+        console.log('[Payment] User redirected for SCA/3DS authentication');
+        return; // Exit gracefully - order creation handled in redirect flow
+      }
+
+      // Verify payment was successful for non-redirect flow
+      if (paymentIntent.status !== 'succeeded') {
+        console.error('[Payment] Payment not completed successfully:', paymentIntent.status);
+        toast({
+          title: "Payment Incomplete",
+          description: "Payment was not completed successfully. Please try again.",
+          variant: "destructive",
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      console.log('[Payment] Payment confirmed successfully:', paymentIntent.id);
+
+      // Create order with verified PaymentIntent ID - server will verify payment
       const orderData = {
         customerName: data.customerName,
         customerEmail: data.customerEmail,
@@ -123,18 +161,17 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
         customerCompany: data.customerCompany || "",
         shippingAddress: data.shippingAddress,
         billingAddress: data.billingAddress || data.shippingAddress,
-        items: cartItems.map(item => ({
-          productId: item.productId,
-          quantity: item.quantity,
-          price: parseFloat(item.productPrice),
-        })),
-        total: total,
-        status: 'confirmed'
+        paymentIntentId: paymentIntent.id, // Critical: pass PaymentIntent ID for server verification
       };
 
+      console.log('[Payment] Creating order with PaymentIntent:', paymentIntent.id);
       createOrderMutation.mutate(orderData);
+      
+      // Clear stored customer data since order creation is handled
+      localStorage.removeItem('pending_order_customer_data');
 
     } catch (error) {
+      console.error('[Payment] Payment processing error:', error);
       toast({
         title: "Payment Error",
         description: "An unexpected error occurred during payment processing.",
@@ -318,6 +355,7 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
 
 export default function StripeCheckout() {
   const [clientSecret, setClientSecret] = useState("");
+  const [serverTotal, setServerTotal] = useState(0); // Server-calculated total
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { customer, isLoggedIn } = useCustomerAuth();
@@ -325,21 +363,30 @@ export default function StripeCheckout() {
   const { items: cartItems, getTotalPrice } = useCartStore();
   const isLoading = false; // No loading needed since cart is from localStorage
   
+  // Keep client-side calculation for display consistency, but server total takes precedence
   const calculateTotal = () => {
     const subtotal = getTotalPrice();
     return subtotal * 1.2; // Add 20% VAT
   };
 
-  const total = calculateTotal();
+  const clientTotal = calculateTotal();
+  const total = serverTotal > 0 ? serverTotal : clientTotal; // Use server total when available
 
   useEffect(() => {
-    if (cartItems.length > 0 && total > 0 && isLoggedIn) {
-      // Create PaymentIntent as soon as the page loads with items
-      console.log('Creating payment intent for amount:', total);
-      apiRequest('/api/create-payment-intent', 'POST', { amount: total })
+    if (cartItems.length > 0 && isLoggedIn) {
+      // Create PaymentIntent - server will calculate total based on actual cart contents
+      console.log('Creating payment intent for', cartItems.length, 'cart items');
+      apiRequest('/api/create-payment-intent', 'POST', {})
         .then((data) => {
           console.log('Payment intent response:', data);
-          setClientSecret(data.clientSecret)
+          setClientSecret(data.clientSecret);
+          if (data.amount) {
+            setServerTotal(data.amount);
+            // Log any discrepancy between client and server calculations
+            if (Math.abs(data.amount - clientTotal) > 0.01) {
+              console.warn(`Price discrepancy: Server £${data.amount}, Client £${clientTotal}`);
+            }
+          }
         })
         .catch((error) => {
           console.error('Error creating payment intent:', error);
@@ -350,7 +397,7 @@ export default function StripeCheckout() {
           });
         });
     }
-  }, [cartItems.length, total, isLoggedIn, toast]);
+  }, [cartItems.length, isLoggedIn, clientTotal, toast]);
 
   if (isLoading) {
     return (

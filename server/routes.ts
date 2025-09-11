@@ -9,9 +9,7 @@ import Stripe from "stripe";
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
 }
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2025-08-27.basil",
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 // Extend Express Request type to include session
 declare module 'express-session' {
@@ -32,10 +30,10 @@ const requireStaffAuth = (req: any, res: any, next: any) => {
   return res.status(401).json({ message: 'Unauthorized - Staff login required' });
 };
 
-// Simple staff credentials (in production, use proper user management)
+// Simple staff credentials (use environment variables in production)
 const STAFF_CREDENTIALS = {
-  username: 'staff',
-  password: 'roofmount2024' // Change this in production!
+  username: process.env.STAFF_USERNAME || 'staff',
+  password: process.env.STAFF_PASSWORD || (process.env.NODE_ENV === 'production' ? '' : 'roofmount2024')
 };
 import { z } from "zod";
 
@@ -335,9 +333,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/checkout", async (req, res) => {
     try {
       const sessionId = (req as any).sessionID || 'anonymous';
+      const customerId = (req as any).customer?.id;
       const orderData = insertOrderSchema.parse(req.body);
       
-      const order = await storage.createOrderFromCart(sessionId, orderData);
+      const order = await storage.createOrderFromCart(sessionId, customerId, orderData);
       res.status(201).json(order);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -384,18 +383,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ isAuthenticated });
   });
 
-  // Create Order (from Stripe payment) - Public route
-  app.post("/api/orders", async (req, res) => {
+  // Create Order (with PaymentIntent verification) - SECURE VERSION
+  app.post("/api/orders", optionalCustomerAuth, async (req, res) => {
     try {
-      const sessionId = (req as any).sessionID || 'anonymous';
-      const { customerName, customerEmail, customerPhone, customerCompany, shippingAddress, billingAddress, items, total, status } = req.body;
+      const sessionId = req.sessionID;
+      const customerId = (req as any).customer?.id;
+      const { customerName, customerEmail, customerPhone, customerCompany, shippingAddress, billingAddress, paymentIntentId } = req.body;
       
-      // Validate required fields
-      if (!customerName || !customerEmail || !shippingAddress || !items || !total) {
-        return res.status(400).json({ message: "Missing required order information" });
+      // Validate required fields including paymentIntentId
+      if (!customerName || !customerEmail || !shippingAddress || !paymentIntentId) {
+        return res.status(400).json({ message: "Missing required order information or payment verification" });
       }
       
-      // Create order directly (not from cart since Stripe payment already processed)
+      console.log(`[API] Creating order with PaymentIntent verification: ${paymentIntentId}`);
+      
+      // CRITICAL SECURITY: Verify payment status with Stripe before creating order
+      let paymentIntent;
+      try {
+        paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      } catch (stripeError) {
+        console.error('[API] Failed to retrieve PaymentIntent:', stripeError);
+        return res.status(400).json({ message: "Invalid payment intent ID" });
+      }
+      
+      // Verify payment was successful
+      if (paymentIntent.status !== 'succeeded') {
+        console.warn(`[API] PaymentIntent ${paymentIntentId} status is ${paymentIntent.status}, not succeeded`);
+        return res.status(400).json({ 
+          message: "Payment not completed successfully",
+          paymentStatus: paymentIntent.status 
+        });
+      }
+      
+      // Verify the payment matches this session/customer (additional security)
+      const paymentSessionId = paymentIntent.metadata?.sessionId;
+      const paymentCustomerId = paymentIntent.metadata?.customerId;
+      
+      if (paymentSessionId !== sessionId || paymentCustomerId !== (customerId?.toString() || 'anonymous')) {
+        console.warn(`[API] PaymentIntent ${paymentIntentId} metadata mismatch. Expected session: ${sessionId}, got: ${paymentSessionId}`);
+        return res.status(403).json({ message: "Payment verification failed - session mismatch" });
+      }
+      
+      // Get cart items from database to create order (server-side verification)
+      const cartItems = await storage.getCartItems(sessionId, customerId);
+      
+      if (cartItems.length === 0) {
+        return res.status(400).json({ message: "No cart items found for order creation" });
+      }
+      
+      // Calculate and verify total matches PaymentIntent amount
+      let subtotal = 0;
+      for (const item of cartItems) {
+        const price = parseFloat(item.product.price);
+        subtotal += price * item.quantity;
+      }
+      const totalWithVAT = subtotal * 1.2;
+      const expectedAmount = Math.round(totalWithVAT * 100); // Convert to pence
+      
+      if (Math.abs(paymentIntent.amount - expectedAmount) > 1) { // Allow 1 pence tolerance for rounding
+        console.warn(`[API] PaymentIntent amount ${paymentIntent.amount} doesn't match calculated ${expectedAmount}`);
+        return res.status(400).json({ message: "Payment amount verification failed" });
+      }
+      
+      console.log(`[API] Payment verified successfully: £${(paymentIntent.amount / 100).toFixed(2)} for ${cartItems.length} items`);
+      
+      // Create order with verified payment information
       const orderData = {
         customerName,
         customerEmail,
@@ -403,11 +455,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         customerCompany: customerCompany || "",
         shippingAddress,
         billingAddress: billingAddress || shippingAddress,
-        status: status || 'confirmed', // Stripe payments start as confirmed
-        items: items.map((item: any) => ({
+        status: 'confirmed', // Payment is verified as successful
+        paymentIntentId, // Store the payment reference
+        items: cartItems.map((item) => ({
           productId: item.productId,
           quantity: item.quantity,
-          price: item.price
+          price: parseFloat(item.product.price) // Use actual database price
         }))
       };
       
@@ -422,7 +475,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Clear the cart after successful order
-      await storage.clearCart(sessionId);
+      await storage.clearCart(sessionId, customerId);
       
       res.status(201).json(order);
     } catch (error) {
@@ -563,22 +616,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe payment route for one-time payments
-  app.post("/api/create-payment-intent", async (req, res) => {
+  // Stripe payment route for one-time payments - SECURE VERSION
+  app.post("/api/create-payment-intent", optionalCustomerAuth, async (req, res) => {
     try {
-      const { amount } = req.body;
+      // Get cart items from server-side session/customer, not from client
+      if (!req.session) {
+        return res.status(500).json({ message: "Session not available" });
+      }
+      
+      const sessionId = req.sessionID;
+      const customerId = (req as any).customer?.id;
+      
+      // Get cart items from database to calculate total server-side
+      const cartItems = await storage.getCartItems(sessionId, customerId);
+      
+      if (cartItems.length === 0) {
+        return res.status(400).json({ message: "Cart is empty" });
+      }
+      
+      // Calculate total server-side based on actual product prices from database
+      let subtotal = 0;
+      for (const item of cartItems) {
+        const price = parseFloat(item.product.price);
+        subtotal += price * item.quantity;
+      }
+      
+      // Add VAT (20%)
+      const total = subtotal * 1.2;
+      
+      // Convert to pence for Stripe (amounts must be integers)
+      const amountInPence = Math.round(total * 100);
+      
+      console.log(`[API] Creating payment intent for ${cartItems.length} items, total: £${total.toFixed(2)} (${amountInPence} pence)`);
+      
       const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // Convert to cents
-        currency: "gbp", // UK pounds
+        amount: amountInPence,
+        currency: "gbp",
         automatic_payment_methods: {
           enabled: true,
         },
+        metadata: {
+          sessionId: sessionId,
+          customerId: customerId?.toString() || 'anonymous',
+          itemCount: cartItems.length.toString()
+        }
       });
-      res.json({ clientSecret: paymentIntent.client_secret });
+      
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        amount: total,
+        itemCount: cartItems.length
+      });
     } catch (error: any) {
-      res
-        .status(500)
-        .json({ message: "Error creating payment intent: " + error.message });
+      console.error('[API] Error creating payment intent:', error);
+      res.status(500).json({ 
+        message: "Error creating payment intent: " + error.message 
+      });
     }
   });
 

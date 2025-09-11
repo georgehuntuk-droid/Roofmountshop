@@ -343,7 +343,16 @@ export class MemStorage implements IStorage {
 
   private createProductSync(insertProduct: InsertProduct): Product {
     const id = this.currentProductId++;
-    const product: Product = { ...insertProduct, id };
+    const product: Product = { 
+      ...insertProduct, 
+      id,
+      size: insertProduct.size || null,
+      loadCapacity: insertProduct.loadCapacity || null,
+      material: insertProduct.material || null,
+      angleRange: insertProduct.angleRange || null,
+      inStock: insertProduct.inStock !== undefined ? insertProduct.inStock : true,
+      featured: insertProduct.featured !== undefined ? insertProduct.featured : false
+    };
     this.products.set(id, product);
     return product;
   }
@@ -410,7 +419,16 @@ export class MemStorage implements IStorage {
 
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const id = this.currentProductId++;
-    const product: Product = { ...insertProduct, id };
+    const product: Product = { 
+      ...insertProduct, 
+      id,
+      size: insertProduct.size || null,
+      loadCapacity: insertProduct.loadCapacity || null,
+      material: insertProduct.material || null,
+      angleRange: insertProduct.angleRange || null,
+      inStock: insertProduct.inStock !== undefined ? insertProduct.inStock : true,
+      featured: insertProduct.featured !== undefined ? insertProduct.featured : false
+    };
     this.products.set(id, product);
     this.updateCategoryProductCount(product.categoryId);
     return product;
@@ -439,13 +457,19 @@ export class MemStorage implements IStorage {
 
     if (existingItem) {
       // Update quantity
-      const updatedItem = { ...existingItem, quantity: existingItem.quantity + insertCartItem.quantity };
+      const updatedItem = { ...existingItem, quantity: existingItem.quantity + (insertCartItem.quantity || 1) };
       this.cartItems.set(existingItem.id, updatedItem);
       return updatedItem;
     } else {
       // Create new item
       const id = this.currentCartItemId++;
-      const cartItem: CartItem = { ...insertCartItem, id };
+      const cartItem: CartItem = { 
+        ...insertCartItem, 
+        id,
+        quantity: insertCartItem.quantity || 1,
+        customerId: insertCartItem.customerId || null,
+        sessionId: insertCartItem.sessionId || null
+      };
       this.cartItems.set(id, cartItem);
       return cartItem;
     }
@@ -478,6 +502,7 @@ export class MemStorage implements IStorage {
     const quoteRequest: QuoteRequest = { 
       ...insertQuoteRequest, 
       id, 
+      company: insertQuoteRequest.company || null,
       createdAt: new Date().toISOString() 
     };
     this.quoteRequests.set(id, quoteRequest);
@@ -493,7 +518,7 @@ export class MemStorage implements IStorage {
     throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
   }
 
-  async createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order> {
+  async createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order> {
     throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
   }
 
@@ -510,12 +535,32 @@ export class MemStorage implements IStorage {
   }
 
   // Customer management - Stub implementations (not used in production)
+  async createCustomer(customer: InsertCustomer): Promise<Customer> {
+    throw new Error("MemStorage customer methods not implemented - use DatabaseStorage");
+  }
+
+  async getCustomerByEmail(email: string): Promise<Customer | undefined> {
+    return undefined;
+  }
+
+  async getCustomerById(id: number): Promise<Customer | undefined> {
+    return undefined;
+  }
+
+  async updateCustomer(id: number, updates: Partial<InsertCustomer>): Promise<Customer | undefined> {
+    return undefined;
+  }
+
   async getAllCustomers(): Promise<Customer[]> {
     return [];
   }
 
   async getCustomerOrders(customerId: number): Promise<Order[]> {
     return [];
+  }
+
+  async transferCartToCustomer(sessionId: string, customerId: number): Promise<void> {
+    // No-op in memory storage
   }
 }
 
@@ -653,9 +698,9 @@ export class DatabaseStorage implements IStorage {
       .innerJoin(products, eq(cartItems.productId, products.id));
 
     if (customerId) {
-      query = query.where(eq(cartItems.customerId, customerId));
+      return await query.where(eq(cartItems.customerId, customerId));
     } else if (sessionId) {
-      query = query.where(and(eq(cartItems.sessionId, sessionId), sql`${cartItems.customerId} IS NULL`));
+      return await query.where(and(eq(cartItems.sessionId, sessionId), sql`${cartItems.customerId} IS NULL`));
     }
 
     return await query;
@@ -740,9 +785,13 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(quoteRequests).orderBy(desc(quoteRequests.id));
   }
 
-  async createOrderFromCart(sessionId: string, orderData: InsertOrder): Promise<Order> {
+  async createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order> {
     // Get cart items
-    const cartItemsList = await this.getCartItems(sessionId);
+    const cartItemsList = await this.getCartItems(sessionId, customerId);
+    
+    if (!orderData) {
+      throw new Error('Order data is required');
+    }
     
     if (cartItemsList.length === 0) {
       throw new Error('Cart is empty');
@@ -850,7 +899,11 @@ export class DatabaseStorage implements IStorage {
     let query = db.select().from(orders);
     
     if (options.status) {
-      query = query.where(eq(orders.status, options.status));
+      return await query
+        .where(eq(orders.status, options.status))
+        .orderBy(desc(orders.createdAt))
+        .limit(options.limit)
+        .offset(offset);
     }
     
     return await query
