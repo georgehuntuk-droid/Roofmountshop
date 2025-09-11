@@ -512,6 +512,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Staff: Get all customers with order statistics
+  app.get("/api/staff/customers", requireStaffAuth, async (req, res) => {
+    try {
+      const customers = await storage.getAllCustomers();
+      res.json(customers);
+    } catch (error) {
+      console.error('Error fetching customers:', error);
+      res.status(500).json({ message: "Failed to fetch customers" });
+    }
+  });
+
+  // Staff: Update customer information
+  app.put("/api/staff/customers/:id", requireStaffAuth, async (req, res) => {
+    try {
+      const customerId = parseInt(req.params.id);
+      const updateData = req.body;
+      
+      // Validate customer ID
+      if (isNaN(customerId)) {
+        return res.status(400).json({ message: "Invalid customer ID" });
+      }
+
+      const updatedCustomer = await storage.updateCustomer(customerId, updateData);
+      if (!updatedCustomer) {
+        return res.status(404).json({ message: "Customer not found" });
+      }
+
+      res.json(updatedCustomer);
+    } catch (error) {
+      console.error('Error updating customer:', error);
+      res.status(500).json({ message: "Failed to update customer" });
+    }
+  });
+
+  // Staff: Get customer order history  
+  app.get("/api/staff/customers/:id/orders", requireStaffAuth, async (req, res) => {
+    try {
+      const customerId = parseInt(req.params.id);
+      
+      if (isNaN(customerId)) {
+        return res.status(400).json({ message: "Invalid customer ID" });
+      }
+
+      const orders = await storage.getCustomerOrders(customerId);
+      res.json(orders);
+    } catch (error) {
+      console.error('Error fetching customer orders:', error);
+      res.status(500).json({ message: "Failed to fetch customer orders" });
+    }
+  });
+
   // Stripe payment route for one-time payments
   app.post("/api/create-payment-intent", async (req, res) => {
     try {

@@ -49,6 +49,8 @@ export interface IStorage {
   getCustomerByEmail(email: string): Promise<Customer | undefined>;
   getCustomerById(id: number): Promise<Customer | undefined>;
   updateCustomer(id: number, updates: Partial<InsertCustomer>): Promise<Customer | undefined>;
+  getAllCustomers(): Promise<Customer[]>;
+  getCustomerOrders(customerId: number): Promise<Order[]>;
 
   // Cart
   getCartItems(sessionId?: string, customerId?: number): Promise<CartItemWithProduct[]>;
@@ -506,6 +508,15 @@ export class MemStorage implements IStorage {
   async updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined> {
     return undefined;
   }
+
+  // Customer management - Stub implementations (not used in production)
+  async getAllCustomers(): Promise<Customer[]> {
+    return [];
+  }
+
+  async getCustomerOrders(customerId: number): Promise<Order[]> {
+    return [];
+  }
 }
 
 export class DatabaseStorage implements IStorage {
@@ -888,6 +899,17 @@ export class DatabaseStorage implements IStorage {
       .returning();
     
     return updatedOrder || undefined;
+  }
+
+  // Customer management methods
+  async getAllCustomers(): Promise<Customer[]> {
+    return await db.select().from(customers).orderBy(desc(customers.createdAt));
+  }
+
+  async getCustomerOrders(customerId: number): Promise<Order[]> {
+    return await db.select().from(orders)
+      .where(eq(orders.customerId, customerId))
+      .orderBy(desc(orders.createdAt));
   }
 }
 
