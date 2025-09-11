@@ -16,6 +16,7 @@ import { Separator } from "@/components/ui/separator";
 import { ShoppingCart, CreditCard, User, MapPin, LogIn, UserPlus } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
+import { useCartStore } from "@/lib/cart-store";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
@@ -24,18 +25,12 @@ if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
 }
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
-interface CartItemWithProduct {
-  id: number;
-  sessionId: string;
+interface CartItem {
   productId: number;
+  productName: string;
+  productPrice: string;
+  productSku: string;
   quantity: number;
-  product: {
-    id: number;
-    name: string;
-    price: string;
-    imageUrl: string;
-    sku: string;
-  };
 }
 
 const checkoutSchema = z.object({
@@ -49,7 +44,7 @@ const checkoutSchema = z.object({
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
-const CheckoutForm = ({ cartItems, total }: { cartItems: CartItemWithProduct[], total: number }) => {
+const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: number }) => {
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -75,7 +70,8 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItemWithProduct[], 
       return response.json();
     },
     onSuccess: (order) => {
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+      // Clear cart after successful order
+      clearCart();
       queryClient.invalidateQueries({ queryKey: ['/api/orders'] });
       toast({
         title: "Order Placed Successfully!",
@@ -127,9 +123,9 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItemWithProduct[], 
         shippingAddress: data.shippingAddress,
         billingAddress: data.billingAddress || data.shippingAddress,
         items: cartItems.map(item => ({
-          productId: item.product.id,
+          productId: item.productId,
           quantity: item.quantity,
-          price: parseFloat(item.product.price),
+          price: parseFloat(item.productPrice),
         })),
         total: total,
         status: 'confirmed'
@@ -161,14 +157,14 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItemWithProduct[], 
           <CardContent>
             <div className="space-y-4">
               {cartItems.map((item) => (
-                <div key={item.id} className="flex justify-between items-center py-2 border-b">
+                <div key={item.productId} className="flex justify-between items-center py-2 border-b">
                   <div className="flex-1">
-                    <h4 className="font-medium">{item.product.name}</h4>
-                    <p className="text-sm text-slate-500">SKU: {item.product.sku}</p>
+                    <h4 className="font-medium">{item.productName}</h4>
+                    <p className="text-sm text-slate-500">SKU: {item.productSku}</p>
                     <p className="text-sm text-slate-500">Qty: {item.quantity}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium">£{(parseFloat(item.product.price) * item.quantity).toFixed(2)}</p>
+                    <p className="font-medium">£{(parseFloat(item.productPrice) * item.quantity).toFixed(2)}</p>
                   </div>
                 </div>
               ))}
@@ -325,14 +321,11 @@ export default function StripeCheckout() {
   const [, setLocation] = useLocation();
   const { customer, isLoggedIn } = useCustomerAuth();
 
-  const { data: cartItems = [], isLoading } = useQuery<CartItemWithProduct[]>({
-    queryKey: ['/api/cart'],
-  });
-
+  const { items: cartItems, getTotalPrice, clearCart } = useCartStore();
+  const isLoading = false; // No loading needed since cart is from localStorage
+  
   const calculateTotal = () => {
-    const subtotal = cartItems.reduce((total, item) => {
-      return total + (parseFloat(item.product.price) * item.quantity);
-    }, 0);
+    const subtotal = getTotalPrice();
     return subtotal * 1.2; // Add 20% VAT
   };
 

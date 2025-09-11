@@ -38,7 +38,7 @@ export function useCustomerAuth() {
   // Login mutation
   const loginMutation = useMutation({
     mutationFn: async (loginData: LoginData) => {
-      return apiRequest('POST', '/api/auth/login', loginData);
+      return apiRequest('/api/auth/login', 'POST', loginData);
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['/api/auth/me'], data);
@@ -60,7 +60,7 @@ export function useCustomerAuth() {
   // Register mutation
   const registerMutation = useMutation({
     mutationFn: async (registerData: RegisterData) => {
-      return apiRequest('POST', '/api/auth/register', registerData);
+      return apiRequest('/api/auth/register', 'POST', registerData);
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['/api/auth/me'], data);
@@ -82,7 +82,7 @@ export function useCustomerAuth() {
   // Logout mutation
   const logoutMutation = useMutation({
     mutationFn: async () => {
-      return apiRequest('POST', '/api/auth/logout');
+      return apiRequest('/api/auth/logout', 'POST');
     },
     onSuccess: () => {
       queryClient.setQueryData(['/api/auth/me'], null);
