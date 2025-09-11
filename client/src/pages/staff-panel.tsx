@@ -63,6 +63,23 @@ interface QuoteRequest {
   createdAt: string;
 }
 
+interface Customer {
+  id: number;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone?: string;
+  company?: string;
+  defaultShippingAddress?: string;
+  defaultBillingAddress?: string;
+  isActive: boolean;
+  emailVerified: boolean;
+  createdAt: string;
+  updatedAt: string;
+  orderCount?: number;
+  totalSpent?: string;
+}
+
 const statusConfig = {
   pending: { label: "Pending", color: "bg-yellow-500", icon: Clock },
   confirmed: { label: "Confirmed", color: "bg-blue-500", icon: CheckCircle },
@@ -76,6 +93,8 @@ export default function StaffPanel() {
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<OrderWithItems | null>(null);
   const [statusUpdateNotes, setStatusUpdateNotes] = useState("");
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+  const [customerSearchTerm, setCustomerSearchTerm] = useState("");
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
 
@@ -108,6 +127,14 @@ export default function StaffPanel() {
     queryFn: async () => {
       const response = await apiRequest('/api/staff/quote-requests');
       return response as QuoteRequest[];
+    },
+  });
+
+  const { data: customers = [], isLoading: customersLoading, refetch: refetchCustomers } = useQuery({
+    queryKey: ['/api/staff/customers'],
+    queryFn: async () => {
+      const response = await apiRequest('/api/staff/customers');
+      return response as Customer[];
     },
   });
 
@@ -201,8 +228,9 @@ export default function StaffPanel() {
         </div>
 
         <Tabs defaultValue="orders" className="space-y-6">
-          <TabsList className="grid w-full max-w-lg grid-cols-3">
+          <TabsList className="grid w-full max-w-2xl grid-cols-4">
             <TabsTrigger value="orders">Orders</TabsTrigger>
+            <TabsTrigger value="customers">Customers</TabsTrigger>
             <TabsTrigger value="quotes">Quote Requests</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
