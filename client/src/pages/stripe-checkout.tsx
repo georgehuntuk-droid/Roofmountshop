@@ -64,6 +64,8 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
     },
   });
 
+  const { clearCart } = useCartStore();
+
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
       const response = await apiRequest('/api/orders', 'POST', orderData);
@@ -99,9 +101,8 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
       const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: `${window.location.origin}/order-success`,
+          return_url: `${window.location.origin}/order-success?payment_intent_client_secret=${clientSecret}`,
         },
-        redirect: 'if_required'
       });
 
       if (error) {
@@ -321,7 +322,7 @@ export default function StripeCheckout() {
   const [, setLocation] = useLocation();
   const { customer, isLoggedIn } = useCustomerAuth();
 
-  const { items: cartItems, getTotalPrice, clearCart } = useCartStore();
+  const { items: cartItems, getTotalPrice } = useCartStore();
   const isLoading = false; // No loading needed since cart is from localStorage
   
   const calculateTotal = () => {
