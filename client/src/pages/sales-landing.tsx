@@ -79,7 +79,7 @@ export default function SalesLanding() {
       id: 18,
       name: "Professional 1.25M Roof Mount Kit",
       slug: "professional-125m-roof-mount-kit",
-      description: "Professional grade mounting system for 1.25m installations. Complete with all hardware and weatherproof sealing.",
+      description: "Professional grade mounting system for 1.25m installations. Complete with all hardware.",
       price: "1085",
       sku: "PROF-125M",
       loadCapacity: "Heavy Duty Load Capacity",
@@ -93,7 +93,7 @@ export default function SalesLanding() {
       id: 19,
       name: "Professional 2.5M Roof Mount Kit", 
       slug: "professional-25m-roof-mount-kit",
-      description: "Professional grade mounting system for 2.5m installations. Complete with all hardware and weatherproof sealing.",
+      description: "Professional grade mounting system for 2.5m installations. Complete with all hardware.",
       price: "1430",
       sku: "PROF-25M",
       loadCapacity: "Heavy Duty Load Capacity",
@@ -107,7 +107,7 @@ export default function SalesLanding() {
       id: 20,
       name: "Compact Mini Mount Kit",
       slug: "compact-mini-mount-kit", 
-      description: "Space-efficient mounting solution perfect for smaller installations. Includes adjustable hardware and weatherproof sealing.",
+      description: "Space-efficient mounting solution perfect for smaller installations. Complete with all installation hardware.",
       price: "590",
       sku: "MINI-COMPACT",
       loadCapacity: "Compact Load Capacity",
@@ -488,7 +488,7 @@ export default function SalesLanding() {
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>Weatherproof Sealing Included</span>
+                      <span>No Drilling Required</span>
                     </div>
                   </div>
 
@@ -594,11 +594,11 @@ export default function SalesLanding() {
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>Adjustable Mounting Hardware</span>
+                      <span>Complete Installation Hardware</span>
                     </div>
                     <div className="flex items-center text-slate-700">
                       <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                      <span>Weatherproof Sealing</span>
+                      <span>High Compression Foam Panels</span>
                     </div>
                   </div>
 
