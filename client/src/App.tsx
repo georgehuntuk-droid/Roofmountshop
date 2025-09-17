@@ -15,6 +15,8 @@ import StaffLogin from "@/pages/staff-login";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Account from "@/pages/account";
+import About from "@/pages/about";
+import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +31,8 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/account" component={Account} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
       <Route path="/staff-panel" component={StaffPanel} />
       <Route path="/staff/login" component={StaffLogin} />
       <Route component={NotFound} />
