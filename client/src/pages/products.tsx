@@ -2,7 +2,6 @@ import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import CartSidebar from "@/components/cart-sidebar";
 import ProductGrid from "@/components/product-grid";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
@@ -115,7 +114,6 @@ export default function Products() {
       </div>
 
       <Footer />
-      <CartSidebar />
     </>
   );
 }

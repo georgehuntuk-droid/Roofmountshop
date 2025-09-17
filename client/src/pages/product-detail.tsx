@@ -2,13 +2,11 @@ import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import CartSidebar from "@/components/cart-sidebar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
-import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
@@ -17,7 +15,6 @@ import type { ProductWithCategory } from "@shared/schema";
 export default function ProductDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
-  const { addToCart, isAdding } = useCart();
   const { toast } = useToast();
 
   const { data: product, isLoading, error } = useQuery<ProductWithCategory>({
@@ -35,27 +32,34 @@ export default function ProductDetail() {
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
 
-  const handleAddToCart = () => {
+  const handleBuyNow = async () => {
     if (!product) return;
     
-    addToCart(
-      { productId: product.id, quantity: 1 },
-      {
-        onSuccess: () => {
-          toast({
-            title: "Added to cart",
-            description: `${product.name} has been added to your cart.`,
-          });
+    try {
+      const response = await fetch('/api/checkout/buy-now', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        onError: () => {
-          toast({
-            title: "Error",
-            description: "Failed to add product to cart. Please try again.",
-            variant: "destructive",
-          });
-        },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: 1
+        }),
+      });
+      
+      if (response.ok) {
+        const { url } = await response.json();
+        window.location.href = url; // Redirect to Stripe Checkout
+      } else {
+        throw new Error('Failed to create checkout session');
       }
-    );
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to start checkout. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   if (isLoading) {
@@ -221,11 +225,11 @@ export default function ProductDetail() {
                 <Button 
                   size="lg" 
                   className="w-full"
-                  onClick={handleAddToCart}
-                  disabled={!product.inStock || isAdding}
+                  onClick={handleBuyNow}
+                  disabled={!product.inStock}
                 >
                   <ShoppingCart className="mr-2 h-4 w-4" />
-                  {isAdding ? "Adding..." : "Add to Cart"}
+                  Buy Now
                 </Button>
                 
                 <Card>
@@ -243,7 +247,6 @@ export default function ProductDetail() {
       </div>
 
       <Footer />
-      <CartSidebar />
     </>
   );
 }

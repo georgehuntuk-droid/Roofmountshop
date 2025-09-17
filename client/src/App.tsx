@@ -4,7 +4,6 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import CartSidebar from "@/components/cart-sidebar";
 import SalesLanding from "@/pages/sales-landing";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
@@ -42,7 +41,6 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <CartSidebar />
         <Router />
       </TooltipProvider>
     </QueryClientProvider>

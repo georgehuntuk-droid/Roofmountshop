@@ -9,7 +9,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
-import { useCartStore } from "@/lib/cart-store";
 import { OrganizationStructuredData, WebsiteStructuredData } from "@/components/structured-data";
 import roofMountImagePath from "@assets/image_1749130157937.png";
 import roofMountProductImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1756979971739.png";
@@ -37,8 +36,7 @@ export default function SalesLanding() {
   const [roofMountSize, setRoofMountSize] = useState<'1.25m' | '2.5m'>('2.5m');
   const [professionalQuantity, setProfessionalQuantity] = useState(1);
   const [compactQuantity, setCompactQuantity] = useState(1);
-  const [addingToCart, setAddingToCart] = useState<number | null>(null);
-  const [showCartSidebar, setShowCartSidebar] = useState(false);
+  const [processingPurchase, setProcessingPurchase] = useState<number | null>(null);
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -62,7 +60,7 @@ export default function SalesLanding() {
     refetchOnMount: true
   });
   
-  const { items: cartItems, addItem, clearCart, openCart, closeCart, updateQuantity, removeItem, getTotalItems, getTotalPrice } = useCartStore();
+  // Removed cart functionality - using direct buy-now instead
 
   // Debug logging for production issues
   if (error) {
@@ -134,24 +132,35 @@ export default function SalesLanding() {
   
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
-  const handleAddToCart = (product: Product, quantity: number = 1) => {
-    setAddingToCart(product.id);
+  const handleBuyNow = async (product: Product, quantity: number = 1) => {
+    setProcessingPurchase(product.id);
     
-    addItem({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      sku: product.sku
-    }, quantity);
-    
-    toast({
-      title: "Added to Cart!",
-      description: `${quantity} ${quantity === 1 ? 'kit' : 'kits'} added successfully`,
-      variant: "default",
-    });
-    
-    openCart();
-    setAddingToCart(null);
+    try {
+      const response = await fetch('/api/checkout/buy-now', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity
+        }),
+      });
+      
+      if (response.ok) {
+        const { url } = await response.json();
+        window.location.href = url; // Redirect to Stripe Checkout
+      } else {
+        throw new Error('Failed to create checkout session');
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to start checkout. Please try again.",
+        variant: "destructive",
+      });
+      setProcessingPurchase(null);
+    }
   };
 
   const handleGetQuote = (product: Product) => {
@@ -204,19 +213,14 @@ export default function SalesLanding() {
               <h1 className="text-xl font-bold text-slate-900">RoofMount</h1>
             </div>
             <div className="flex items-center space-x-4">
-              {/* Cart Button - Always Visible */}
-              <Button 
-                variant="ghost" 
-                onClick={openCart}
-                className="text-slate-600 hover:text-slate-900 relative"
+              {/* Products Link */}
+              <Button
+                variant="ghost"
+                onClick={() => setLocation('/products')}
+                className="text-slate-600 hover:text-slate-900"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
-                Cart
-                {getTotalItems() > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-slate-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {getTotalItems()}
-                  </span>
-                )}
+                Products
               </Button>
               <Button
                 variant="ghost"
@@ -387,11 +391,11 @@ export default function SalesLanding() {
                       <p className="text-slate-600 mb-4 text-sm">{product.description}</p>
                       <div className="space-y-2">
                         <Button 
-                          onClick={() => handleAddToCart(product)}
+                          onClick={() => handleBuyNow(product)}
                           className="w-full bg-slate-600 hover:bg-slate-700"
                         >
                           <ShoppingCart className="w-4 h-4 mr-2" />
-                          Add to Cart - £{product.price} + VAT
+                          Buy Now - £{product.price} + VAT
                         </Button>
                         <Button 
                           variant="outline" 
@@ -501,12 +505,12 @@ export default function SalesLanding() {
                       onClick={(e) => {
                         console.log('🟢 [DEBUG] Professional Kit button clicked:', { e, productId: selectedProfessionalKit.id, quantity: professionalQuantity });
                         e.stopPropagation();
-                        handleAddToCart(selectedProfessionalKit, professionalQuantity);
+                        handleBuyNow(selectedProfessionalKit, professionalQuantity);
                       }}
-                      disabled={addingToCart === selectedProfessionalKit.id}
+                      disabled={processingPurchase === selectedProfessionalKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      {addingToCart === selectedProfessionalKit.id ? (
+                      {processingPurchase === selectedProfessionalKit.id ? (
                         <>
                           <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
                           Adding...
@@ -610,12 +614,12 @@ export default function SalesLanding() {
                     <Button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleAddToCart(compactKit, compactQuantity);
+                        handleBuyNow(compactKit, compactQuantity);
                       }}
-                      disabled={addingToCart === compactKit.id}
+                      disabled={processingPurchase === compactKit.id}
                       className="w-full bg-slate-600 hover:bg-slate-700 text-lg py-3"
                     >
-                      {addingToCart === compactKit.id ? (
+                      {processingPurchase === compactKit.id ? (
                         <>
                           <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
                           Adding...

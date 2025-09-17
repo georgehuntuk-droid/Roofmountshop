@@ -6,7 +6,6 @@ import { CheckCircle, Package, ArrowLeft, CreditCard, AlertCircle, Loader2 } fro
 import { useLocation } from "wouter";
 import { useStripe, Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
-import { useCartStore } from "@/lib/cart-store";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 

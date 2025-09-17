@@ -16,7 +16,6 @@ import { Separator } from "@/components/ui/separator";
 import { ShoppingCart, CreditCard, User, MapPin, LogIn, UserPlus } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
-import { useCartStore } from "@/lib/cart-store";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.

@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ShoppingCart, CheckCircle } from "lucide-react";
-import { useCart } from "@/hooks/use-cart";
 import { useToast } from "@/hooks/use-toast";
 import type { Product } from "@shared/schema";
 
@@ -13,31 +12,37 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, variant = "grid" }: ProductCardProps) {
-  const { addToCart, isAdding } = useCart();
   const { toast } = useToast();
 
-  const handleAddToCart = (e: React.MouseEvent) => {
+  const handleBuyNow = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     
-    addToCart(
-      { productId: product.id, quantity: 1 },
-      {
-        onSuccess: () => {
-          toast({
-            title: "Added to cart",
-            description: `${product.name} has been added to your cart.`,
-          });
+    try {
+      const response = await fetch('/api/checkout/buy-now', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        onError: () => {
-          toast({
-            title: "Error",
-            description: "Failed to add product to cart. Please try again.",
-            variant: "destructive",
-          });
-        },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: 1
+        }),
+      });
+      
+      if (response.ok) {
+        const { url } = await response.json();
+        window.location.href = url; // Redirect to Stripe Checkout
+      } else {
+        throw new Error('Failed to create checkout session');
       }
-    );
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to start checkout. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   if (variant === "list") {
@@ -77,8 +82,8 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
               <div className="flex items-center">
                 <Button 
                   size="sm"
-                  onClick={handleAddToCart}
-                  disabled={!product.inStock || isAdding}
+                  onClick={handleBuyNow}
+                  disabled={!product.inStock}
                 >
                   <ShoppingCart className="h-4 w-4" />
                 </Button>
@@ -129,11 +134,11 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           <Button 
             className="w-full"
             size="sm"
-            onClick={handleAddToCart}
-            disabled={!product.inStock || isAdding}
+            onClick={handleBuyNow}
+            disabled={!product.inStock}
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
-            {isAdding ? "Adding..." : "Add to Cart"}
+            Buy Now
           </Button>
         </CardContent>
       </Card>

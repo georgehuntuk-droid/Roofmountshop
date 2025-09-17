@@ -2,12 +2,10 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { useCartStore } from "@/lib/cart-store";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
 import { 
   Search, 
-  ShoppingCart, 
+ 
   Menu, 
   Phone, 
   Mail, 
@@ -32,9 +30,7 @@ import {
 export default function Header() {
   const [location] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
-  const { toggleCart, getTotalItems } = useCartStore();
   const { customer, isLoggedIn } = useCustomerAuth();
-  const totalItems = getTotalItems();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -156,23 +152,6 @@ export default function Header() {
               />
             </form>
 
-            {/* Cart */}
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="relative"
-              onClick={toggleCart}
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {totalItems > 0 && (
-                <Badge 
-                  className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
-                  variant="default"
-                >
-                  {totalItems}
-                </Badge>
-              )}
-            </Button>
 
             {/* Mobile Menu */}
             <Sheet>

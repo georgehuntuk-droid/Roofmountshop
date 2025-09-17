@@ -4,7 +4,6 @@ import CategoryOverview from "@/components/category-overview";
 import FeaturedProducts from "@/components/featured-products";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
-import CartSidebar from "@/components/cart-sidebar";
 
 export default function Home() {
   return (
@@ -15,7 +14,6 @@ export default function Home() {
       <FeaturedProducts />
       <ContactSection />
       <Footer />
-      <CartSidebar />
     </>
   );
 }
