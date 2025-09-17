@@ -63,7 +63,7 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
     },
   });
 
-  const { clearCart } = useCartStore();
+  // No cart to clear in direct buy-now flow
 
   const createOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
@@ -71,8 +71,7 @@ const CheckoutForm = ({ cartItems, total }: { cartItems: CartItem[], total: numb
       return response.json();
     },
     onSuccess: (order) => {
-      // Clear cart after successful order
-      clearCart();
+      // Order created successfully in direct buy-now flow
       queryClient.invalidateQueries({ queryKey: ['/api/orders'] });
       toast({
         title: "Order Placed Successfully!",
@@ -359,16 +358,12 @@ export default function StripeCheckout() {
   const [, setLocation] = useLocation();
   const { customer, isLoggedIn } = useCustomerAuth();
 
-  const { items: cartItems, getTotalPrice } = useCartStore();
-  const isLoading = false; // No loading needed since cart is from localStorage
+  // No cart in direct buy-now flow - redirect to products page
+  const cartItems: any[] = [];
+  const isLoading = false; 
   
-  // Keep client-side calculation for display consistency, but server total takes precedence
-  const calculateTotal = () => {
-    const subtotal = getTotalPrice();
-    return subtotal * 1.2; // Add 20% VAT
-  };
-
-  const clientTotal = calculateTotal();
+  // No cart total calculation needed in direct buy-now flow
+  const clientTotal = 0;
   const total = serverTotal > 0 ? serverTotal : clientTotal; // Use server total when available
 
   useEffect(() => {

@@ -23,7 +23,7 @@ function OrderSuccessContent() {
   const [orderCreated, setOrderCreated] = useState(false);
   const [orderCreationError, setOrderCreationError] = useState<string | null>(null);
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
-  const { clearCart } = useCartStore();
+  // No cart to clear in direct buy-now flow
 
   // Order creation mutation for redirect flow
   const createOrderMutation = useMutation({
@@ -39,8 +39,7 @@ function OrderSuccessContent() {
       console.log('[OrderSuccess] Order created successfully:', order.id);
       setOrderCreated(true);
       setOrderCreationError(null);
-      clearCart();
-      queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+      // No cart to clear in direct buy-now flow
       
       // Clean up localStorage
       localStorage.removeItem('pending_order_customer_data');
@@ -69,11 +68,10 @@ function OrderSuccessContent() {
     },
   });
 
-  // Clear cart when order is successful
+  // No cart to clear in direct buy-now flow
   useEffect(() => {
-    queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
-    clearCart();
-  }, [queryClient, clearCart]);
+    // Order success page ready for direct buy-now flow
+  }, [queryClient]);
 
   // Check payment status and create order for redirect flow
   useEffect(() => {
