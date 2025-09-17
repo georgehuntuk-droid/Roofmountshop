@@ -1,29 +1,23 @@
 import { 
   categories, 
   products, 
-  cartItems, 
   quoteRequests,
   orders,
   orderItems,
   customers,
   type Category, 
   type Product, 
-  type CartItem, 
   type QuoteRequest,
   type Order,
   type OrderItem,
   type Customer,
   type InsertCategory, 
   type InsertProduct, 
-  type InsertCartItem, 
   type InsertQuoteRequest,
   type InsertOrder,
   type InsertOrderItem,
   type InsertCustomer,
-  type CustomerLogin,
-  type CustomerRegister,
   type ProductWithCategory,
-  type CartItemWithProduct,
   type OrderWithItems
 } from "@shared/schema";
 import { db } from "./db";
@@ -52,13 +46,6 @@ export interface IStorage {
   getAllCustomers(): Promise<Customer[]>;
   getCustomerOrders(customerId: number): Promise<Order[]>;
 
-  // Cart
-  getCartItems(sessionId?: string, customerId?: number): Promise<CartItemWithProduct[]>;
-  addToCart(cartItem: InsertCartItem): Promise<CartItem>;
-  updateCartItem(id: number, quantity: number): Promise<CartItem | undefined>;
-  removeFromCart(id: number): Promise<boolean>;
-  clearCart(sessionId?: string, customerId?: number): Promise<void>;
-  transferCartToCustomer(sessionId: string, customerId: number): Promise<void>;
 
   // Quote Requests
   createQuoteRequest(quoteRequest: InsertQuoteRequest): Promise<QuoteRequest>;
@@ -66,7 +53,6 @@ export interface IStorage {
 
   // Orders
   createOrder(orderData: any): Promise<Order>;
-  createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order>;
   getOrders(options: { status?: string; page: number; limit: number; customerId?: number }): Promise<Order[]>;
   getOrderById(id: number): Promise<OrderWithItems | undefined>;
   updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined>;
@@ -75,21 +61,17 @@ export interface IStorage {
 export class MemStorage implements IStorage {
   private categories: Map<number, Category>;
   private products: Map<number, Product>;
-  private cartItems: Map<number, CartItem>;
   private quoteRequests: Map<number, QuoteRequest>;
   private currentCategoryId: number;
   private currentProductId: number;
-  private currentCartItemId: number;
   private currentQuoteRequestId: number;
 
   constructor() {
     this.categories = new Map();
     this.products = new Map();
-    this.cartItems = new Map();
     this.quoteRequests = new Map();
     this.currentCategoryId = 1;
     this.currentProductId = 1;
-    this.currentCartItemId = 1;
     this.currentQuoteRequestId = 1;
 
     this.seedData();
@@ -434,67 +416,6 @@ export class MemStorage implements IStorage {
     return product;
   }
 
-  // Cart
-  async getCartItems(sessionId: string): Promise<CartItemWithProduct[]> {
-    const items = Array.from(this.cartItems.values()).filter(item => item.sessionId === sessionId);
-    const itemsWithProducts: CartItemWithProduct[] = [];
-    
-    for (const item of items) {
-      const product = this.products.get(item.productId);
-      if (product) {
-        itemsWithProducts.push({ ...item, product });
-      }
-    }
-    
-    return itemsWithProducts;
-  }
-
-  async addToCart(insertCartItem: InsertCartItem): Promise<CartItem> {
-    // Check if item already exists in cart
-    const existingItem = Array.from(this.cartItems.values()).find(
-      item => item.sessionId === insertCartItem.sessionId && item.productId === insertCartItem.productId
-    );
-
-    if (existingItem) {
-      // Update quantity
-      const updatedItem = { ...existingItem, quantity: existingItem.quantity + (insertCartItem.quantity || 1) };
-      this.cartItems.set(existingItem.id, updatedItem);
-      return updatedItem;
-    } else {
-      // Create new item
-      const id = this.currentCartItemId++;
-      const cartItem: CartItem = { 
-        ...insertCartItem, 
-        id,
-        quantity: insertCartItem.quantity || 1,
-        customerId: insertCartItem.customerId || null,
-        sessionId: insertCartItem.sessionId || null
-      };
-      this.cartItems.set(id, cartItem);
-      return cartItem;
-    }
-  }
-
-  async updateCartItem(id: number, quantity: number): Promise<CartItem | undefined> {
-    const item = this.cartItems.get(id);
-    if (!item) return undefined;
-
-    const updatedItem = { ...item, quantity };
-    this.cartItems.set(id, updatedItem);
-    return updatedItem;
-  }
-
-  async removeFromCart(id: number): Promise<boolean> {
-    return this.cartItems.delete(id);
-  }
-
-  async clearCart(sessionId: string): Promise<void> {
-    const itemsToDelete = Array.from(this.cartItems.entries())
-      .filter(([_, item]) => item.sessionId === sessionId)
-      .map(([id, _]) => id);
-    
-    itemsToDelete.forEach(id => this.cartItems.delete(id));
-  }
 
   // Quote Requests
   async createQuoteRequest(insertQuoteRequest: InsertQuoteRequest): Promise<QuoteRequest> {
@@ -518,9 +439,6 @@ export class MemStorage implements IStorage {
     throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
   }
 
-  async createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order> {
-    throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
-  }
 
   async getOrders(options: { status?: string; page: number; limit: number }): Promise<Order[]> {
     return [];
@@ -559,9 +477,6 @@ export class MemStorage implements IStorage {
     return [];
   }
 
-  async transferCartToCustomer(sessionId: string, customerId: number): Promise<void> {
-    // No-op in memory storage
-  }
 }
 
 export class DatabaseStorage implements IStorage {
@@ -669,106 +584,11 @@ export class DatabaseStorage implements IStorage {
     return customer;
   }
 
-  async getCartItems(sessionId?: string, customerId?: number): Promise<CartItemWithProduct[]> {
-    let query = db
-      .select({
-        id: cartItems.id,
-        sessionId: cartItems.sessionId,
-        customerId: cartItems.customerId,
-        productId: cartItems.productId,
-        quantity: cartItems.quantity,
-        product: {
-          id: products.id,
-          name: products.name,
-          slug: products.slug,
-          sku: products.sku,
-          description: products.description,
-          price: products.price,
-          categoryId: products.categoryId,
-          loadCapacity: products.loadCapacity,
-          material: products.material,
-          size: products.size,
-          angleRange: products.angleRange,
-          inStock: products.inStock,
-          featured: products.featured,
-          imageUrl: products.imageUrl,
-        },
-      })
-      .from(cartItems)
-      .innerJoin(products, eq(cartItems.productId, products.id));
 
-    if (customerId) {
-      return await query.where(eq(cartItems.customerId, customerId));
-    } else if (sessionId) {
-      return await query.where(and(eq(cartItems.sessionId, sessionId), sql`${cartItems.customerId} IS NULL`));
-    }
 
-    return await query;
-  }
 
-  async addToCart(insertCartItem: InsertCartItem): Promise<CartItem> {
-    // Check if item already exists
-    const whereConditions = [eq(cartItems.productId, insertCartItem.productId)];
-    
-    if (insertCartItem.customerId) {
-      whereConditions.push(eq(cartItems.customerId, insertCartItem.customerId));
-    } else if (insertCartItem.sessionId) {
-      whereConditions.push(eq(cartItems.sessionId, insertCartItem.sessionId));
-    }
 
-    const [existingItem] = await db
-      .select()
-      .from(cartItems)
-      .where(and(...whereConditions));
 
-    if (existingItem) {
-      // Update quantity
-      const [updatedItem] = await db
-        .update(cartItems)
-        .set({ quantity: existingItem.quantity + (insertCartItem.quantity || 1) })
-        .where(eq(cartItems.id, existingItem.id))
-        .returning();
-      return updatedItem;
-    } else {
-      // Create new item
-      const [cartItem] = await db
-        .insert(cartItems)
-        .values({
-          ...insertCartItem,
-          quantity: insertCartItem.quantity || 1
-        })
-        .returning();
-      return cartItem;
-    }
-  }
-
-  async updateCartItem(id: number, quantity: number): Promise<CartItem | undefined> {
-    const [updatedItem] = await db
-      .update(cartItems)
-      .set({ quantity })
-      .where(eq(cartItems.id, id))
-      .returning();
-    return updatedItem || undefined;
-  }
-
-  async removeFromCart(id: number): Promise<boolean> {
-    const result = await db.delete(cartItems).where(eq(cartItems.id, id));
-    return (result.rowCount || 0) > 0;
-  }
-
-  async clearCart(sessionId?: string, customerId?: number): Promise<void> {
-    if (customerId) {
-      await db.delete(cartItems).where(eq(cartItems.customerId, customerId));
-    } else if (sessionId) {
-      await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
-    }
-  }
-
-  async transferCartToCustomer(sessionId: string, customerId: number): Promise<void> {
-    await db.update(cartItems)
-      .set({ customerId, sessionId: null })
-      .where(eq(cartItems.sessionId, sessionId));
-  }
 
   async createQuoteRequest(insertQuoteRequest: InsertQuoteRequest): Promise<QuoteRequest> {
     const [quoteRequest] = await db
@@ -785,63 +605,6 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(quoteRequests).orderBy(desc(quoteRequests.id));
   }
 
-  async createOrderFromCart(sessionId?: string, customerId?: number, orderData?: InsertOrder): Promise<Order> {
-    // Get cart items
-    const cartItemsList = await this.getCartItems(sessionId, customerId);
-    
-    if (!orderData) {
-      throw new Error('Order data is required');
-    }
-    
-    if (cartItemsList.length === 0) {
-      throw new Error('Cart is empty');
-    }
-
-    // Calculate amounts with VAT
-    const subtotalAmount = cartItemsList.reduce((total, item) => {
-      const itemTotal = parseFloat(item.product.price) * item.quantity;
-      return total + itemTotal;
-    }, 0);
-    
-    const vatRate = 20.00; // 20% VAT
-    const vatAmount = (subtotalAmount * vatRate) / 100;
-    const totalAmount = subtotalAmount + vatAmount;
-
-    // Generate order number
-    const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
-
-    // Create order
-    const [order] = await db
-      .insert(orders)
-      .values({
-        ...orderData,
-        orderNumber,
-        subtotalAmount: subtotalAmount.toString(),
-        vatRate: vatRate.toString(),
-        vatAmount: vatAmount.toString(),
-        totalAmount: totalAmount.toString(),
-      })
-      .returning();
-
-    // Create order items
-    for (const cartItem of cartItemsList) {
-      await db.insert(orderItems).values({
-        orderId: order.id,
-        productId: cartItem.productId,
-        productName: cartItem.product.name,
-        productSku: cartItem.product.sku,
-        unitPrice: cartItem.product.price,
-        quantity: cartItem.quantity,
-        totalPrice: (parseFloat(cartItem.product.price) * cartItem.quantity).toString(),
-        productVariant: null, // Can be extended for size variants later
-      });
-    }
-
-    // Clear cart
-    await this.clearCart(sessionId);
-
-    return order;
-  }
 
   async createOrder(orderData: any): Promise<Order> {
     // Calculate amounts from items (VAT already included in total from Stripe)
