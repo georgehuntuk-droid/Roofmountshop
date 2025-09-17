@@ -22,6 +22,9 @@ export default function Login() {
   const [, setLocation] = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const { login, loginLoading, isLoggedIn } = useCustomerAuth();
+  
+  // Get redirect parameter from URL
+  const redirectTo = new URLSearchParams(window.location.search).get('redirect');
 
   // SEO for login page
   useSEO({
@@ -41,14 +44,16 @@ export default function Login() {
 
   // Redirect if already logged in
   if (isLoggedIn) {
-    setLocation('/account');
+    const destination = redirectTo === 'checkout' ? '/checkout' : '/account';
+    setLocation(destination);
     return null;
   }
 
   const onSubmit = (data: LoginFormData) => {
     login(data, {
       onSuccess: () => {
-        setLocation('/account');
+        const destination = redirectTo === 'checkout' ? '/checkout' : '/account';
+        setLocation(destination);
       }
     });
   };

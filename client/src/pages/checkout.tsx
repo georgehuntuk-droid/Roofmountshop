@@ -166,11 +166,12 @@ export default function Checkout() {
                 <p className="text-slate-600 mb-4">
                   Already have an account? Sign in to access your order history and saved information.
                 </p>
-                <Link href="/login">
-                  <Button className="w-full">
-                    Sign In
-                  </Button>
-                </Link>
+                <Button 
+                  className="w-full" 
+                  onClick={() => setLocation("/login?redirect=checkout")}
+                >
+                  Sign In
+                </Button>
               </CardContent>
             </Card>
 
@@ -185,11 +186,13 @@ export default function Checkout() {
                 <p className="text-slate-600 mb-4">
                   Create an account for faster checkout, order tracking, and exclusive offers.
                 </p>
-                <Link href="/register">
-                  <Button variant="outline" className="w-full">
-                    Create Account
-                  </Button>
-                </Link>
+                <Button 
+                  variant="outline" 
+                  className="w-full"
+                  onClick={() => setLocation("/register?redirect=checkout")}
+                >
+                  Create Account
+                </Button>
               </CardContent>
             </Card>
           </div>

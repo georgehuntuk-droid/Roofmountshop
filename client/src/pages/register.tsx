@@ -31,6 +31,9 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { register, registerLoading, isLoggedIn } = useCustomerAuth();
+  
+  // Get redirect parameter from URL
+  const redirectTo = new URLSearchParams(window.location.search).get('redirect');
 
   // SEO for register page
   useSEO({
@@ -55,7 +58,8 @@ export default function Register() {
 
   // Redirect if already logged in
   if (isLoggedIn) {
-    setLocation('/account');
+    const destination = redirectTo === 'checkout' ? '/checkout' : '/account';
+    setLocation(destination);
     return null;
   }
 
@@ -63,7 +67,8 @@ export default function Register() {
     const { confirmPassword, ...registerData } = data;
     register(registerData, {
       onSuccess: () => {
-        setLocation('/account');
+        const destination = redirectTo === 'checkout' ? '/checkout' : '/account';
+        setLocation(destination);
       }
     });
   };
