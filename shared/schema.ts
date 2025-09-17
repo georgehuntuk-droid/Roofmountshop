@@ -67,13 +67,6 @@ export const products = pgTable("products", {
   imageUrl: text("image_url").notNull(),
 });
 
-export const cartItems = pgTable("cart_items", {
-  id: serial("id").primaryKey(),
-  sessionId: text("session_id"), // Optional for anonymous users
-  customerId: integer("customer_id"), // Optional for logged-in customers
-  productId: integer("product_id").notNull(),
-  quantity: integer("quantity").notNull().default(1),
-});
 
 export const quoteRequests = pgTable("quote_requests", {
   id: serial("id").primaryKey(),
@@ -139,23 +132,7 @@ export const insertCustomerSchema = createInsertSchema(customers).omit({
   updatedAt: true,
 });
 
-export const customerLoginSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-});
 
-export const customerRegisterSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  phone: z.string().optional(),
-  company: z.string().optional(),
-});
-
-export const insertCartItemSchema = createInsertSchema(cartItems).omit({
-  id: true,
-});
 
 export const insertQuoteRequestSchema = createInsertSchema(quoteRequests).omit({
   id: true,
@@ -177,18 +154,14 @@ export type UpsertUser = typeof users.$inferInsert;
 export type Customer = typeof customers.$inferSelect;
 export type Category = typeof categories.$inferSelect;
 export type Product = typeof products.$inferSelect;
-export type CartItem = typeof cartItems.$inferSelect;
 export type QuoteRequest = typeof quoteRequests.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type OrderItem = typeof orderItems.$inferSelect;
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type InsertCustomer = z.infer<typeof insertCustomerSchema>;
-export type CustomerLogin = z.infer<typeof customerLoginSchema>;
-export type CustomerRegister = z.infer<typeof customerRegisterSchema>;
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
 export type InsertProduct = z.infer<typeof insertProductSchema>;
-export type InsertCartItem = z.infer<typeof insertCartItemSchema>;
 export type InsertQuoteRequest = z.infer<typeof insertQuoteRequestSchema>;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
 export type InsertOrderItem = z.infer<typeof insertOrderItemSchema>;
@@ -197,9 +170,6 @@ export type ProductWithCategory = Product & {
   category: Category;
 };
 
-export type CartItemWithProduct = CartItem & {
-  product: Product;
-};
 
 export type OrderWithItems = Order & {
   items: (OrderItem & { product: Product })[];
