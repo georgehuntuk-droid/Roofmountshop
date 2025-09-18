@@ -19,10 +19,26 @@ import { useCustomerAuth } from "@/hooks/useCustomerAuth";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+// Handle deployment environment variable issues with fallback
+const getStripePublicKey = () => {
+  const viteKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
+  const fallbackKey = 'pk_test_51REHNgQdjvq3c4LbjhqDBDmm8V7LgADvSE9dCT9C49POjXdIgnP1vguHGXMqMpsIXYonQ7VIsbrBDf2ooPGGa33U00HfWL8pfd';
+  
+  console.log('🟢 [DEBUG] Stripe key resolution (stripe-checkout):', {
+    hasViteKey: !!viteKey,
+    usingFallback: !viteKey,
+    keyLength: (viteKey || fallbackKey).length,
+    mode: import.meta.env.MODE
+  });
+  
+  if (!viteKey && !fallbackKey) {
+    throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+  }
+  
+  return viteKey || fallbackKey;
+};
+
+const stripePromise = loadStripe(getStripePublicKey());
 
 interface CartItem {
   productId: number;

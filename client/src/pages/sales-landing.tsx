@@ -133,6 +133,14 @@ export default function SalesLanding() {
   const selectedProfessionalKit = roofMountSize === '1.25m' ? professionalKit125m : professionalKit25m;
 
   const handleBuyNow = async (product: Product, quantity: number = 1) => {
+    console.log('🟢 [DEBUG] Frontend environment check:', {
+      hasViteStripeKey: !!import.meta.env.VITE_STRIPE_PUBLIC_KEY,
+      viteStripeKeyLength: import.meta.env.VITE_STRIPE_PUBLIC_KEY ? import.meta.env.VITE_STRIPE_PUBLIC_KEY.length : 0,
+      isDev: import.meta.env.DEV,
+      mode: import.meta.env.MODE,
+      baseUrl: import.meta.env.BASE_URL
+    });
+    
     setProcessingPurchase(product.id);
     
     try {
@@ -151,7 +159,13 @@ export default function SalesLanding() {
         const { url } = await response.json();
         window.location.href = url; // Redirect to Stripe Checkout
       } else {
-        throw new Error('Failed to create checkout session');
+        const errorText = await response.text();
+        console.error('🔴 [DEBUG] Checkout API failed:', {
+          status: response.status,
+          statusText: response.statusText,
+          errorText: errorText
+        });
+        throw new Error(`Failed to create checkout session: ${response.status} ${response.statusText}`);
       }
     } catch (error) {
       toast({

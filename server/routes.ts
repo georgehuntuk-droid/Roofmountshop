@@ -336,10 +336,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       console.log('[API] Buy-now checkout started, environment check:', {
         hasStripeKey: !!process.env.STRIPE_SECRET_KEY,
+        stripeKeyLength: process.env.STRIPE_SECRET_KEY ? process.env.STRIPE_SECRET_KEY.length : 0,
         nodeEnv: process.env.NODE_ENV,
         isDeployment: process.env.REPLIT_DEPLOYMENT || 'false',
         origin: req.headers.origin,
-        host: req.headers.host
+        host: req.headers.host,
+        userAgent: req.headers['user-agent']
       });
       
       // Zod validation schema for buy-now request
