@@ -106,23 +106,6 @@ export default function Header() {
               Home
             </Link>
             
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center text-slate-700 hover:text-primary font-medium transition-colors">
-                Products
-                <ChevronDown className="ml-1 h-3 w-3" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href="/products/roof-mounts">Roof Mounts</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/products/corner-mounts">Corner Mounts</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/products/mini-mounts">Mini Mounts</Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
 
             <Link 
               href="/about" 
