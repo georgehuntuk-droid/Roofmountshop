@@ -513,12 +513,12 @@ export default function SalesLanding() {
                       {processingPurchase === selectedProfessionalKit.id ? (
                         <>
                           <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                          Adding...
+                          Processing...
                         </>
                       ) : (
                         <>
                           <ShoppingCart className="w-5 h-5 mr-2" />
-                          Add {professionalQuantity} {professionalQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity).toLocaleString()} + VAT
+                          Buy Now - {professionalQuantity} {professionalQuantity === 1 ? 'Kit' : 'Kits'} - £{((roofMountSize === '1.25m' ? 1085 : 1430) * professionalQuantity).toLocaleString()} + VAT
                         </>
                       )}
                     </Button>
@@ -622,12 +622,12 @@ export default function SalesLanding() {
                       {processingPurchase === compactKit.id ? (
                         <>
                           <div className="w-5 h-5 mr-2 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                          Adding...
+                          Processing...
                         </>
                       ) : (
                         <>
                           <ShoppingCart className="w-5 h-5 mr-2" />
-                          Add {compactQuantity} {compactQuantity === 1 ? 'Kit' : 'Kits'} to Cart - £{(590 * compactQuantity).toLocaleString()} + VAT
+                          Buy Now - {compactQuantity} {compactQuantity === 1 ? 'Kit' : 'Kits'} - £{(590 * compactQuantity).toLocaleString()} + VAT
                         </>
                       )}
                     </Button>
