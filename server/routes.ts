@@ -5,10 +5,13 @@ import { insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } fr
 import { sendOrderStatusEmail } from "./emailService";
 import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+// Lazy Stripe initialization to prevent startup crashes in deployment
+function getStripe(): Stripe {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY - Please configure this in your deployment environment');
+  }
+  return new Stripe(process.env.STRIPE_SECRET_KEY!);
 }
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 // Extend Express Request type to include session
 declare module 'express-session' {
@@ -331,6 +334,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Buy Now - Direct Stripe Checkout (No Cart Required)
   app.post("/api/checkout/buy-now", async (req, res) => {
     try {
+      console.log('[API] Buy-now checkout started, environment check:', {
+        hasStripeKey: !!process.env.STRIPE_SECRET_KEY,
+        nodeEnv: process.env.NODE_ENV,
+        isDeployment: process.env.REPLIT_DEPLOYMENT || 'false',
+        origin: req.headers.origin,
+        host: req.headers.host
+      });
+      
       // Zod validation schema for buy-now request
       const buyNowSchema = z.object({
         productId: z.number().positive(),
@@ -368,6 +379,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log(`[API] Buy Now - ${product.name} x${quantity} = £${total.toFixed(2)}`);
       
       // Create Stripe Checkout Session
+      const stripe = getStripe();
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
         line_items: [{
@@ -400,13 +412,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error('[API] Error creating buy-now checkout:', error);
-      res.status(500).json({ message: "Failed to create checkout session" });
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error('[API] Full error details:', {
+        name: error instanceof Error ? error.name : 'Unknown',
+        message: errorMessage,
+        stack: error instanceof Error ? error.stack : 'No stack trace'
+      });
+      res.status(500).json({ 
+        message: "Failed to create checkout session",
+        details: errorMessage
+      });
     }
   });
 
   // Get Checkout Session Details (for success page)
   app.get("/api/checkout/session/:id", async (req, res) => {
     try {
+      const stripe = getStripe();
       const session = await stripe.checkout.sessions.retrieve(req.params.id);
       
       if (session.payment_status !== 'paid') {
