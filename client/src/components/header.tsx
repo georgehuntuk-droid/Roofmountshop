@@ -146,10 +146,6 @@ export default function Header() {
               <SheetContent>
                 <nav className="flex flex-col space-y-4 mt-8">
                   <Link href="/" className="text-lg font-medium">Home</Link>
-                  <Link href="/products" className="text-lg font-medium">All Products</Link>
-                  <Link href="/products/roof-mounts" className="text-lg font-medium">Roof Mounts</Link>
-                  <Link href="/products/corner-mounts" className="text-lg font-medium">Corner Mounts</Link>
-                  <Link href="/products/mini-mounts" className="text-lg font-medium">Mini Mounts</Link>
                   <Link href="/about" className="text-lg font-medium">About</Link>
                   <Link href="/contact" className="text-lg font-medium">Contact</Link>
                   {isLoggedIn ? (

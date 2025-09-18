@@ -213,15 +213,6 @@ export default function SalesLanding() {
               <h1 className="text-xl font-bold text-slate-900">RoofMount</h1>
             </div>
             <div className="flex items-center space-x-4">
-              {/* Products Link */}
-              <Button
-                variant="ghost"
-                onClick={() => setLocation('/products')}
-                className="text-slate-600 hover:text-slate-900"
-              >
-                <ShoppingCart className="w-5 h-5 mr-2" />
-                Products
-              </Button>
               <Button
                 variant="ghost"
                 size="sm"

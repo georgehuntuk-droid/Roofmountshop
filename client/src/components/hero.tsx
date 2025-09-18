@@ -21,9 +21,6 @@ export default function Hero() {
             industrial and commercial applications. Quality engineering meets reliable performance.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
-              <Link href="/products">View Products</Link>
-            </Button>
             <Button 
               asChild 
               variant="outline" 
