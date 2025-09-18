@@ -383,8 +383,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           quantity: quantity,
         }],
         mode: 'payment',
-        success_url: `${req.headers.origin || 'http://localhost:5000'}/order-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin || 'http://localhost:5000'}/products`,
+        success_url: `${req.headers.origin || `https://${process.env.REPLIT_DOMAINS}`}/order-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin || `https://${process.env.REPLIT_DOMAINS}`}/products`,
         customer_email: email || undefined,
         metadata: {
           productId: productId.toString(),
