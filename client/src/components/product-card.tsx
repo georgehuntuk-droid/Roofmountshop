@@ -19,7 +19,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
     e.stopPropagation();
     
     try {
-      const response = await fetch('/api/checkout/buy-now', {
+      const response = await fetch('/api/checkout/session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

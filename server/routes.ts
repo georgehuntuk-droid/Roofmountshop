@@ -448,6 +448,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
         
         // Extract order data from session metadata and customer details
+        if (!session.amount_total || !session.metadata) {
+          throw new Error('Missing required session data');
+        }
+        
         const orderData = {
           totalAmount: session.amount_total / 100, // Convert from pence to pounds
           customerName: session.customer_details?.name || 'Customer',
@@ -459,9 +463,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
             'Address to be provided',
           billingAddress: '', // Will default to shipping address in storage
           items: [{
-            productId: parseInt(session.metadata.productId),
-            quantity: parseInt(session.metadata.quantity),
-            unitPrice: parseFloat(session.metadata.unitPrice),
+            productId: parseInt(session.metadata.productId || '0'),
+            quantity: parseInt(session.metadata.quantity || '1'),
+            unitPrice: parseFloat(session.metadata.unitPrice || '0'),
             productVariant: session.metadata.productVariant || null
           }]
         };

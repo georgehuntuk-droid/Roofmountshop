@@ -144,7 +144,7 @@ export default function SalesLanding() {
     setProcessingPurchase(product.id);
     
     try {
-      const response = await fetch('/api/checkout/buy-now', {
+      const response = await fetch('/api/checkout/session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
