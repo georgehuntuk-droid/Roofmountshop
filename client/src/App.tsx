@@ -7,8 +7,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import SalesLanding from "@/pages/sales-landing";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
-import Checkout from "@/pages/checkout";
-import StripeCheckout from "@/pages/stripe-checkout";
 import OrderSuccess from "@/pages/order-success";
 import StaffPanel from "@/pages/staff-panel";
 import StaffLogin from "@/pages/staff-login";
@@ -26,7 +24,6 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/products/:category" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
-      <Route path="/checkout" component={StripeCheckout} />
       <Route path="/order-success" component={OrderSuccess} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />

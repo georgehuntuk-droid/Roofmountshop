@@ -53,6 +53,8 @@ export interface IStorage {
 
   // Orders
   createOrder(orderData: any): Promise<Order>;
+  createOrderFromStripe(stripeSessionId: string, orderData: any): Promise<Order | null>; // Webhook-based order creation
+  getOrderByStripeSessionId(stripeSessionId: string): Promise<OrderWithItems | undefined>; // For success page
   getOrders(options: { status?: string; page: number; limit: number; customerId?: number }): Promise<Order[]>;
   getOrderById(id: number): Promise<OrderWithItems | undefined>;
   updateOrderStatus(id: number, status: string, notes?: string): Promise<Order | undefined>;
@@ -477,6 +479,14 @@ export class MemStorage implements IStorage {
     return [];
   }
 
+  async createOrderFromStripe(stripeSessionId: string, orderData: any): Promise<Order | null> {
+    throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
+  }
+
+  async getOrderByStripeSessionId(stripeSessionId: string): Promise<OrderWithItems | undefined> {
+    throw new Error("MemStorage order methods not implemented - use DatabaseStorage");
+  }
+
 }
 
 export class DatabaseStorage implements IStorage {
@@ -726,6 +736,95 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(orders)
       .where(eq(orders.customerId, customerId))
       .orderBy(desc(orders.createdAt));
+  }
+
+  async createOrderFromStripe(stripeSessionId: string, orderData: any): Promise<Order | null> {
+    // Check if order already exists for this session (idempotency)
+    const existingOrder = await db.select().from(orders)
+      .where(eq(orders.stripeSessionId, stripeSessionId))
+      .limit(1);
+    
+    if (existingOrder.length > 0) {
+      console.log('[Storage] Order already exists for Stripe session:', stripeSessionId);
+      return existingOrder[0];
+    }
+
+    // Calculate amounts from Stripe session data
+    const subtotalAmount = orderData.totalAmount / 1.2; // Remove VAT to get subtotal
+    const vatRate = 20.00; // 20% VAT
+    const vatAmount = orderData.totalAmount - subtotalAmount;
+    const totalAmount = orderData.totalAmount;
+
+    // Generate order number
+    const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+
+    // Create order with Stripe session ID
+    const [order] = await db
+      .insert(orders)
+      .values({
+        stripeSessionId,
+        customerName: orderData.customerName,
+        customerEmail: orderData.customerEmail,
+        customerPhone: orderData.customerPhone || "",
+        customerCompany: orderData.customerCompany || "",
+        shippingAddress: orderData.shippingAddress,
+        billingAddress: orderData.billingAddress || orderData.shippingAddress,
+        status: 'confirmed', // Stripe webhook means payment was successful
+        orderNumber,
+        subtotalAmount: subtotalAmount.toString(),
+        vatRate: vatRate.toString(),
+        vatAmount: vatAmount.toString(),
+        totalAmount: totalAmount.toString(),
+      })
+      .returning();
+
+    // Create order items from Stripe line items
+    for (const item of orderData.items) {
+      // Get product details for name and SKU
+      const product = await this.getProductById(item.productId);
+      if (product) {
+        await db.insert(orderItems).values({
+          orderId: order.id,
+          productId: item.productId,
+          productName: product.name,
+          productSku: product.sku,
+          unitPrice: item.unitPrice.toString(),
+          quantity: item.quantity,
+          totalPrice: (item.unitPrice * item.quantity).toString(),
+          productVariant: item.productVariant || null,
+        });
+      }
+    }
+
+    console.log('[Storage] Created order from Stripe session:', stripeSessionId, 'Order ID:', order.id);
+    return order;
+  }
+
+  async getOrderByStripeSessionId(stripeSessionId: string): Promise<OrderWithItems | undefined> {
+    const [order] = await db.select().from(orders).where(eq(orders.stripeSessionId, stripeSessionId));
+    
+    if (!order) return undefined;
+
+    const orderItemsResult = await db
+      .select()
+      .from(orderItems)
+      .where(eq(orderItems.orderId, order.id));
+
+    const items = [];
+    for (const orderItem of orderItemsResult) {
+      const product = await this.getProductById(orderItem.productId);
+      if (product) {
+        items.push({
+          ...orderItem,
+          product
+        });
+      }
+    }
+
+    return {
+      ...order,
+      items: items,
+    };
   }
 }
 

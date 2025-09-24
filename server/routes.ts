@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertQuoteRequestSchema, insertOrderSchema, insertOrderItemSchema } from "@shared/schema";
@@ -331,27 +332,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Buy Now - Direct Stripe Checkout (No Cart Required)
-  app.post("/api/checkout/buy-now", async (req, res) => {
+  // Clean Stripe Checkout Session Creation (No Cart Required)
+  app.post("/api/checkout/session", async (req, res) => {
     try {
-      console.log('[API] Buy-now checkout started, environment check:', {
+      console.log('[API] Creating Stripe Checkout Session:', {
         hasStripeKey: !!process.env.STRIPE_SECRET_KEY,
-        stripeKeyLength: process.env.STRIPE_SECRET_KEY ? process.env.STRIPE_SECRET_KEY.length : 0,
         nodeEnv: process.env.NODE_ENV,
-        isDeployment: process.env.REPLIT_DEPLOYMENT || 'false',
         origin: req.headers.origin,
-        host: req.headers.host,
-        userAgent: req.headers['user-agent']
+        host: req.headers.host
       });
       
-      // Zod validation schema for buy-now request
-      const buyNowSchema = z.object({
+      // Zod validation schema for session request
+      const sessionSchema = z.object({
         productId: z.number().positive(),
         quantity: z.number().int().min(1).max(10).default(1),
-        email: z.string().email().optional()
+        productVariant: z.string().optional() // For size selection like "1.25m" or "2.5m"
       });
       
-      const validationResult = buyNowSchema.safeParse(req.body);
+      const validationResult = sessionSchema.safeParse(req.body);
       if (!validationResult.success) {
         return res.status(400).json({ 
           message: "Invalid request data",
@@ -359,7 +357,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const { productId, quantity, email } = validationResult.data;
+      const { productId, quantity, productVariant } = validationResult.data;
       
       // Get product from database
       const product = await storage.getProductById(productId);
@@ -371,16 +369,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Product is out of stock" });
       }
       
-      // Calculate pricing
+      // Calculate pricing (server-side validation)
       const unitPrice = parseFloat(product.price);
-      const subtotal = unitPrice * quantity;
-      const vatAmount = subtotal * 0.2; // 20% VAT
-      const total = subtotal + vatAmount;
-      const totalInPence = Math.round(total * 100);
+      const unitPriceWithVAT = unitPrice * 1.2; // 20% VAT included
       
-      console.log(`[API] Buy Now - ${product.name} x${quantity} = £${total.toFixed(2)}`);
+      // Create product name with variant if specified
+      const productName = productVariant ? `${product.name} (${productVariant})` : product.name;
       
-      // Create Stripe Checkout Session
+      console.log(`[API] Creating session - ${productName} x${quantity} = £${(unitPriceWithVAT * quantity).toFixed(2)}`);
+      
+      // Create Stripe Checkout Session (server-managed pricing)
       const stripe = getStripe();
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
@@ -388,23 +386,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
           price_data: {
             currency: 'gbp',
             product_data: {
-              name: product.name,
+              name: productName,
               description: product.description,
-              images: [product.imageUrl],
+              images: product.imageUrl ? [product.imageUrl] : undefined,
             },
-            unit_amount: Math.round(unitPrice * 1.2 * 100), // Include VAT in unit price
+            unit_amount: Math.round(unitPriceWithVAT * 100), // Price in pence, VAT included
           },
           quantity: quantity,
         }],
         mode: 'payment',
-        success_url: `${req.headers.origin || `https://${process.env.REPLIT_DOMAINS}`}/order-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin || `https://${process.env.REPLIT_DOMAINS}`}/products`,
-        customer_email: email || undefined,
+        success_url: `${req.headers.origin || 'http://localhost:5000'}/order-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin || 'http://localhost:5000'}/`,
         metadata: {
           productId: productId.toString(),
           quantity: quantity.toString(),
           productName: product.name,
-          productSku: product.sku
+          productSku: product.sku,
+          productVariant: productVariant || "",
+          unitPrice: unitPrice.toString()
         },
       });
       
@@ -413,13 +412,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sessionId: session.id
       });
     } catch (error) {
-      console.error('[API] Error creating buy-now checkout:', error);
+      console.error('[API] Error creating checkout session:', error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      console.error('[API] Full error details:', {
-        name: error instanceof Error ? error.name : 'Unknown',
-        message: errorMessage,
-        stack: error instanceof Error ? error.stack : 'No stack trace'
-      });
       res.status(500).json({ 
         message: "Failed to create checkout session",
         details: errorMessage
@@ -427,27 +421,84 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get Checkout Session Details (for success page)
-  app.get("/api/checkout/session/:id", async (req, res) => {
+  // Stripe Webhook Handler (Secure Order Creation)
+  app.post("/api/stripe/webhook", express.raw({type: 'application/json'}), async (req, res) => {
+    const sig = req.headers['stripe-signature'] as string;
+    let event;
+
     try {
       const stripe = getStripe();
-      const session = await stripe.checkout.sessions.retrieve(req.params.id);
+      event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET || '');
+    } catch (err: any) {
+      console.error('[Webhook] Signature verification failed:', err?.message || err);
+      return res.status(400).send(`Webhook signature verification failed: ${err?.message || 'Unknown error'}`);
+    }
+
+    console.log('[Webhook] Received event:', event.type);
+
+    // Handle the checkout.session.completed event
+    if (event.type === 'checkout.session.completed') {
+      const session = event.data.object;
       
-      if (session.payment_status !== 'paid') {
-        return res.status(400).json({ message: "Payment not completed" });
+      try {
+        console.log('[Webhook] Processing completed session:', session.id);
+        
+        // Get line items from the session
+        const stripe = getStripe();
+        const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
+        
+        // Extract order data from session metadata and customer details
+        const orderData = {
+          totalAmount: session.amount_total / 100, // Convert from pence to pounds
+          customerName: session.customer_details?.name || 'Customer',
+          customerEmail: session.customer_details?.email || '',
+          customerPhone: session.customer_details?.phone || '',
+          customerCompany: '',
+          shippingAddress: session.customer_details?.address ? 
+            `${session.customer_details.address.line1}, ${session.customer_details.address.city}, ${session.customer_details.address.postal_code}` : 
+            'Address to be provided',
+          billingAddress: '', // Will default to shipping address in storage
+          items: [{
+            productId: parseInt(session.metadata.productId),
+            quantity: parseInt(session.metadata.quantity),
+            unitPrice: parseFloat(session.metadata.unitPrice),
+            productVariant: session.metadata.productVariant || null
+          }]
+        };
+        
+        // Create order in database (idempotent)
+        const order = await storage.createOrderFromStripe(session.id, orderData);
+        
+        if (order) {
+          console.log('[Webhook] Order created successfully:', order.id);
+          // TODO: Send confirmation email here
+        }
+        
+      } catch (error) {
+        console.error('[Webhook] Error processing session:', error);
+        return res.status(500).json({ error: 'Failed to process order' });
+      }
+    }
+
+    res.json({received: true});
+  });
+
+  // Get Order by Stripe Session ID (for success page)
+  app.get("/api/checkout/session/:sessionId", async (req, res) => {
+    try {
+      const order = await storage.getOrderByStripeSessionId(req.params.sessionId);
+      
+      if (!order) {
+        return res.status(404).json({ message: "Order not found for this session" });
       }
       
       res.json({
-        id: session.id,
-        paymentStatus: session.payment_status,
-        customerEmail: session.customer_details?.email,
-        amountTotal: session.amount_total,
-        currency: session.currency,
-        metadata: session.metadata
+        order: order,
+        sessionId: req.params.sessionId
       });
     } catch (error) {
-      console.error('[API] Error retrieving checkout session:', error);
-      res.status(500).json({ message: "Failed to retrieve session" });
+      console.error('[API] Error retrieving order by session:', error);
+      res.status(500).json({ message: "Failed to retrieve order" });
     }
   });
 

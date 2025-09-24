@@ -82,6 +82,7 @@ export const quoteRequests = pgTable("quote_requests", {
 export const orders = pgTable("orders", {
   id: serial("id").primaryKey(),
   orderNumber: text("order_number").notNull().unique(),
+  stripeSessionId: text("stripe_session_id").unique(), // For webhook-based order creation
   customerId: integer("customer_id"), // Optional - links to authenticated customer
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
