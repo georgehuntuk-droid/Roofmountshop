@@ -35,7 +35,10 @@ export default function ProductDetail() {
   const handleBuyNow = async () => {
     if (!product) return;
     
+    console.log('🔵 [DEBUG] Buy Now clicked for product:', product.id, product.name);
+    
     try {
+      console.log('🔵 [DEBUG] Sending checkout request...');
       const response = await fetch('/api/checkout/session', {
         method: 'POST',
         headers: {
@@ -47,13 +50,22 @@ export default function ProductDetail() {
         }),
       });
       
+      console.log('🔵 [DEBUG] Response status:', response.status);
+      console.log('🔵 [DEBUG] Response ok:', response.ok);
+      
       if (response.ok) {
-        const { url } = await response.json();
+        const responseData = await response.json();
+        console.log('🔵 [DEBUG] Response data:', responseData);
+        const { url } = responseData;
+        console.log('🔵 [DEBUG] Redirecting to:', url);
         window.location.href = url; // Redirect to Stripe Checkout
       } else {
-        throw new Error('Failed to create checkout session');
+        const errorText = await response.text();
+        console.error('🔴 [ERROR] Checkout failed:', response.status, errorText);
+        throw new Error(`Failed to create checkout session: ${response.status}`);
       }
     } catch (error) {
+      console.error('🔴 [ERROR] Checkout error:', error);
       toast({
         title: "Error",
         description: "Failed to start checkout. Please try again.",
