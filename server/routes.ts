@@ -52,7 +52,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         environment: process.env.NODE_ENV || 'development',
         products: dbCheck.map(p => ({ id: p.id, name: p.name, slug: p.slug })),
         origin: req.headers.origin || 'no-origin',
-        userAgent: req.headers['user-agent'] || 'no-user-agent'
+        userAgent: req.headers['user-agent'] || 'no-user-agent',
+        // Secret status (boolean only for security)
+        hasStripeSecret: !!process.env.STRIPE_SECRET_KEY,
+        hasWebhookSecret: !!process.env.STRIPE_WEBHOOK_SECRET,
+        hasDatabaseUrl: !!process.env.DATABASE_URL
       });
     } catch (error) {
       console.error('[API] Health check failed:', error);
@@ -335,6 +339,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Clean Stripe Checkout Session Creation (No Cart Required)
   app.post("/api/checkout/session", async (req, res) => {
     try {
+      // Check for required deployment secrets first
+      const requiredSecrets = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'];
+      const missingSecrets = requiredSecrets.filter(key => !process.env[key]);
+      
+      if (missingSecrets.length > 0) {
+        console.error('[API] Missing deployment secrets:', { missing: missingSecrets });
+        return res.status(503).json({ 
+          code: 'MISSING_DEPLOYMENT_SECRETS',
+          message: 'Required deployment secrets not configured. Check Publishing → Manage tab in Replit.',
+          missing: missingSecrets
+        });
+      }
+      
       console.log('[API] Creating Stripe Checkout Session:', {
         hasStripeKey: !!process.env.STRIPE_SECRET_KEY,
         nodeEnv: process.env.NODE_ENV,
@@ -395,8 +412,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           quantity: quantity,
         }],
         mode: 'payment',
-        success_url: `${req.headers.origin || 'http://localhost:5000'}/order-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin || 'http://localhost:5000'}/`,
+        success_url: `${req.headers.origin || `https://${req.headers.host}`}/order-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin || `https://${req.headers.host}`}/`,
         metadata: {
           productId: productId.toString(),
           quantity: quantity.toString(),
@@ -412,7 +429,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sessionId: session.id
       });
     } catch (error) {
-      console.error('[API] Error creating checkout session:', error);
+      console.error('[API] Error creating checkout session:', {
+        hasStripe: !!process.env.STRIPE_SECRET_KEY,
+        origin: req.headers.origin,
+        host: req.headers.host,
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       res.status(500).json({ 
         message: "Failed to create checkout session",
