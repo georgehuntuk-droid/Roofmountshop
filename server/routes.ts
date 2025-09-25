@@ -88,16 +88,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Create Stripe session
       const stripe = getStripe();
+      
+      // Prepare product data - only include images if we have a valid absolute URL
+      const productData: any = {
+        name: product.name,
+        description: product.description,
+      };
+      
+      // Only add images if the URL is absolute (starts with http:// or https://)
+      if (product.imageUrl && (product.imageUrl.startsWith('http://') || product.imageUrl.startsWith('https://'))) {
+        productData.images = [product.imageUrl];
+      }
+      
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
         line_items: [{
           price_data: {
             currency: 'gbp',
-            product_data: {
-              name: product.name,
-              description: product.description,
-              images: [product.imageUrl],
-            },
+            product_data: productData,
             unit_amount: unitAmountPence, // Already in pence
           },
           quantity: quantity,
