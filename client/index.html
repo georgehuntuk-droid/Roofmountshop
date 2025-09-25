@@ -28,6 +28,50 @@
     <meta name="geo.region" content="GB" />
     <meta name="geo.country" content="UK" />
     <meta name="language" content="en-GB" />
+    
+    <!-- Structured Data for Organization and Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "The Roof Mount Shop",
+      "url": "https://roofmount.co.uk",
+      "logo": "https://roofmount.co.uk/logo.png",
+      "description": "UK's leading supplier of professional roof mounting systems for industrial and commercial applications",
+      "foundingDate": "2020",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB",
+        "addressRegion": "England"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+44-800-123-4567",
+        "contactType": "sales",
+        "email": "sales@roofmount.co.uk",
+        "availableLanguage": ["English"]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/the-roof-mount-shop"
+      ]
+    }
+    </script>
+    
+    <!-- Website Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "The Roof Mount Shop",
+      "url": "https://roofmount.co.uk",
+      "description": "Professional roof mounting systems for industrial and commercial applications",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://roofmount.co.uk/products?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

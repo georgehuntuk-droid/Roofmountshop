@@ -9,7 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
-// import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
+import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
 import type { Product } from "@shared/schema";
 
 // Import your actual roof mount product images
@@ -115,7 +115,18 @@ export default function ProductDetail() {
 
   return (
     <>
-      {/* Structured Data removed for clean rebuild */}
+      {/* Add structured data for SEO */}
+      <ProductStructuredData 
+        product={product} 
+        productUrl={`https://roofmount.co.uk/product/${slug}`} 
+      />
+      <BreadcrumbStructuredData 
+        items={[
+          { name: "Home", url: "https://roofmount.co.uk/" },
+          { name: "Products", url: "https://roofmount.co.uk/products" },
+          { name: product.name, url: `https://roofmount.co.uk/product/${slug}` }
+        ]}
+      />
       
       <Header />
       

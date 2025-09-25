@@ -71,8 +71,9 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
               <div className="w-24 h-24 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
                 <img
                   src={getProductImage(product)}
-                  alt={product.name}
+                  alt={`${product.name} - Professional roof mounting system for industrial and commercial applications. SKU: ${product.sku}`}
                   className="w-full h-full object-contain"
+                  loading="lazy"
                 />
               </div>
               <div className="flex-1">
@@ -111,8 +112,9 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
         <div className="relative h-48 bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden">
           <img
             src={getProductImage(product)}
-            alt={product.name}
+            alt={`${product.name} - Professional roof mounting system for industrial and commercial applications. SKU: ${product.sku}`}
             className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out"
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           

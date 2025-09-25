@@ -5,6 +5,7 @@ import ProductGrid from "@/components/product-grid";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Grid, List } from "lucide-react";
 import { useState } from "react";
+import { SEOHead } from "@/components/seo-head";
 import type { Product } from "@shared/schema";
 
 // === CLEAN PRODUCTS PAGE - SIMPLE WITH 3 PRODUCTS ===
@@ -32,6 +33,15 @@ export default function Products() {
 
   return (
     <>
+      <SEOHead
+        title="Professional Roof Mount Products | Browse Our Complete Collection"
+        description="Browse our complete collection of professional roof mounting solutions. Professional 1.25M & 2.5M Roof Mount Kits, Compact Mini Mount Kits. Detailed specifications, competitive pricing, fast UK delivery."
+        keywords="professional roof mount products, roof mounting kits, industrial mounting systems, commercial roof mounts, UK roof mount supplier, mounting solutions catalog"
+        canonicalUrl="https://roofmount.co.uk/products"
+        ogTitle="Professional Roof Mount Products | The Roof Mount Shop"
+        ogDescription="Browse our complete collection of professional roof mounting solutions with fast UK delivery."
+        ogUrl="https://roofmount.co.uk/products"
+      />
       <Header />
       
       <div className="min-h-screen bg-slate-50">
@@ -41,9 +51,17 @@ export default function Products() {
             <h1 className="text-3xl font-bold text-slate-800 mb-2">
               Professional Roof Mount Products
             </h1>
-            <p className="text-slate-600">
-              Our complete collection of professional mounting solutions with detailed images and specifications
+            <p className="text-slate-600 text-lg">
+              Browse our complete collection of professional mounting solutions. Each product features detailed specifications, competitive pricing, and fast UK delivery.
             </p>
+            <div className="mt-4 space-y-2">
+              <h2 className="text-xl font-semibold text-slate-700">Available Products:</h2>
+              <ul className="text-slate-600 space-y-1">
+                <li>• Professional 1.25M Roof Mount Kit - Compact industrial mounting solution</li>
+                <li>• Professional 2.5M Roof Mount Kit - Heavy-duty commercial mounting system</li>
+                <li>• Compact Mini Mount Kit - Space-saving mounting for smaller applications</li>
+              </ul>
+            </div>
           </div>
 
           {/* Controls */}
