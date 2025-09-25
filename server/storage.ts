@@ -34,7 +34,6 @@ export class MemStorage implements IStorage {
       loadCapacity: 'Heavy Duty Load Capacity',
       material: 'Premium Galvanised Construction',
       size: '1.25m Professional Kit',
-      angleRange: '5° to 45°',
       inStock: true,
     },
     {
@@ -48,7 +47,6 @@ export class MemStorage implements IStorage {
       loadCapacity: 'Heavy Duty Load Capacity',
       material: 'Premium Steel Construction',
       size: '2.5m Professional Kit',
-      angleRange: '5° to 60°',
       inStock: true,
     },
     {
@@ -62,7 +60,6 @@ export class MemStorage implements IStorage {
       loadCapacity: 'Compact Design',
       material: 'Lightweight Construction',
       size: 'Mini Mount Kit',
-      angleRange: '10° to 30°',
       inStock: true,
     },
   ];
