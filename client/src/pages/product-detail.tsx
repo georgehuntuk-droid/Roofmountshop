@@ -150,11 +150,11 @@ export default function ProductDetail() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Product Image */}
             <div className="space-y-4">
-              <div className="aspect-[4/3] max-w-md bg-white rounded-lg overflow-hidden shadow-sm">
+              <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm p-4">
                 <img
                   src={getProductImage(product)}
                   alt={product.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto object-contain"
                 />
               </div>
             </div>
