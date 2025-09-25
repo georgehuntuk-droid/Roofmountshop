@@ -2,35 +2,23 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useCustomerAuth } from "@/hooks/useCustomerAuth";
 import { 
   Search, 
- 
   Menu, 
-  Phone, 
   Mail, 
-  Settings,
-  ChevronDown,
-  User,
-  LogIn,
-  UserPlus
+  Settings
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
 
+// === CLEAN MINIMAL HEADER - NO AUTH COMPLEXITY ===
+
 export default function Header() {
   const [location] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
-  const { customer, isLoggedIn } = useCustomerAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,33 +40,7 @@ export default function Header() {
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
-              {isLoggedIn ? (
-                <>
-                  <Link href="/account" className="hover:text-primary transition-colors flex items-center">
-                    <User className="h-3 w-3 mr-1" />
-                    {customer?.firstName}
-                  </Link>
-                  <span>|</span>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className="hover:text-primary transition-colors flex items-center">
-                    <LogIn className="h-3 w-3 mr-1" />
-                    Login
-                  </Link>
-                  <Link href="/register" className="hover:text-primary transition-colors flex items-center">
-                    <UserPlus className="h-3 w-3 mr-1" />
-                    Register
-                  </Link>
-                  <span>|</span>
-                </>
-              )}
-              <Link href="#" className="hover:text-primary transition-colors">
-                Trade Account
-              </Link>
-              <Link href="#" className="hover:text-primary transition-colors">
-                Support
-              </Link>
+              <span>Professional UK supplier with fast delivery</span>
             </div>
           </div>
         </div>
@@ -105,25 +67,18 @@ export default function Header() {
             >
               Home
             </Link>
-            
-
             <Link 
-              href="/about" 
-              className="text-slate-700 hover:text-primary font-medium transition-colors"
+              href="/products" 
+              className={`font-medium transition-colors ${
+                location.startsWith("/products") ? "text-primary" : "text-slate-700 hover:text-primary"
+              }`}
             >
-              About
-            </Link>
-            <Link 
-              href="/contact" 
-              className="text-slate-700 hover:text-primary font-medium transition-colors"
-            >
-              Contact
+              Products
             </Link>
           </nav>
 
-          {/* Search and Cart */}
+          {/* Search */}
           <div className="flex items-center space-x-4">
-            {/* Search */}
             <form onSubmit={handleSearch} className="relative hidden lg:block">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 h-4 w-4" />
               <Input
@@ -135,7 +90,6 @@ export default function Header() {
               />
             </form>
 
-
             {/* Mobile Menu */}
             <Sheet>
               <SheetTrigger asChild>
@@ -146,25 +100,7 @@ export default function Header() {
               <SheetContent>
                 <nav className="flex flex-col space-y-4 mt-8">
                   <Link href="/" className="text-lg font-medium">Home</Link>
-                  <Link href="/about" className="text-lg font-medium">About</Link>
-                  <Link href="/contact" className="text-lg font-medium">Contact</Link>
-                  {isLoggedIn ? (
-                    <Link href="/account" className="text-lg font-medium flex items-center border-t pt-4">
-                      <User className="h-4 w-4 mr-2" />
-                      My Account
-                    </Link>
-                  ) : (
-                    <>
-                      <Link href="/login" className="text-lg font-medium flex items-center border-t pt-4">
-                        <LogIn className="h-4 w-4 mr-2" />
-                        Login
-                      </Link>
-                      <Link href="/register" className="text-lg font-medium flex items-center">
-                        <UserPlus className="h-4 w-4 mr-2" />
-                        Register
-                      </Link>
-                    </>
-                  )}
+                  <Link href="/products" className="text-lg font-medium">Products</Link>
                 </nav>
               </SheetContent>
             </Sheet>

@@ -1,37 +1,37 @@
-import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ProductGrid from "@/components/product-grid";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Search, Grid, List } from "lucide-react";
 import { useState } from "react";
-import type { Product, Category } from "@shared/schema";
+import type { Product } from "@shared/schema";
+
+// === CLEAN PRODUCTS PAGE - PRESERVES IMAGES & DESCRIPTIONS ===
 
 export default function Products() {
-  const { category } = useParams();
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("popularity");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const { data: categories = [] } = useQuery<Category[]>({
-    queryKey: ['/api/categories'],
-  });
-
   const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ['/api/products', { category, search: searchQuery }],
+    queryKey: ['/api/products', { search: searchQuery }],
   });
 
-  const currentCategory = categories.find(c => c.slug === category);
+  // Filter products based on search query
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    product.sku.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
-  const sortedProducts = [...products].sort((a, b) => {
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (sortBy) {
       case "price-low":
-        return parseFloat(a.price) - parseFloat(b.price);
+        return a.priceGBP - b.priceGBP;
       case "price-high":
-        return parseFloat(b.price) - parseFloat(a.price);
+        return b.priceGBP - a.priceGBP;
       case "name":
         return a.name.localeCompare(b.name);
       default:
@@ -48,10 +48,10 @@ export default function Products() {
           {/* Page Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-slate-800 mb-2">
-              {currentCategory ? currentCategory.name : "All Products"}
+              Professional Roof Mount Products
             </h1>
             <p className="text-slate-600">
-              {currentCategory ? currentCategory.description : "Browse our complete collection of professional mounting solutions"}
+              Browse our complete collection of professional mounting solutions with detailed images and specifications
             </p>
           </div>
 
@@ -76,40 +76,56 @@ export default function Products() {
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="popularity">Sort by: Popularity</SelectItem>
+                  <SelectItem value="popularity">Sort by Popularity</SelectItem>
+                  <SelectItem value="name">Sort by Name</SelectItem>
                   <SelectItem value="price-low">Price: Low to High</SelectItem>
                   <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="name">Name: A to Z</SelectItem>
                 </SelectContent>
               </Select>
-              
-              <div className="flex border border-slate-300 rounded-lg">
-                <Button
-                  variant={viewMode === "grid" ? "default" : "ghost"}
-                  size="sm"
+
+              <div className="flex border rounded-md">
+                <button
                   onClick={() => setViewMode("grid")}
-                  className="rounded-r-none"
+                  className={`p-2 ${viewMode === "grid" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
                 >
                   <Grid className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant={viewMode === "list" ? "default" : "ghost"}
-                  size="sm"
+                </button>
+                <button
                   onClick={() => setViewMode("list")}
-                  className="rounded-l-none"
+                  className={`p-2 ${viewMode === "list" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
                 >
                   <List className="h-4 w-4" />
-                </Button>
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Products Grid */}
-          <ProductGrid 
-            products={sortedProducts} 
-            isLoading={isLoading}
-            viewMode={viewMode}
-          />
+          {/* Results Summary */}
+          <div className="mb-6">
+            <p className="text-slate-600">
+              {isLoading ? "Loading..." : `${sortedProducts.length} products found`}
+            </p>
+          </div>
+
+          {/* Product Grid - PRESERVES IMAGES & DESCRIPTIONS */}
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="bg-white rounded-lg p-4 animate-pulse">
+                  <div className="h-48 bg-slate-200 rounded mb-4"></div>
+                  <div className="h-4 bg-slate-200 rounded mb-2"></div>
+                  <div className="h-4 bg-slate-200 rounded w-1/2"></div>
+                </div>
+              ))}
+            </div>
+          ) : sortedProducts.length > 0 ? (
+            <ProductGrid products={sortedProducts} viewMode={viewMode} isLoading={false} />
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-slate-600 text-lg">No products found matching your search.</p>
+              <p className="text-slate-500 mt-2">Try adjusting your search terms or browse all products.</p>
+            </div>
+          )}
         </div>
       </div>
 
