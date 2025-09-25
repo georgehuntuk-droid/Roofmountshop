@@ -30,7 +30,7 @@ export class MemStorage implements IStorage {
       sku: 'PRMK-125',
       description: 'Heavy Duty Load Capacity • Premium Aluminum Construction • 1.25M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
       priceGBP: 108500, // £1,085.00 in pence
-      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+      imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
       material: 'Premium Aluminum Construction',
       size: '1.25m Professional Kit',
@@ -44,7 +44,7 @@ export class MemStorage implements IStorage {
       sku: 'PRMK-250',
       description: 'Heavy Duty Load Capacity • Premium Steel Construction • 2.5M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 2.5m installations. Complete with all hardware.',
       priceGBP: 143000, // £1,430.00 in pence
-      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+      imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
       material: 'Premium Steel Construction',
       size: '2.5m Professional Kit',
@@ -58,7 +58,7 @@ export class MemStorage implements IStorage {
       sku: 'CMK-MINI',
       description: 'Compact Design • Lightweight Construction • Mini Mount Kit • Complete Installation Hardware • No Drilling Required • Space-efficient mounting solution perfect for residential and light commercial applications.',
       priceGBP: 59000, // £590.00 in pence
-      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+      imageUrl: '/attached_assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png',
       loadCapacity: 'Compact Design',
       material: 'Lightweight Construction',
       size: 'Mini Mount Kit',
