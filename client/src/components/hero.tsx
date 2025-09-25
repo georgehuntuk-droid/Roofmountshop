@@ -25,7 +25,7 @@ export default function Hero() {
               asChild 
               variant="outline" 
               size="lg"
-              className="border-white text-white hover:bg-white hover:text-slate-800"
+              className="border-white text-white bg-transparent hover:bg-white hover:text-slate-800"
             >
               <Link href="/contact">Request Quote</Link>
             </Button>
