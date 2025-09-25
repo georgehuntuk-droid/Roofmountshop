@@ -5,7 +5,7 @@ import { CheckCircle, Package, ArrowLeft, AlertCircle, Loader2 } from "lucide-re
 import { useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import type { OrderWithItems } from "@shared/schema";
+import type { Order } from "@shared/schema";
 
 export default function OrderSuccess() {
   const [, setLocation] = useLocation();
@@ -14,9 +14,9 @@ export default function OrderSuccess() {
   const urlParams = new URLSearchParams(window.location.search);
   const sessionId = urlParams.get('session_id');
   
-  // Fetch order details using session ID (clean architecture - no Stripe Elements needed)
-  const { data: orderData, isLoading, error } = useQuery<{order: OrderWithItems, sessionId: string}>({
-    queryKey: [`/api/checkout/session/${sessionId}`],
+  // Fetch order details using session ID 
+  const { data: order, isLoading, error } = useQuery<Order>({
+    queryKey: [`/api/orders/summary?session_id=${sessionId}`],
     enabled: !!sessionId,
     retry: false
   });
@@ -39,7 +39,7 @@ export default function OrderSuccess() {
   }
 
   // Error state (payment failed or session not found)
-  if (error || !sessionId || !orderData) {
+  if (error || !sessionId || !order) {
     return (
       <>
         <Header />
@@ -56,13 +56,17 @@ export default function OrderSuccess() {
               <li>• The session has expired</li>
             </ul>
             <div className="space-y-3">
-              <Button onClick={() => setLocation("/")} className="w-full">
+              <Button onClick={() => setLocation("/products")} className="w-full">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
+                Return to Products
               </Button>
-              <p className="text-xs text-slate-500">
-                If you believe this is an error, please contact our support team.
-              </p>
+              <Button 
+                variant="outline" 
+                onClick={() => window.location.reload()} 
+                className="w-full"
+              >
+                Try Again
+              </Button>
             </div>
           </div>
         </div>
@@ -71,13 +75,11 @@ export default function OrderSuccess() {
     );
   }
 
-  const { order } = orderData;
-
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-slate-50 py-12">
-        <div className="container mx-auto px-4 max-w-3xl">
+      <div className="min-h-screen bg-slate-50">
+        <div className="container mx-auto px-4 py-8">
           {/* Success Header */}
           <div className="text-center mb-8">
             <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -90,7 +92,7 @@ export default function OrderSuccess() {
           </div>
 
           {/* Order Details */}
-          <Card className="mb-6">
+          <Card className="mb-6 max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="h-5 w-5" />
@@ -100,52 +102,41 @@ export default function OrderSuccess() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-slate-600">Order Number:</span>
-                  <p className="font-semibold">{order.orderNumber}</p>
+                  <span className="text-slate-600">Order ID:</span>
+                  <p className="font-semibold">{order.id}</p>
                 </div>
                 <div>
-                  <span className="text-slate-600">Order Status:</span>
-                  <p className="font-semibold capitalize">{order.status}</p>
+                  <span className="text-slate-600">Status:</span>
+                  <p className="font-semibold capitalize text-green-600">{order.status}</p>
                 </div>
-                <div>
-                  <span className="text-slate-600">Customer:</span>
-                  <p className="font-semibold">{order.customerName}</p>
-                </div>
-                <div>
-                  <span className="text-slate-600">Email:</span>
-                  <p className="font-semibold">{order.customerEmail}</p>
-                </div>
+                {order.customerEmail && (
+                  <div className="col-span-2">
+                    <span className="text-slate-600">Email:</span>
+                    <p className="font-semibold">{order.customerEmail}</p>
+                  </div>
+                )}
               </div>
-              
-              {order.shippingAddress && (
-                <div>
-                  <span className="text-slate-600 text-sm">Shipping Address:</span>
-                  <p className="font-semibold">{order.shippingAddress}</p>
-                </div>
-              )}
             </CardContent>
           </Card>
 
           {/* Order Items */}
-          <Card className="mb-6">
+          <Card className="mb-6 max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle>Items Ordered</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {order.items.map((item, index) => (
-                  <div key={index} className="flex justify-between items-center py-2 border-b last:border-b-0">
+                  <div key={index} className="flex justify-between items-center py-3 border-b border-slate-100 last:border-b-0">
                     <div className="flex-1">
-                      <h4 className="font-semibold">{item.productName}</h4>
-                      <p className="text-sm text-slate-600">SKU: {item.productSku}</p>
-                      {item.productVariant && (
-                        <p className="text-sm text-slate-600">Variant: {item.productVariant}</p>
-                      )}
+                      <h4 className="font-semibold text-slate-800">{item.productName}</h4>
+                      <p className="text-sm text-slate-600">Quantity: {item.quantity}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold">Qty: {item.quantity}</p>
-                      <p className="text-sm text-slate-600">£{item.unitPrice} each</p>
-                      <p className="font-semibold">£{item.totalPrice}</p>
+                      <p className="font-semibold">£{(item.unitPriceGBP / 100).toFixed(2)} each</p>
+                      <p className="text-sm text-slate-600">
+                        Total: £{((item.unitPriceGBP * item.quantity) / 100).toFixed(2)}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -153,52 +144,28 @@ export default function OrderSuccess() {
             </CardContent>
           </Card>
 
-          {/* Order Summary */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <span>Subtotal:</span>
-                  <span>£{order.subtotalAmount}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>VAT ({order.vatRate}%):</span>
-                  <span>£{order.vatAmount}</span>
-                </div>
-                <hr className="my-2" />
-                <div className="flex justify-between font-bold text-lg">
-                  <span>Total:</span>
-                  <span>£{order.totalAmount}</span>
-                </div>
+          {/* Order Total */}
+          <Card className="mb-8 max-w-2xl mx-auto">
+            <CardContent className="p-6">
+              <div className="flex justify-between items-center text-lg font-bold">
+                <span>Total Amount:</span>
+                <span className="text-primary">£{(order.totalGBP / 100).toFixed(2)}</span>
               </div>
+              <p className="text-sm text-slate-600 mt-2">VAT included where applicable</p>
             </CardContent>
           </Card>
 
-          {/* What's Next */}
-          <Card className="mb-8">
-            <CardContent className="pt-6">
-              <h3 className="font-semibold mb-3">What happens next?</h3>
-              <div className="space-y-2 text-sm text-slate-600">
-                <p>• You'll receive an email confirmation shortly at {order.customerEmail}</p>
-                <p>• We'll prepare your order for shipping within 1-2 business days</p>
-                <p>• You'll receive tracking information once your order ships</p>
-                <p>• For questions about your order, please contact our support team</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Actions */}
-          <div className="text-center space-y-4">
+          {/* Next Steps */}
+          <div className="text-center max-w-2xl mx-auto">
+            <h3 className="text-xl font-semibold text-slate-800 mb-4">What's Next?</h3>
+            <p className="text-slate-600 mb-6">
+              We'll process your order and contact you via email with delivery information.
+              For any questions, please contact us at sales@roofmount.co.uk
+            </p>
             <Button onClick={() => setLocation("/")} size="lg">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Continue Shopping
             </Button>
-            <p className="text-sm text-slate-500">
-              Need help? Contact our support team for assistance.
-            </p>
           </div>
         </div>
       </div>
