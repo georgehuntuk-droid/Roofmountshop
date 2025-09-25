@@ -68,7 +68,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
         <Card className="hover:shadow-md transition-shadow duration-300 cursor-pointer">
           <CardContent className="p-4">
             <div className="flex gap-4">
-              <div className="w-24 h-24 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
+              <div className="w-32 h-32 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
                 <img
                   src={getProductImage(product)}
                   alt={product.name}
@@ -78,14 +78,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
               <div className="flex-1">
                 <h3 className="font-semibold text-slate-800 mb-1">{product.name}</h3>
                 <p className="text-xs text-slate-500 mb-2">SKU: {product.sku}</p>
-                <div className="text-sm text-slate-600 mb-2">
-                  {product.loadCapacity && (
-                    <div>Load Capacity: <span className="font-medium">{product.loadCapacity}</span></div>
-                  )}
-                  {product.material && (
-                    <div>Material: <span className="font-medium">{product.material}</span></div>
-                  )}
-                </div>
+                <p className="text-sm text-slate-600 mb-3 line-clamp-2">{product.description}</p>
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}</span>
                   {product.inStock && (
@@ -115,7 +108,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
   return (
     <Link href={`/product/${product.slug}`}>
       <Card className="bg-white hover:shadow-md transition-shadow duration-300 cursor-pointer overflow-hidden">
-        <div className="h-48 bg-slate-100 overflow-hidden">
+        <div className="h-64 bg-slate-100 overflow-hidden">
           <img
             src={getProductImage(product)}
             alt={product.name}
@@ -126,14 +119,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           <h3 className="font-semibold text-slate-800 mb-1">{product.name}</h3>
           <p className="text-xs text-slate-500 mb-2">SKU: {product.sku}</p>
           
-          <div className="text-sm text-slate-600 mb-3">
-            {product.loadCapacity && (
-              <div>Load Capacity: <span className="font-medium">{product.loadCapacity}</span></div>
-            )}
-            {product.material && (
-              <div>Material: <span className="font-medium">{product.material}</span></div>
-            )}
-          </div>
+          <p className="text-sm text-slate-600 mb-3 line-clamp-3">{product.description}</p>
           
           <div className="flex justify-between items-center mb-3">
             <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}<span className="text-xs text-slate-500 ml-1">+ VAT</span></span>
