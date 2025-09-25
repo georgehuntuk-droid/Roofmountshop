@@ -17,19 +17,19 @@ export default function Header() {
   const [location] = useLocation();
 
   return (
-    <header className="bg-white shadow-sm border-b border-slate-200">
+    <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
       {/* Top Bar */}
-      <div className="border-b border-slate-100">
+      <div className="bg-slate-900 text-white">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center py-2 text-sm text-slate-600">
-            <div className="flex items-center space-x-4">
+          <div className="flex justify-between items-center py-3 text-sm">
+            <div className="flex items-center space-x-6">
               <div className="flex items-center">
-                <Mail className="h-3 w-3 mr-2" />
-                <span>sales@roofmount.co.uk</span>
+                <Mail className="h-4 w-4 mr-2 text-primary" />
+                <span className="font-medium">sales@roofmount.co.uk</span>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
-              <span>Professional UK supplier with fast delivery</span>
+              <span className="text-slate-300">Professional UK supplier • Fast delivery • Expert support</span>
             </div>
           </div>
         </div>
@@ -37,32 +37,49 @@ export default function Header() {
 
       {/* Main Header */}
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-5">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Settings className="h-8 w-8 text-primary mr-2" />
-            <span className="text-2xl font-bold text-primary">
-              The Roof Mount Shop
-            </span>
+          <Link href="/" className="flex items-center group">
+            <div className="p-2 bg-primary/10 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors duration-300">
+              <Settings className="h-8 w-8 text-primary" />
+            </div>
+            <div>
+              <span className="text-2xl font-bold text-slate-900 group-hover:text-primary transition-colors duration-300">
+                The Roof Mount Shop
+              </span>
+              <div className="text-xs text-slate-500 font-medium tracking-wide">
+                PROFESSIONAL MOUNTING SOLUTIONS
+              </div>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-12">
             <Link 
               href="/" 
-              className={`font-medium transition-colors ${
-                location === "/" ? "text-primary" : "text-slate-700 hover:text-primary"
+              className={`relative font-semibold text-lg transition-all duration-300 ${
+                location === "/" 
+                  ? "text-primary" 
+                  : "text-slate-700 hover:text-primary"
               }`}
             >
               Home
+              {location === "/" && (
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary"></div>
+              )}
             </Link>
             <Link 
               href="/products" 
-              className={`font-medium transition-colors ${
-                location.startsWith("/products") ? "text-primary" : "text-slate-700 hover:text-primary"
+              className={`relative font-semibold text-lg transition-all duration-300 ${
+                location.startsWith("/products") 
+                  ? "text-primary" 
+                  : "text-slate-700 hover:text-primary"
               }`}
             >
               Products
+              {location.startsWith("/products") && (
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary"></div>
+              )}
             </Link>
           </nav>
 
@@ -70,15 +87,29 @@ export default function Header() {
           <div className="flex items-center space-x-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="md:hidden">
-                  <Menu className="h-5 w-5" />
+                <Button variant="ghost" size="sm" className="md:hidden hover:bg-primary/10">
+                  <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
-                <nav className="flex flex-col space-y-4 mt-8">
-                  <Link href="/" className="text-lg font-medium">Home</Link>
-                  <Link href="/products" className="text-lg font-medium">Products</Link>
-                </nav>
+              <SheetContent className="w-80">
+                <div className="mt-8">
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Settings className="h-6 w-6 text-primary mr-2" />
+                      <span className="text-lg font-bold text-slate-900">The Roof Mount Shop</span>
+                    </div>
+                    <p className="text-sm text-slate-600">Professional mounting solutions</p>
+                  </div>
+                  
+                  <nav className="flex flex-col space-y-6">
+                    <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-primary transition-colors">
+                      Home
+                    </Link>
+                    <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-primary transition-colors">
+                      Products
+                    </Link>
+                  </nav>
+                </div>
               </SheetContent>
             </Sheet>
           </div>

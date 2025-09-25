@@ -107,40 +107,46 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
 
   return (
     <Link href={`/product/${product.slug}`}>
-      <Card className="bg-white hover:shadow-md transition-shadow duration-300 cursor-pointer overflow-hidden">
-        <div className="h-64 bg-slate-100 overflow-hidden">
+      <Card className="group bg-white hover:shadow-2xl hover:shadow-slate-900/10 transition-all duration-500 cursor-pointer overflow-hidden border-0 ring-1 ring-slate-200 hover:ring-primary/20">
+        <div className="relative h-72 bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden">
           <img
             src={getProductImage(product)}
             alt={product.name}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
           />
-        </div>
-        <CardContent className="p-4">
-          <h3 className="font-semibold text-slate-800 mb-1">{product.name}</h3>
-          <p className="text-xs text-slate-500 mb-2">SKU: {product.sku}</p>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           
-          <p className="text-sm text-slate-600 mb-3 line-clamp-3">{product.description}</p>
-          
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}<span className="text-xs text-slate-500 ml-1">+ VAT</span></span>
-            {product.inStock ? (
-              <Badge variant="secondary" className="text-green-600">
+          {product.inStock && (
+            <div className="absolute top-4 right-4">
+              <Badge className="bg-green-600 hover:bg-green-700 text-white border-0 shadow-lg">
+                <CheckCircle className="h-3 w-3 mr-1" />
                 In Stock
               </Badge>
-            ) : (
-              <Badge variant="outline">
-                Out of Stock
-              </Badge>
-            )}
+            </div>
+          )}
+        </div>
+        
+        <CardContent className="p-6">
+          <div className="mb-4">
+            <h3 className="font-bold text-xl text-slate-900 mb-2 group-hover:text-primary transition-colors duration-300">{product.name}</h3>
+            <p className="text-sm text-slate-500 font-medium tracking-wide">SKU: {product.sku}</p>
+          </div>
+          
+          <p className="text-slate-600 mb-6 line-clamp-3 leading-relaxed">{product.description}</p>
+          
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <span className="text-2xl font-bold text-slate-900">£{(product.priceGBP / 100).toFixed(2)}</span>
+              <span className="text-sm text-slate-500 ml-2">+ VAT</span>
+            </div>
           </div>
           
           <Button 
-            className="w-full"
-            size="sm"
+            className="w-full bg-primary hover:bg-primary/90 text-white py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105"
             onClick={handleBuyNow}
             disabled={!product.inStock}
           >
-            <ShoppingCart className="mr-2 h-4 w-4" />
+            <ShoppingCart className="mr-2 h-5 w-5" />
             Buy Now
           </Button>
         </CardContent>
