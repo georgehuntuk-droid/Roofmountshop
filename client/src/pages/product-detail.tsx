@@ -12,6 +12,23 @@ import { useSEO } from "@/hooks/useSEO";
 // import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
 import type { Product } from "@shared/schema";
 
+// Import your actual roof mount product images
+import roofMountsImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png";
+import miniMountImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png";
+
+// Map products to their correct images
+const getProductImage = (product: Product): string => {
+  switch (product.slug) {
+    case "professional-125m-roof-mount-kit":
+    case "professional-25m-roof-mount-kit":
+      return roofMountsImage;
+    case "compact-mini-mount-kit":
+      return miniMountImage;
+    default:
+      return product.imageUrl; // fallback
+  }
+};
+
 export default function ProductDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
@@ -135,7 +152,7 @@ export default function ProductDetail() {
             <div className="space-y-4">
               <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-sm">
                 <img
-                  src={product.imageUrl}
+                  src={getProductImage(product)}
                   alt={product.name}
                   className="w-full h-full object-cover"
                 />
