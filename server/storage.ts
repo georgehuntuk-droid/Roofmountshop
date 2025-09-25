@@ -28,7 +28,7 @@ export class MemStorage implements IStorage {
       slug: 'professional-125m-roof-mount-kit',
       name: 'Professional 1.25M Roof Mount Kit',
       sku: 'PRMK-125',
-      description: 'Heavy Duty Load Capacity • Premium Galvanised Construction • 1.25M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
+      description: 'Heavy Duty Load Capacity • Premium Galvanised Construction • 1.25M Professional Kit • 76mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
       priceGBP: 108500, // £1,085.00 in pence
       imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
@@ -42,7 +42,7 @@ export class MemStorage implements IStorage {
       slug: 'professional-25m-roof-mount-kit',
       name: 'Professional 2.5M Roof Mount Kit',
       sku: 'PRMK-250',
-      description: 'Heavy Duty Load Capacity • Premium Steel Construction • 2.5M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 2.5m installations. Complete with all hardware.',
+      description: 'Heavy Duty Load Capacity • Premium Steel Construction • 2.5M Professional Kit • 76mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 2.5m installations. Complete with all hardware.',
       priceGBP: 143000, // £1,430.00 in pence
       imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
@@ -56,7 +56,7 @@ export class MemStorage implements IStorage {
       slug: 'compact-mini-mount-kit',
       name: 'Compact Mini Mount Kit',
       sku: 'CMK-MINI',
-      description: 'Compact Design • Lightweight Construction • Mini Mount Kit • Complete Installation Hardware • No Drilling Required • Space-efficient mounting solution perfect for residential and light commercial applications.',
+      description: 'Compact Design • Lightweight Construction • Mini Mount Kit • 60mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Space-efficient mounting solution perfect for residential and light commercial applications.',
       priceGBP: 59000, // £590.00 in pence
       imageUrl: '/attached_assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png',
       loadCapacity: 'Compact Design',
