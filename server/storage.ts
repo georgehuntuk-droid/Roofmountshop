@@ -28,11 +28,11 @@ export class MemStorage implements IStorage {
       slug: 'professional-125m-roof-mount-kit',
       name: 'Professional 1.25M Roof Mount Kit',
       sku: 'PRMK-125',
-      description: 'Heavy Duty Load Capacity • Premium Aluminum Construction • 1.25M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
+      description: 'Heavy Duty Load Capacity • Premium Galvanised Construction • 1.25M Professional Kit • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
       priceGBP: 108500, // £1,085.00 in pence
       imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
-      material: 'Premium Aluminum Construction',
+      material: 'Premium Galvanised Construction',
       size: '1.25m Professional Kit',
       angleRange: '5° to 45°',
       inStock: true,

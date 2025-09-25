@@ -68,7 +68,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
         <Card className="hover:shadow-md transition-shadow duration-300 cursor-pointer">
           <CardContent className="p-4">
             <div className="flex gap-4">
-              <div className="w-32 h-32 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
+              <div className="w-24 h-24 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
                 <img
                   src={getProductImage(product)}
                   alt={product.name}
@@ -108,7 +108,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
   return (
     <Link href={`/product/${product.slug}`}>
       <Card className="group bg-white hover:shadow-2xl hover:shadow-slate-900/10 transition-all duration-500 cursor-pointer overflow-hidden border-0 ring-1 ring-slate-200 hover:ring-primary/20">
-        <div className="relative h-72 bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden">
+        <div className="relative h-48 bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden">
           <img
             src={getProductImage(product)}
             alt={product.name}
