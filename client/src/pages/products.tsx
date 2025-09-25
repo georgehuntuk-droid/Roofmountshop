@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Grid, List } from "lucide-react";
 import { useState } from "react";
 import { SEOHead } from "@/components/seo-head";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Product } from "@shared/schema";
 
 // === CLEAN PRODUCTS PAGE - SIMPLE WITH 3 PRODUCTS ===
@@ -46,6 +47,9 @@ export default function Products() {
       
       <div className="min-h-screen bg-slate-50">
         <div className="container mx-auto px-4 py-8">
+          {/* Breadcrumb Navigation */}
+          <Breadcrumbs items={[{ name: "Products" }]} />
+          
           {/* Page Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-slate-800 mb-2">

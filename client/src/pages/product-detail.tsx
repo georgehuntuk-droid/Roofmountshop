@@ -10,6 +10,7 @@ import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Product } from "@shared/schema";
 
 // Import your actual roof mount product images
@@ -132,31 +133,13 @@ export default function ProductDetail() {
       
       <div className="min-h-screen bg-slate-50">
         <div className="container mx-auto px-4 py-8">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-slate-600 mb-6">
-            <button 
-              onClick={() => setLocation("/")}
-              className="hover:text-primary"
-            >
-              Home
-            </button>
-            <span>/</span>
-            <button 
-              onClick={() => setLocation("/products")}
-              className="hover:text-primary"
-            >
-              Products
-            </button>
-            <span>/</span>
-            <button 
-              onClick={() => setLocation(`/products`)}
-              className="hover:text-primary"
-            >
-              All Products
-            </button>
-            <span>/</span>
-            <span>{product.name}</span>
-          </div>
+          {/* Breadcrumb Navigation */}
+          <Breadcrumbs
+            items={[
+              { name: "Products", href: "/products" },
+              { name: product.name }
+            ]}
+          />
 
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Product Image */}
