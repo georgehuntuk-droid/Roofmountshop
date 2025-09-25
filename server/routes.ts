@@ -103,6 +103,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           quantity: quantity,
         }],
         mode: 'payment',
+        shipping_address_collection: {
+          allowed_countries: ['GB'], // UK only for now
+        },
         success_url: `${req.headers.origin || `https://${req.headers.host}`}/order-success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${req.headers.origin || `https://${req.headers.host}`}/`,
         metadata: {
@@ -162,6 +165,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         const order = await storage.createOrder(orderData);
         console.log('[Webhook] Order created:', order.id);
+        
+        // Log customer and shipping details for your reference
+        console.log('=== NEW ORDER RECEIVED ===');
+        console.log('Order ID:', order.id);
+        console.log('Customer Name:', session.customer_details?.name || 'Name not provided');
+        console.log('Customer Email:', session.customer_details?.email || 'Email not provided');
+        console.log('Customer Phone:', session.customer_details?.phone || 'Phone not provided');
+        console.log('Product:', session.metadata?.productName || 'Unknown');
+        console.log('Quantity:', session.metadata?.quantity || '1');
+        console.log('Total Amount: £' + ((session.amount_total || 0) / 100).toFixed(2));
+        
+        // Note: Stripe shipping address will be available through expanded session
+        // For now, customers will need to email you their delivery address
+        console.log('NOTE: Customer will email delivery address to sales@roofmount.co.uk');
+        console.log('=============================');
       }
 
       res.json({received: true});
