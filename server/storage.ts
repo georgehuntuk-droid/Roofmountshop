@@ -28,7 +28,7 @@ export class MemStorage implements IStorage {
       slug: 'professional-125m-roof-mount-kit',
       name: 'Professional 1.25M Roof Mount Kit',
       sku: 'PRMK-125',
-      description: 'Heavy Duty Load Capacity • Premium Galvanised Construction • 1.25M Professional Kit • 76mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 1.25m installations. Engineered for maximum durability.',
+      description: 'Galvanised to BS EN ISO 1461:1999. 1.25 metre pole without stays. 76Ø support pole standard. Lightweight construction. Concrete ballast not supplied Foot print 1200 x 1200. Assembled from easily handled parts the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. The frame can be supplied with the top support pole.',
       priceGBP: 108500, // £1,085.00 in pence
       imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
@@ -41,7 +41,7 @@ export class MemStorage implements IStorage {
       slug: 'professional-25m-roof-mount-kit',
       name: 'Professional 2.5M Roof Mount Kit',
       sku: 'PRMK-250',
-      description: 'Heavy Duty Load Capacity • Premium Steel Construction • 2.5M Professional Kit • 76mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Professional grade mounting system for 2.5m installations. Complete with all hardware.',
+      description: 'Galvanised to BS EN ISO 1461:1999. 2.5 metre pole as illustrated. 76Ø support pole standard. Lightweight construction. Concrete ballast not supplied Foot print 1200 x 1200. Assembled from easily handled parts the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. The frame can be supplied with the top support pole.',
       priceGBP: 143000, // £1,430.00 in pence
       imageUrl: '/attached_assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png',
       loadCapacity: 'Heavy Duty Load Capacity',
