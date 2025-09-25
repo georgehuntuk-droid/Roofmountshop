@@ -1,156 +1,66 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
-import { Mail, Clock } from "lucide-react";
-// Simple contact form - no complex quote schema needed
 
 export default function ContactSection() {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    company: "",
-    category: "",
-    details: "",
-  });
-
-  const quoteRequestMutation = useMutation({
-    mutationFn: async (data: any) => {
-      // Simplified contact form submission
-      console.log('Contact form submitted:', data);
-      return { success: true };
-    },
-    onSuccess: () => {
-      toast({
-        title: "Quote request sent!",
-        description: "We'll get back to you within 24 hours.",
-      });
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        company: "",
-        category: "",
-        details: "",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to send quote request. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    quoteRequestMutation.mutate(formData);
-  };
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
   return (
-    <section id="contact" className="py-16 bg-slate-800 text-white">
+    <section id="contact" className="py-16 bg-slate-50">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Get Professional Quote</h2>
-            <p className="text-slate-300 mb-8">
-              Need custom mounting solutions or bulk pricing? Our technical team is ready to help with your specific requirements.
-            </p>
-            
-            <div className="space-y-4">
-              <div className="flex items-center">
-                <Mail className="text-primary mr-4 text-xl flex-shrink-0" />
-                <div>
-                  <div className="font-semibold">Email</div>
-                  <div className="text-slate-300">sales@roofmount.co.uk</div>
-                </div>
-              </div>
-              <div className="flex items-center">
-                <Clock className="text-primary mr-4 text-xl flex-shrink-0" />
-                <div>
-                  <div className="font-semibold">Business Hours</div>
-                  <div className="text-slate-300">Mon-Fri: 8:00 AM - 6:00 PM</div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-slate-800 mb-4">
+            Request a Quote
+          </h2>
+          <p className="text-slate-600 max-w-2xl mx-auto">
+            Get professional advice and competitive pricing for your mounting requirements.
+            Contact us directly for fast, expert service.
+          </p>
+        </div>
 
-          <Card className="bg-white text-slate-800">
-            <CardContent className="p-8">
-              <h3 className="text-xl font-bold mb-6">Request Quote</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    type="text"
-                    placeholder="First Name"
-                    value={formData.firstName}
-                    onChange={(e) => handleInputChange("firstName", e.target.value)}
-                    required
-                  />
-                  <Input
-                    type="text"
-                    placeholder="Last Name"
-                    value={formData.lastName}
-                    onChange={(e) => handleInputChange("lastName", e.target.value)}
-                    required
-                  />
+        <div className="max-w-4xl mx-auto">
+          <Card className="bg-white shadow-lg">
+            <CardContent className="p-12 text-center">
+              <div className="mb-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6">
+                  <Mail className="h-8 w-8 text-primary" />
                 </div>
-                <Input
-                  type="email"
-                  placeholder="Email Address"
-                  value={formData.email}
-                  onChange={(e) => handleInputChange("email", e.target.value)}
-                  required
-                />
-                <Input
-                  type="text"
-                  placeholder="Company Name"
-                  value={formData.company}
-                  onChange={(e) => handleInputChange("company", e.target.value)}
-                />
-                <Select 
-                  value={formData.category} 
-                  onValueChange={(value) => handleInputChange("category", value)}
-                  required
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select Product Category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="roof-mounts">Roof Mounts</SelectItem>
-                    <SelectItem value="corner-mounts">Corner Mounts</SelectItem>
-                    <SelectItem value="mini-mounts">Mini Mounts</SelectItem>
-                    <SelectItem value="custom">Custom Solution</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Textarea
-                  placeholder="Project Details & Requirements"
-                  rows={4}
-                  value={formData.details}
-                  onChange={(e) => handleInputChange("details", e.target.value)}
-                  required
-                />
-                <Button 
-                  type="submit" 
-                  className="w-full" 
-                  size="lg"
-                  disabled={quoteRequestMutation.isPending}
-                >
-                  {quoteRequestMutation.isPending ? "Sending..." : "Request Quote"}
-                </Button>
-              </form>
+                <h3 className="text-2xl font-bold text-slate-800 mb-4">
+                  Contact Us for Your Quote
+                </h3>
+                <p className="text-slate-600 mb-8 text-lg">
+                  Professional mounting solutions with expert guidance and competitive pricing.
+                </p>
+              </div>
+
+              <div className="bg-slate-50 rounded-lg p-8 mb-8">
+                <div className="text-center">
+                  <p className="text-sm text-slate-500 uppercase tracking-wide font-semibold mb-2">
+                    Email Us For Quotes
+                  </p>
+                  <a 
+                    href="mailto:sales@roofmount.co.uk" 
+                    className="text-3xl font-bold text-primary hover:text-primary/80 transition-colors"
+                  >
+                    sales@roofmount.co.uk
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6 text-center">
+                <div className="flex flex-col items-center">
+                  <Phone className="h-6 w-6 text-primary mb-2" />
+                  <span className="font-medium text-slate-800">Fast Response</span>
+                  <span className="text-sm text-slate-600">Within 24 hours</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <MapPin className="h-6 w-6 text-primary mb-2" />
+                  <span className="font-medium text-slate-800">UK Coverage</span>
+                  <span className="text-sm text-slate-600">Nationwide delivery</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <Mail className="h-6 w-6 text-primary mb-2" />
+                  <span className="font-medium text-slate-800">Expert Support</span>
+                  <span className="text-sm text-slate-600">Professional guidance</span>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
