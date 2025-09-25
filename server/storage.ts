@@ -54,7 +54,7 @@ export class MemStorage implements IStorage {
       slug: 'compact-mini-mount-kit',
       name: 'Compact Mini Mount Kit',
       sku: 'CMK-MINI',
-      description: 'Compact Design • Lightweight Construction • Mini Mount Kit • 60mm Mounting Pole • Complete Installation Hardware • No Drilling Required • Space-efficient mounting solution perfect for residential and light commercial applications.',
+      description: 'Galvanised to BS EN ISO 1461:1999. Quick and easy to install. Ideal for restricted roof space No drilling required. Foot print 1200 x 600. Built in trays for additional ballast if required polystyrene foam base.',
       priceGBP: 59000, // £590.00 in pence
       imageUrl: '/attached_assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png',
       loadCapacity: 'Compact Design',
