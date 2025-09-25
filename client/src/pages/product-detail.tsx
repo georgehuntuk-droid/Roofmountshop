@@ -1,12 +1,14 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
@@ -34,6 +36,7 @@ export default function ProductDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const [quantity, setQuantity] = useState(1);
 
   const { data: product, isLoading, error } = useQuery<Product>({
     queryKey: [`/api/products/${slug}`],
@@ -61,7 +64,7 @@ export default function ProductDetail() {
         },
         body: JSON.stringify({
           productId: product.id,
-          quantity: 1
+          quantity: quantity
         }),
       });
       
@@ -215,16 +218,67 @@ export default function ProductDetail() {
 
               <Separator />
 
-              {/* Add to Cart */}
+              {/* Quantity and Add to Cart */}
               <div className="space-y-4">
+                <div className="space-y-3">
+                  <label className="text-sm font-medium text-slate-700">Quantity</label>
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      disabled={quantity <= 1}
+                      data-testid="quantity-decrease"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </Button>
+                    <span className="w-12 text-center font-medium text-lg" data-testid="quantity-display">
+                      {quantity}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setQuantity(Math.min(10, quantity + 1))}
+                      disabled={quantity >= 10}
+                      data-testid="quantity-increase"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </Button>
+                    <div className="ml-auto">
+                      <Select value={quantity.toString()} onValueChange={(value) => setQuantity(parseInt(value))}>
+                        <SelectTrigger className="w-20" data-testid="quantity-select">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
+                            <SelectItem key={num} value={num.toString()}>
+                              {num}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  {/* Total Price Display */}
+                  <div className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg">
+                    <span className="text-sm text-slate-600">Total:</span>
+                    <span className="text-lg font-bold text-primary">
+                      £{((product.priceGBP * quantity) / 100).toFixed(2)}
+                      <span className="text-sm text-slate-500 ml-1">+ VAT</span>
+                    </span>
+                  </div>
+                </div>
+
                 <Button 
                   size="lg" 
                   className="w-full"
                   onClick={handleBuyNow}
                   disabled={!product.inStock}
+                  data-testid="buy-now-button"
                 >
                   <ShoppingCart className="mr-2 h-4 w-4" />
-                  Buy Now
+                  Buy Now - {quantity} item{quantity > 1 ? 's' : ''}
                 </Button>
                 
                 <Card>
