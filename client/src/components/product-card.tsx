@@ -70,7 +70,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
                   )}
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-lg font-bold text-primary">£{product.price}</span>
+                  <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}</span>
                   {product.inStock && (
                     <div className="flex items-center gap-1 text-green-600">
                       <CheckCircle className="h-3 w-3" />
@@ -119,7 +119,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           </div>
           
           <div className="flex justify-between items-center mb-3">
-            <span className="text-lg font-bold text-primary">£{product.price}<span className="text-xs text-slate-500 ml-1">+ VAT</span></span>
+            <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}<span className="text-xs text-slate-500 ml-1">+ VAT</span></span>
             {product.inStock ? (
               <Badge variant="secondary" className="text-green-600">
                 In Stock

@@ -9,25 +9,25 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, ShoppingCart, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
-import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
-import type { ProductWithCategory } from "@shared/schema";
+// import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/structured-data";
+import type { Product } from "@shared/schema";
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const { data: product, isLoading, error } = useQuery<ProductWithCategory>({
+  const { data: product, isLoading, error } = useQuery<Product>({
     queryKey: [`/api/products/${slug}`],
   });
 
   // SEO optimization for product pages
   useSEO({
     title: product ? `${product.name} - Professional Roof Mounting | The Roof Mount Shop` : `Product Details - The Roof Mount Shop`,
-    description: product ? `${product.description.slice(0, 150)}... Professional UK supplier with fast delivery and expert support. Price: ${product.price} + VAT.` : `Professional roof mounting systems with expert support and fast UK delivery.`,
+    description: product ? `${product.description.slice(0, 150)}... Professional UK supplier with fast delivery and expert support. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Professional roof mounting systems with expert support and fast UK delivery.`,
     keywords: product ? `${product.name}, roof mount, ${product.sku}, professional mounting, UK supplier` : `roof mount, professional mounting, UK supplier`,
     ogTitle: product ? `${product.name} | The Roof Mount Shop` : `Product | The Roof Mount Shop`,
-    ogDescription: product ? `${product.description.slice(0, 100)}... Price: ${product.price} + VAT. Fast UK delivery.` : `Professional roof mounting systems with fast UK delivery.`,
+    ogDescription: product ? `${product.description.slice(0, 100)}... Price: £${(product.priceGBP / 100).toFixed(2)} + VAT. Fast UK delivery.` : `Professional roof mounting systems with fast UK delivery.`,
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
@@ -98,23 +98,7 @@ export default function ProductDetail() {
 
   return (
     <>
-      {/* Structured Data for SEO */}
-      {product && (
-        <>
-          <ProductStructuredData 
-            product={product}
-            url={`https://roofmount.co.uk/product/${product.slug}`}
-          />
-          <BreadcrumbStructuredData 
-            items={[
-              { name: "Home", url: "https://roofmount.co.uk/" },
-              { name: "Products", url: "https://roofmount.co.uk/products" },
-              { name: product.category.name, url: `https://roofmount.co.uk/products/${product.category.slug}` },
-              { name: product.name, url: `https://roofmount.co.uk/product/${product.slug}` }
-            ]}
-          />
-        </>
-      )}
+      {/* Structured Data removed for clean rebuild */}
       
       <Header />
       
@@ -137,10 +121,10 @@ export default function ProductDetail() {
             </button>
             <span>/</span>
             <button 
-              onClick={() => setLocation(`/products/${product.category.slug}`)}
+              onClick={() => setLocation(`/products`)}
               className="hover:text-primary"
             >
-              {product.category.name}
+              All Products
             </button>
             <span>/</span>
             <span>{product.name}</span>
@@ -162,7 +146,7 @@ export default function ProductDetail() {
             <div className="space-y-6">
               <div>
                 <Badge variant="secondary" className="mb-2">
-                  {product.category.name}
+                  Professional Roof Mounts
                 </Badge>
                 <h1 className="text-3xl font-bold text-slate-800 mb-2">
                   {product.name}
@@ -170,7 +154,7 @@ export default function ProductDetail() {
                 <p className="text-sm text-slate-500 mb-4">SKU: {product.sku}</p>
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-3xl font-bold text-primary">
-                    £{product.price}
+                    £{(product.priceGBP / 100).toFixed(2)}
                     <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                   </span>
                   {product.inStock && (
