@@ -18,10 +18,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
     e.preventDefault();
     e.stopPropagation();
     
-    console.log('🔵 [DEBUG] Buy Now clicked for product:', product.id, product.name);
-    
     try {
-      console.log('🔵 [DEBUG] Sending checkout request...');
       const response = await fetch('/api/checkout/session', {
         method: 'POST',
         headers: {
@@ -33,22 +30,13 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
         }),
       });
       
-      console.log('🔵 [DEBUG] Response status:', response.status);
-      console.log('🔵 [DEBUG] Response ok:', response.ok);
-      
       if (response.ok) {
-        const responseData = await response.json();
-        console.log('🔵 [DEBUG] Response data:', responseData);
-        const { url } = responseData;
-        console.log('🔵 [DEBUG] Redirecting to:', url);
+        const { url } = await response.json();
         window.location.href = url; // Redirect to Stripe Checkout
       } else {
-        const errorText = await response.text();
-        console.error('🔴 [ERROR] Checkout failed:', response.status, errorText);
-        throw new Error(`Failed to create checkout session: ${response.status}`);
+        throw new Error('Failed to create checkout session');
       }
     } catch (error) {
-      console.error('🔴 [ERROR] Checkout error:', error);
       toast({
         title: "Error",
         description: "Failed to start checkout. Please try again.",
