@@ -6,6 +6,23 @@ import { ShoppingCart, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { Product } from "@shared/schema";
 
+// Import your actual roof mount product images
+import roofMountsImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849566.png";
+import miniMountImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png";
+
+// Map products to their correct images
+const getProductImage = (product: Product): string => {
+  switch (product.slug) {
+    case "professional-125m-roof-mount-kit":
+    case "professional-25m-roof-mount-kit":
+      return roofMountsImage;
+    case "compact-mini-mount-kit":
+      return miniMountImage;
+    default:
+      return product.imageUrl; // fallback
+  }
+};
+
 interface ProductCardProps {
   product: Product;
   variant?: "grid" | "list";
@@ -53,7 +70,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
             <div className="flex gap-4">
               <div className="w-24 h-24 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
                 <img
-                  src={product.imageUrl}
+                  src={getProductImage(product)}
                   alt={product.name}
                   className="w-full h-full object-cover"
                 />
@@ -100,7 +117,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
       <Card className="bg-white hover:shadow-md transition-shadow duration-300 cursor-pointer overflow-hidden">
         <div className="h-48 bg-slate-100 overflow-hidden">
           <img
-            src={product.imageUrl}
+            src={getProductImage(product)}
             alt={product.name}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
           />
