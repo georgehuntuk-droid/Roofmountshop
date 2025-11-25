@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus, Download, FileText, ZoomIn, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
@@ -196,7 +196,8 @@ export default function ProductDetail() {
                     </DialogTrigger>
                     
                     {/* Lightbox Modal - Full screen image view */}
-                    <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-none">
+                    <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-none" aria-describedby={undefined}>
+                      <DialogTitle className="sr-only">{product.name} - Full Size Image</DialogTitle>
                       <button 
                         onClick={() => setLightboxOpen(false)}
                         className="absolute top-4 right-4 z-50 bg-white/10 hover:bg-white/20 rounded-full p-2 transition-colors"

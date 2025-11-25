@@ -11,7 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_23AM_1764037873325.jpeg";
+import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
 
 export default function Header() {
   const [location] = useLocation();
@@ -29,7 +29,7 @@ export default function Header() {
               </div>
               <div className="hidden sm:flex items-center">
                 <Mail className="h-4 w-4 mr-2 text-safety-orange" />
-                <a href="mailto:sales@roofmount.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@roofmount.co.uk</a>
+                <a href="mailto:sales@theroofmountshop.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@theroofmountshop.co.uk</a>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
@@ -39,15 +39,15 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Header - White background for logo */}
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
-          {/* Logo Image */}
-          <Link href="/" className="flex items-center group">
+      {/* Main Header - White background with oversized logo */}
+      <div className="container mx-auto px-4 relative">
+        <div className="flex items-center justify-between py-2">
+          {/* Oversized Logo - touches the blue bar */}
+          <Link href="/" className="flex items-center group relative -mt-8 z-10">
             <img 
               src={rmsLogo} 
-              alt="RMS - Roof Mount Systems | The Roof Mount Shop" 
-              className="h-[75px] w-auto object-contain"
+              alt="The Roof Mount Shop - RMS" 
+              className="h-[120px] w-auto object-contain drop-shadow-xl"
               data-testid="header-logo"
             />
           </Link>
@@ -71,14 +71,14 @@ export default function Header() {
             <Link 
               href="/products" 
               className={`relative font-semibold text-lg transition-all duration-300 ${
-                location.startsWith("/products") 
+                location.startsWith("/products") || location.startsWith("/product/")
                   ? "text-navy" 
                   : "text-slate-700 hover:text-navy"
               }`}
               data-testid="nav-products"
             >
               Products
-              {location.startsWith("/products") && (
+              {(location.startsWith("/products") || location.startsWith("/product/")) && (
                 <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
               )}
             </Link>
@@ -94,13 +94,12 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent className="w-80">
                 <div className="mt-8">
-                  <div className="mb-8">
+                  <div className="mb-8 flex justify-center">
                     <img 
                       src={rmsLogo} 
-                      alt="RMS - Roof Mount Systems" 
-                      className="h-16 w-auto object-contain mb-4"
+                      alt="The Roof Mount Shop - RMS" 
+                      className="h-24 w-auto object-contain"
                     />
-                    <p className="text-sm text-slate-600">UK Industrial Roof Mount Manufacturer</p>
                   </div>
                   
                   <nav className="flex flex-col space-y-6">
