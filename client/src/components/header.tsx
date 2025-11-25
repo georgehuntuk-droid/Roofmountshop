@@ -18,11 +18,14 @@ export default function Header() {
 
   return (
     <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
-      {/* Top Bar with Logo overlapping bottom - aligned right */}
+      {/* Top Bar with Logo overlapping bottom */}
       <div className="bg-navy text-white relative">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-3 text-sm">
-            {/* Contact info - left side */}
+            {/* Left side spacer for logo */}
+            <div className="w-[160px] lg:w-[200px]"></div>
+            
+            {/* Contact info - centered/right */}
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
                 <Phone className="h-4 w-4 mr-2 text-safety-orange" />
@@ -33,20 +36,18 @@ export default function Header() {
                 <a href="mailto:sales@theroofmountshop.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@theroofmountshop.co.uk</a>
               </div>
             </div>
-            
-            {/* Right side - spacer for logo */}
             <div className="hidden md:flex items-center space-x-4">
-              <span className="text-slate-300 mr-[180px] lg:mr-[220px]">UK Manufacturer • Fast Delivery</span>
+              <span className="text-slate-300">UK Manufacturer • Fast Delivery</span>
             </div>
           </div>
         </div>
         
-        {/* Logo positioned on right, overlapping bottom of navy bar */}
-        <Link href="/" className="absolute right-4 lg:right-8 top-0 z-20">
+        {/* Logo positioned to overlap bottom of navy bar */}
+        <Link href="/" className="absolute left-4 lg:left-8 top-1 z-20">
           <img 
             src={rmsLogo} 
             alt="The Roof Mount Shop - RMS" 
-            className="h-[180px] lg:h-[220px] w-auto object-contain drop-shadow-2xl"
+            className="h-[140px] lg:h-[160px] w-auto object-contain drop-shadow-2xl"
             data-testid="header-logo"
           />
         </Link>
@@ -54,12 +55,12 @@ export default function Header() {
 
       {/* Main Header - Navigation area with space for overlapping logo */}
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-start py-8 lg:py-10">
-          {/* Desktop Navigation - Left aligned */}
+        <div className="flex items-center justify-end py-6 lg:py-8">
+          {/* Desktop Navigation - Right aligned */}
           <nav className="hidden md:flex items-center space-x-12">
             <Link 
               href="/" 
-              className={`relative font-semibold text-xl transition-all duration-300 ${
+              className={`relative font-semibold text-lg transition-all duration-300 ${
                 location === "/" 
                   ? "text-navy" 
                   : "text-slate-700 hover:text-navy"
@@ -73,7 +74,7 @@ export default function Header() {
             </Link>
             <Link 
               href="/products" 
-              className={`relative font-semibold text-xl transition-all duration-300 ${
+              className={`relative font-semibold text-lg transition-all duration-300 ${
                 location.startsWith("/products") || location.startsWith("/product/")
                   ? "text-navy" 
                   : "text-slate-700 hover:text-navy"
@@ -87,7 +88,7 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Mobile Menu - Left side */}
+          {/* Mobile Menu */}
           <div className="flex items-center space-x-4 md:hidden">
             <Sheet>
               <SheetTrigger asChild>
@@ -101,7 +102,7 @@ export default function Header() {
                     <img 
                       src={rmsLogo} 
                       alt="The Roof Mount Shop - RMS" 
-                      className="h-32 w-auto object-contain"
+                      className="h-28 w-auto object-contain"
                     />
                   </div>
                   
