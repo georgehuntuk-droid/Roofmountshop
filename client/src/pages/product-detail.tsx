@@ -54,10 +54,10 @@ export default function ProductDetail() {
 
   useSEO({
     title: product ? `${product.name} - UK Industrial Roof Mounts | RMS Roof Mount Systems` : `Product Details - RMS Roof Mount Systems`,
-    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
+    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)}.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount, RMS` : `roof mount, non-penetrating mount, UK manufacturer, RMS`,
     ogTitle: product ? `${product.name} | RMS Roof Mount Systems` : `Product | RMS Roof Mount Systems`,
-    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
+    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Price: £${(product.priceGBP / 100).toFixed(2)}.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
@@ -262,7 +262,6 @@ export default function ProductDetail() {
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-3xl lg:text-4xl font-bold text-navy">
                     £{(product.priceGBP / 100).toFixed(2)}
-                    <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                   </span>
                   {product.inStock && (
                     <div className="flex items-center gap-1 text-green-600">
@@ -423,7 +422,6 @@ export default function ProductDetail() {
                     <span className="text-sm font-medium text-slate-600">Total:</span>
                     <span className="text-xl font-bold text-navy">
                       £{((product.priceGBP * quantity) / 100).toFixed(2)}
-                      <span className="text-sm text-slate-500 ml-1">+ VAT</span>
                     </span>
                   </div>
                 </div>

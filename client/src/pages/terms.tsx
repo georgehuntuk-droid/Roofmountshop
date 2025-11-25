@@ -30,7 +30,7 @@ export default function Terms() {
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">2. Orders & Payment</h2>
               <p className="text-slate-700 mb-4">
-                All orders are subject to acceptance and availability. Prices are in GBP and exclude VAT unless stated otherwise. 
+                All orders are subject to acceptance and availability. Prices are in GBP. 
                 Payment is required at the time of order via our secure checkout powered by Stripe.
               </p>
 

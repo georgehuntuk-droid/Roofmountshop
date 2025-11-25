@@ -151,8 +151,7 @@ export default function OrderSuccess() {
                 <span>Total Amount:</span>
                 <span className="text-primary">£{(order.totalGBP / 100).toFixed(2)}</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">VAT included where applicable</p>
-            </CardContent>
+                          </CardContent>
           </Card>
 
           {/* Next Steps */}

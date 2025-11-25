@@ -141,7 +141,6 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           <div className="flex justify-between items-center mb-6">
             <div>
               <span className="text-2xl font-bold text-navy">£{(product.priceGBP / 100).toFixed(2)}</span>
-              <span className="text-sm text-slate-500 ml-2">+ VAT</span>
             </div>
           </div>
           
