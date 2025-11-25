@@ -11,7 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// === TRMS INDUSTRIAL HEADER ===
+// === RMS INDUSTRIAL HEADER ===
 
 export default function Header() {
   const [location] = useLocation();
@@ -42,11 +42,17 @@ export default function Header() {
       {/* Main Header */}
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-5">
-          {/* Logo - The Roof Mount Shop */}
+          {/* Logo - RMS | Systems */}
           <Link href="/" className="flex items-center group">
-            <span className="font-heading text-2xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
-              The Roof Mount Shop
-            </span>
+            <div className="flex items-baseline">
+              <span className="font-heading text-3xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
+                RMS
+              </span>
+              <span className="text-2xl font-heading text-slate-400 mx-2">|</span>
+              <span className="font-heading text-xl font-medium text-slate-600 tracking-wide">
+                Systems
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -90,7 +96,11 @@ export default function Header() {
               <SheetContent className="w-80">
                 <div className="mt-8">
                   <div className="mb-8">
-                    <span className="font-heading text-xl font-bold text-primary block mb-2">The Roof Mount Shop</span>
+                    <div className="flex items-baseline mb-2">
+                      <span className="font-heading text-2xl font-bold text-primary">RMS</span>
+                      <span className="text-xl text-slate-400 mx-2">|</span>
+                      <span className="font-heading text-lg text-slate-600">Systems</span>
+                    </div>
                     <p className="text-sm text-slate-600">UK Industrial Roof Mount Manufacturer</p>
                   </div>
                   

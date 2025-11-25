@@ -7,7 +7,11 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-16">
         <div className="text-center max-w-3xl mx-auto">
           <div className="flex items-center justify-center mb-6">
-            <span className="font-heading text-3xl font-bold text-white">The Roof Mount Shop</span>
+            <div className="flex items-baseline">
+              <span className="font-heading text-3xl font-bold text-white">RMS</span>
+              <span className="text-2xl text-slate-400 mx-2">|</span>
+              <span className="font-heading text-xl text-slate-300">Roof Mount Systems</span>
+            </div>
           </div>
           
           <p className="text-lg text-slate-300 mb-4 leading-relaxed">
@@ -53,7 +57,7 @@ export default function Footer() {
         <div className="border-t border-slate-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
             <p className="text-slate-400 mb-4 md:mb-0">
-              &copy; The Roof Mount Shop
+              &copy; 2025 RMS Engineering. Roof Mount Systems.
             </p>
             <div className="text-slate-400 text-sm flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <Link href="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
