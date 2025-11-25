@@ -1,6 +1,13 @@
 # Overview
 
-This is a full-stack e-commerce application for "The Roof Mount Shop" - a specialized business selling professional mounting solutions for industrial and commercial applications. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes product catalog management, category filtering, shopping cart functionality, and quote request capabilities.
+This is a full-stack e-commerce application for **TRMS | Manufacturing** (formerly "The Roof Mount Shop") - a UK manufacturer of industrial non-penetrating roof mounting systems. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes Stripe checkout with quantity selection (1-10 items), product catalog management, and trade/bulk enquiry capabilities.
+
+## Brand Identity
+- **Company Name**: TRMS | Manufacturing (text-based logo)
+- **Tagline**: "Engineering & Fabrication. Serving the UK Telecoms Industry since 2019."
+- **Color Palette**: Navy (#003366), Slate Grey (#2C3E50), Safety Orange (#F39C12)
+- **Fonts**: Oswald/Roboto (headings), Inter/Open Sans (body text)
+- **Positioning**: UK industrial manufacturer, not retailer
 
 # User Preferences
 
@@ -14,7 +21,7 @@ Preferred communication style: Simple, everyday language.
 - **UI Framework**: shadcn/ui components built on Radix UI primitives with Tailwind CSS
 - **State Management**: Zustand for shopping cart state with persistence
 - **Data Fetching**: TanStack Query (React Query) for server state management
-- **Styling**: Tailwind CSS with custom design tokens for industrial branding
+- **Styling**: Tailwind CSS with Navy/Slate/Orange industrial color scheme and Oswald/Inter fonts
 
 ## Backend Architecture
 - **Runtime**: Node.js with Express.js framework

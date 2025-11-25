@@ -110,11 +110,11 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
 
   return (
     <Link href={`/product/${product.slug}`}>
-      <Card className="group bg-white hover:shadow-2xl hover:shadow-slate-900/10 transition-all duration-500 cursor-pointer overflow-hidden border-0 ring-1 ring-slate-200 hover:ring-primary/20">
+      <Card className="group bg-white hover:shadow-2xl hover:shadow-slate-900/10 transition-all duration-500 cursor-pointer overflow-hidden border-0 ring-1 ring-slate-200 hover:ring-navy/20">
         <div className="relative h-48 bg-gradient-to-br from-slate-50 to-slate-100 overflow-hidden">
           <img
             src={getProductImage(product)}
-            alt={`${product.name} - Professional roof mounting system for industrial and commercial applications. SKU: ${product.sku}`}
+            alt={`${product.name} - Industrial non-penetrating roof mounting system. UK manufactured. SKU: ${product.sku}`}
             className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out"
             loading="lazy"
           />
@@ -132,7 +132,7 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
         
         <CardContent className="p-6">
           <div className="mb-4">
-            <h3 className="font-bold text-xl text-slate-900 mb-2 group-hover:text-primary transition-colors duration-300">{product.name}</h3>
+            <h3 className="font-heading font-bold text-xl text-navy mb-2 group-hover:text-safety-orange transition-colors duration-300">{product.name}</h3>
             <p className="text-sm text-slate-500 font-medium tracking-wide">SKU: {product.sku}</p>
           </div>
           
@@ -140,18 +140,18 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           
           <div className="flex justify-between items-center mb-6">
             <div>
-              <span className="text-2xl font-bold text-slate-900">£{(product.priceGBP / 100).toFixed(2)}</span>
+              <span className="text-2xl font-bold text-navy">£{(product.priceGBP / 100).toFixed(2)}</span>
               <span className="text-sm text-slate-500 ml-2">+ VAT</span>
             </div>
           </div>
           
           <Button 
-            className="w-full bg-primary hover:bg-primary/90 text-white py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105"
+            className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105"
             onClick={handleBuyNow}
             disabled={!product.inStock}
           >
             <ShoppingCart className="mr-2 h-5 w-5" />
-            Buy Now
+            Order Direct
           </Button>
         </CardContent>
       </Card>

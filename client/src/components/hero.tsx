@@ -1,42 +1,68 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { ShieldCheck, Factory, Truck } from "lucide-react";
 import heroImage from "@assets/image_1749130157937.png";
 
 export default function Hero() {
   return (
-    <section className="relative bg-slate-900 text-white overflow-hidden">
+    <section className="relative bg-navy text-white overflow-hidden">
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-60"
+        className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{
           backgroundImage: `url('${heroImage}')`
         }}
       />
       {/* Gradient overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-800/60 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-transparent"></div>
       
-      <div className="relative container mx-auto px-4 py-32 lg:py-40">
-        <div className="max-w-3xl">
+      <div className="relative container mx-auto px-4 py-28 lg:py-36">
+        <div className="max-w-4xl">
           <div className="mb-6">
-            <span className="inline-block px-4 py-2 bg-primary/20 text-primary-foreground rounded-full text-sm font-semibold tracking-wide uppercase">
-              Professional Grade Equipment
+            <span className="inline-block px-4 py-2 bg-safety-orange text-white rounded-full text-sm font-semibold tracking-wide uppercase">
+              Direct from Manufacturer
             </span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
-            Industrial 
-            <span className="text-primary block">Mounting Solutions</span>
+          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
+            Industrial Non-Penetrating
+            <span className="text-safety-orange block">Roof Mounting Systems</span>
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-10 text-slate-100 leading-relaxed max-w-2xl">
-            Engineered roof mounting systems for demanding commercial and industrial applications. 
-            <span className="text-slate-300 block mt-2">Premium materials • Expert engineering • Reliable performance</span>
+          <p className="text-xl lg:text-2xl mb-8 text-slate-200 leading-relaxed max-w-3xl font-body">
+            Direct from the Manufacturer. Galvanised to BS EN ISO 1461. 
+            <span className="text-slate-300 block mt-2">Designed for Telecoms, Satellite, and heavy-duty Antenna applications.</span>
           </p>
+          
+          {/* Key Benefits */}
+          <div className="grid sm:grid-cols-3 gap-6 mb-10">
+            <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
+              <ShieldCheck className="h-8 w-8 text-safety-orange flex-shrink-0" />
+              <div>
+                <span className="font-semibold block text-white">No Drilling Required</span>
+                <span className="text-sm text-slate-300">Protects Roof Warranty</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
+              <Factory className="h-8 w-8 text-safety-orange flex-shrink-0" />
+              <div>
+                <span className="font-semibold block text-white">Est. 2019</span>
+                <span className="text-sm text-slate-300">UK Manufactured</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
+              <Truck className="h-8 w-8 text-safety-orange flex-shrink-0" />
+              <div>
+                <span className="font-semibold block text-white">In Stock</span>
+                <span className="text-sm text-slate-300">Fast UK Delivery</span>
+              </div>
+            </div>
+          </div>
           
           <div className="flex flex-col sm:flex-row gap-6">
             <Button 
               asChild 
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold"
+              className="bg-safety-orange hover:bg-safety-orange/90 text-white px-8 py-4 text-lg font-semibold"
             >
               <Link href="/products">View Products</Link>
             </Button>
@@ -45,9 +71,9 @@ export default function Hero() {
               asChild 
               variant="outline" 
               size="lg"
-              className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-slate-900 px-8 py-4 text-lg font-semibold transition-all duration-300"
+              className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-navy px-8 py-4 text-lg font-semibold transition-all duration-300"
             >
-              <Link href="#contact">Request Quote</Link>
+              <Link href="#contact">Trade Enquiries</Link>
             </Button>
           </div>
         </div>

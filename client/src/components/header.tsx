@@ -2,8 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { 
   Menu, 
-  Mail, 
-  Settings
+  Mail
 } from "lucide-react";
 import {
   Sheet,
@@ -11,7 +10,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// === CLEAN MINIMAL HEADER - NO AUTH COMPLEXITY ===
+// === TRMS INDUSTRIAL HEADER ===
 
 export default function Header() {
   const [location] = useLocation();
@@ -19,17 +18,17 @@ export default function Header() {
   return (
     <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
       {/* Top Bar */}
-      <div className="bg-slate-900 text-white">
+      <div className="bg-navy text-white">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-3 text-sm">
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
-                <Mail className="h-4 w-4 mr-2 text-primary" />
+                <Mail className="h-4 w-4 mr-2 text-safety-orange" />
                 <span className="font-medium">sales@roofmount.co.uk</span>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
-              <span className="text-slate-300">Professional UK supplier • Fast delivery • Expert support</span>
+              <span className="text-slate-300">UK Manufacturer • Est. 2019 • Fast Delivery</span>
             </div>
           </div>
         </div>
@@ -38,18 +37,16 @@ export default function Header() {
       {/* Main Header */}
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-5">
-          {/* Logo */}
+          {/* Logo - Text Based TRMS */}
           <Link href="/" className="flex items-center group">
-            <div className="p-2 bg-primary/10 rounded-lg mr-3 group-hover:bg-primary/20 transition-colors duration-300">
-              <Settings className="h-8 w-8 text-primary" />
-            </div>
-            <div>
-              <span className="text-2xl font-bold text-slate-900 group-hover:text-primary transition-colors duration-300">
-                The Roof Mount Shop
+            <div className="flex items-baseline">
+              <span className="font-heading text-3xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
+                TRMS
               </span>
-              <div className="text-xs text-slate-500 font-medium tracking-wide">
-                PROFESSIONAL MOUNTING SOLUTIONS
-              </div>
+              <span className="text-2xl font-heading text-slate-400 mx-2">|</span>
+              <span className="font-heading text-xl font-medium text-slate-600 tracking-wide">
+                Manufacturing
+              </span>
             </div>
           </Link>
 
@@ -65,7 +62,7 @@ export default function Header() {
             >
               Home
               {location === "/" && (
-                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary"></div>
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
               )}
             </Link>
             <Link 
@@ -78,7 +75,7 @@ export default function Header() {
             >
               Products
               {location.startsWith("/products") && (
-                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary"></div>
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
               )}
             </Link>
           </nav>
@@ -94,11 +91,12 @@ export default function Header() {
               <SheetContent className="w-80">
                 <div className="mt-8">
                   <div className="mb-8">
-                    <div className="flex items-center mb-4">
-                      <Settings className="h-6 w-6 text-primary mr-2" />
-                      <span className="text-lg font-bold text-slate-900">The Roof Mount Shop</span>
+                    <div className="flex items-baseline mb-4">
+                      <span className="font-heading text-2xl font-bold text-primary">TRMS</span>
+                      <span className="text-xl text-slate-400 mx-2">|</span>
+                      <span className="font-heading text-lg text-slate-600">Manufacturing</span>
                     </div>
-                    <p className="text-sm text-slate-600">Professional mounting solutions</p>
+                    <p className="text-sm text-slate-600">UK Industrial Roof Mount Manufacturer</p>
                   </div>
                   
                   <nav className="flex flex-col space-y-6">

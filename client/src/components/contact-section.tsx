@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Wrench, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function ContactSection() {
@@ -6,38 +6,39 @@ export default function ContactSection() {
     <section id="contact" className="py-16 bg-slate-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-800 mb-4">
-            Request a Quote
+          <h2 className="font-heading text-3xl font-bold text-navy mb-4">
+            Trade & Bulk Enquiries
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto">
-            Get professional advice and competitive pricing for your mounting requirements.
-            Contact us directly for fast, expert service.
+            Need a custom fabrication or bulk pricing for a large project? 
+            Speak directly to our engineering team.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-white shadow-lg">
+          <Card className="bg-white shadow-lg border-t-4 border-safety-orange">
             <CardContent className="p-12 text-center">
               <div className="mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6">
-                  <Mail className="h-8 w-8 text-primary" />
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-navy/10 rounded-full mb-6">
+                  <Mail className="h-8 w-8 text-navy" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-4">
-                  Contact Us for Your Quote
+                <h3 className="font-heading text-2xl font-bold text-navy mb-4">
+                  Speak to Our Engineering Team
                 </h3>
                 <p className="text-slate-600 mb-8 text-lg">
-                  Professional mounting solutions with expert guidance and competitive pricing.
+                  Custom fabrication, bulk orders, and technical specifications. 
+                  Direct manufacturer pricing with no middlemen.
                 </p>
               </div>
 
-              <div className="bg-slate-50 rounded-lg p-8 mb-8">
+              <div className="bg-navy/5 rounded-lg p-8 mb-8">
                 <div className="text-center">
                   <p className="text-sm text-slate-500 uppercase tracking-wide font-semibold mb-2">
-                    Email Us For Quotes
+                    Email Our Engineering Team
                   </p>
                   <a 
                     href="mailto:sales@roofmount.co.uk" 
-                    className="text-3xl font-bold text-primary hover:text-primary/80 transition-colors"
+                    className="text-3xl font-bold text-navy hover:text-safety-orange transition-colors"
                   >
                     sales@roofmount.co.uk
                   </a>
@@ -46,19 +47,19 @@ export default function ContactSection() {
 
               <div className="grid md:grid-cols-3 gap-6 text-center">
                 <div className="flex flex-col items-center">
-                  <Phone className="h-6 w-6 text-primary mb-2" />
-                  <span className="font-medium text-slate-800">Fast Response</span>
-                  <span className="text-sm text-slate-600">Within 24 hours</span>
+                  <Wrench className="h-6 w-6 text-safety-orange mb-2" />
+                  <span className="font-medium text-slate-800">Custom Fabrication</span>
+                  <span className="text-sm text-slate-600">Bespoke solutions available</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <MapPin className="h-6 w-6 text-primary mb-2" />
-                  <span className="font-medium text-slate-800">UK Coverage</span>
-                  <span className="text-sm text-slate-600">Nationwide delivery</span>
+                  <MapPin className="h-6 w-6 text-safety-orange mb-2" />
+                  <span className="font-medium text-slate-800">UK Wide Delivery</span>
+                  <span className="text-sm text-slate-600">Fast nationwide dispatch</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <Mail className="h-6 w-6 text-primary mb-2" />
-                  <span className="font-medium text-slate-800">Expert Support</span>
-                  <span className="text-sm text-slate-600">Professional guidance</span>
+                  <Mail className="h-6 w-6 text-safety-orange mb-2" />
+                  <span className="font-medium text-slate-800">Trade Pricing</span>
+                  <span className="text-sm text-slate-600">Bulk order discounts</span>
                 </div>
               </div>
             </CardContent>

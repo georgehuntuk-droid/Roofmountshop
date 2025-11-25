@@ -35,12 +35,12 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="Professional Roof Mount Products | Browse Our Complete Collection"
-        description="Browse our complete collection of professional roof mounting solutions. Professional 1.25M & 2.5M Roof Mount Kits, Compact Mini Mount Kits. Detailed specifications, competitive pricing, fast UK delivery."
-        keywords="professional roof mount products, roof mounting kits, industrial mounting systems, commercial roof mounts, UK roof mount supplier, mounting solutions catalog"
+        title="Industrial Roof Mount Products | TRMS Manufacturing UK"
+        description="Browse our complete collection of non-penetrating roof mounting solutions. Professional 1.25M & 2.5M Roof Mount Kits, Compact Mini Mount Kits. UK manufactured. Galvanised to BS EN ISO 1461."
+        keywords="industrial roof mount products, non-penetrating mounts, UK manufacturer, telecoms mounting, antenna mount, satellite mount, roof mounting kits"
         canonicalUrl="https://roofmount.co.uk/products"
-        ogTitle="Professional Roof Mount Products | The Roof Mount Shop"
-        ogDescription="Browse our complete collection of professional roof mounting solutions with fast UK delivery."
+        ogTitle="Industrial Roof Mount Products | TRMS Manufacturing"
+        ogDescription="UK manufactured non-penetrating roof mounting solutions. Direct from manufacturer. Fast UK delivery."
         ogUrl="https://roofmount.co.uk/products"
       />
       <Header />
@@ -52,11 +52,11 @@ export default function Products() {
           
           {/* Page Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">
-              Professional Roof Mount Products
+            <h1 className="font-heading text-3xl font-bold text-navy mb-2">
+              Industrial Roof Mount Products
             </h1>
             <p className="text-slate-600 text-lg">
-              Browse our complete collection of professional mounting solutions. Each product features detailed specifications, competitive pricing, and fast UK delivery.
+              Browse our complete collection of non-penetrating roof mounting solutions. UK manufactured. Galvanised to BS EN ISO 1461.
             </p>
             <div className="mt-4 space-y-2">
               <h2 className="text-xl font-semibold text-slate-700">Available Products:</h2>

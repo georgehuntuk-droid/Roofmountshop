@@ -34,11 +34,11 @@ export default function FeaturedProducts() {
     <section className="py-16 bg-slate-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-800 mb-4">
-            Featured Products
+          <h2 className="font-heading text-3xl font-bold text-navy mb-4">
+            Our Products
           </h2>
           <p className="text-lg text-slate-600">
-            Our most popular mounting solutions trusted by professionals
+            Industrial-grade non-penetrating roof mounts. Direct from our UK facility.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function FeaturedProducts() {
         </div>
 
         <div className="text-center mt-12">
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline" size="lg" className="border-navy text-navy hover:bg-navy hover:text-white">
             <Link href="/products">View All Products</Link>
           </Button>
         </div>

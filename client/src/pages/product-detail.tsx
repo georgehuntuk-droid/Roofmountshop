@@ -49,11 +49,11 @@ export default function ProductDetail() {
 
   // SEO optimization for product pages
   useSEO({
-    title: product ? `${product.name} - Professional Roof Mounting | The Roof Mount Shop` : `Product Details - The Roof Mount Shop`,
-    description: product ? `${product.description.slice(0, 150)}... Professional UK supplier with fast delivery and expert support. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Professional roof mounting systems with expert support and fast UK delivery.`,
-    keywords: product ? `${product.name}, roof mount, ${product.sku}, professional mounting, UK supplier` : `roof mount, professional mounting, UK supplier`,
-    ogTitle: product ? `${product.name} | The Roof Mount Shop` : `Product | The Roof Mount Shop`,
-    ogDescription: product ? `${product.description.slice(0, 100)}... Price: £${(product.priceGBP / 100).toFixed(2)} + VAT. Fast UK delivery.` : `Professional roof mounting systems with fast UK delivery.`,
+    title: product ? `${product.name} - UK Industrial Roof Mounts | TRMS Manufacturing` : `Product Details - TRMS Manufacturing`,
+    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
+    keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount` : `roof mount, non-penetrating mount, UK manufacturer`,
+    ogTitle: product ? `${product.name} | TRMS Manufacturing` : `Product | TRMS Manufacturing`,
+    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
@@ -178,15 +178,15 @@ export default function ProductDetail() {
             {/* Product Info */}
             <div className="space-y-6">
               <div>
-                <Badge variant="secondary" className="mb-2">
-                  Professional Roof Mounts
+                <Badge className="mb-2 bg-safety-orange text-white hover:bg-safety-orange/90">
+                  UK Manufactured
                 </Badge>
-                <h1 className="text-3xl font-bold text-slate-800 mb-2">
+                <h1 className="font-heading text-3xl font-bold text-navy mb-2">
                   {product.name}
                 </h1>
                 <p className="text-sm text-slate-500 mb-4">SKU: {product.sku}</p>
                 <div className="flex items-center gap-4 mb-4">
-                  <span className="text-3xl font-bold text-primary">
+                  <span className="text-3xl font-bold text-navy">
                     £{(product.priceGBP / 100).toFixed(2)}
                     <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                   </span>
@@ -204,34 +204,54 @@ export default function ProductDetail() {
 
               <Separator />
 
-              {/* Specifications */}
+              {/* Technical Specifications Table */}
               <div>
-                <h3 className="text-lg font-semibold mb-4">Specifications</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {product.loadCapacity && (
-                    <div>
-                      <span className="text-sm text-slate-600">Load Capacity</span>
-                      <p className="font-medium">{product.loadCapacity}</p>
-                    </div>
-                  )}
-                  {product.material && (
-                    <div>
-                      <span className="text-sm text-slate-600">Material</span>
-                      <p className="font-medium">{product.material}</p>
-                    </div>
-                  )}
-                  {product.size && (
-                    <div>
-                      <span className="text-sm text-slate-600">Size</span>
-                      <p className="font-medium">{product.size}</p>
-                    </div>
-                  )}
-                  {product.angleRange && (
-                    <div>
-                      <span className="text-sm text-slate-600">Angle Range</span>
-                      <p className="font-medium">{product.angleRange}</p>
-                    </div>
-                  )}
+                <h3 className="font-heading text-lg font-semibold mb-4 text-navy">Technical Specifications</h3>
+                <div className="border border-slate-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-sm">
+                    <tbody className="divide-y divide-slate-200">
+                      {product.loadCapacity && (
+                        <tr>
+                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700 w-1/2">Load Capacity</td>
+                          <td className="px-4 py-3 text-slate-900">{product.loadCapacity}</td>
+                        </tr>
+                      )}
+                      {product.material && (
+                        <tr>
+                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Material</td>
+                          <td className="px-4 py-3 text-slate-900">{product.material}</td>
+                        </tr>
+                      )}
+                      {product.size && (
+                        <tr>
+                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Size</td>
+                          <td className="px-4 py-3 text-slate-900">{product.size}</td>
+                        </tr>
+                      )}
+                      {product.angleRange && (
+                        <tr>
+                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Angle Range</td>
+                          <td className="px-4 py-3 text-slate-900">{product.angleRange}</td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Finish</td>
+                        <td className="px-4 py-3 text-slate-900">Hot-dip galvanised to BS EN ISO 1461</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Origin</td>
+                        <td className="px-4 py-3 text-slate-900">UK Manufactured</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                
+                {/* Ballast Note */}
+                <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                  <p className="text-sm text-amber-800">
+                    <strong>Note:</strong> Ballast (concrete blocks/slabs) not included. 
+                    Ballast weight requirements depend on local wind loading conditions and equipment specifications.
+                  </p>
                 </div>
               </div>
 
@@ -291,20 +311,20 @@ export default function ProductDetail() {
 
                 <Button 
                   size="lg" 
-                  className="w-full"
+                  className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold"
                   onClick={handleBuyNow}
                   disabled={!product.inStock}
                   data-testid="buy-now-button"
                 >
                   <ShoppingCart className="mr-2 h-4 w-4" />
-                  Buy Now - {quantity} item{quantity > 1 ? 's' : ''}
+                  Order Direct - {quantity} item{quantity > 1 ? 's' : ''}
                 </Button>
                 
-                <Card>
+                <Card className="border-navy/20">
                   <CardContent className="p-4">
                     <div className="flex items-center gap-2 text-sm text-slate-600">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Free shipping on orders over £100</span>
+                      <span>Direct from manufacturer • Fast UK delivery</span>
                     </div>
                   </CardContent>
                 </Card>

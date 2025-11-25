@@ -11,12 +11,12 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="The Roof Mount Shop - Professional Roof Mounting Systems | UK's Leading Supplier"
-        description="UK's leading supplier of professional roof mounting systems. Shop Professional Roof Mount Kits (1.25m & 2.5m) and Compact Mini Mount Kits. Fast delivery, competitive prices, expert support."
-        keywords="roof mount, roof mounting systems, professional roof mount kit, mini mount kit, roofmount, UK roof mounting, industrial mounting solutions, commercial roof mounts"
+        title="TRMS Manufacturing - Industrial Non-Penetrating Roof Mounts | UK Manufacturer"
+        description="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Galvanised to BS EN ISO 1461. Telecoms, satellite, and heavy-duty antenna applications."
+        keywords="roof mount, non-penetrating mount, UK manufacturer, telecoms mounting, antenna mount, satellite mount, industrial roof mount, TRMS, roof mounting systems"
         canonicalUrl="https://roofmount.co.uk/"
-        ogTitle="The Roof Mount Shop - Professional Roof Mounting Systems"
-        ogDescription="UK's leading supplier of professional roof mounting systems. Fast delivery, competitive prices, expert support."
+        ogTitle="TRMS Manufacturing - Industrial Non-Penetrating Roof Mounts"
+        ogDescription="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Fast UK delivery."
         ogUrl="https://roofmount.co.uk/"
       />
       <Header />
