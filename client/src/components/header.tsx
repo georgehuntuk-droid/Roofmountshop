@@ -18,14 +18,10 @@ export default function Header() {
 
   return (
     <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
-      {/* Top Bar with Logo overlapping bottom */}
-      <div className="bg-navy text-white relative">
+      {/* Top Bar */}
+      <div className="bg-navy text-white">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-3 text-sm">
-            {/* Left side spacer for logo */}
-            <div className="w-[160px] lg:w-[200px]"></div>
-            
-            {/* Contact info - centered/right */}
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
                 <Phone className="h-4 w-4 mr-2 text-safety-orange" />
@@ -41,22 +37,12 @@ export default function Header() {
             </div>
           </div>
         </div>
-        
-        {/* Logo positioned to overlap bottom of navy bar */}
-        <Link href="/" className="absolute left-4 lg:left-8 top-1 z-20">
-          <img 
-            src={rmsLogo} 
-            alt="The Roof Mount Shop - RMS" 
-            className="h-[140px] lg:h-[160px] w-auto object-contain drop-shadow-2xl"
-            data-testid="header-logo"
-          />
-        </Link>
       </div>
 
-      {/* Main Header - Navigation area with space for overlapping logo */}
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-end py-6 lg:py-8">
-          {/* Desktop Navigation - Right aligned */}
+      {/* Main Header - White area with overlapping logo */}
+      <div className="container mx-auto px-4 relative">
+        <div className="flex items-center justify-between py-4">
+          {/* Navigation - Left side */}
           <nav className="hidden md:flex items-center space-x-12">
             <Link 
               href="/" 
@@ -88,8 +74,8 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Mobile Menu */}
-          <div className="flex items-center space-x-4 md:hidden">
+          {/* Mobile Menu - Left on mobile */}
+          <div className="flex items-center md:hidden">
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="sm" className="hover:bg-navy/10" data-testid="mobile-menu-button">
@@ -118,7 +104,23 @@ export default function Header() {
               </SheetContent>
             </Sheet>
           </div>
+
+          {/* Spacer for logo on right */}
+          <div className="w-[120px] lg:w-[160px]"></div>
         </div>
+
+        {/* Oversized Logo - Right aligned, overlapping bottom of white header */}
+        <Link 
+          href="/" 
+          className="absolute right-4 lg:right-8 top-0 z-20 transform -translate-y-[40%]"
+        >
+          <img 
+            src={rmsLogo} 
+            alt="The Roof Mount Shop - RMS" 
+            className="h-[200px] lg:h-[280px] w-auto object-contain drop-shadow-2xl"
+            data-testid="header-logo"
+          />
+        </Link>
       </div>
     </header>
   );
