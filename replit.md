@@ -3,12 +3,15 @@
 This is a full-stack e-commerce application for **RMS | Roof Mount Systems** - a UK manufacturer of industrial non-penetrating roof mounting systems. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes Stripe checkout with quantity selection (1-10 items), product catalog management, and trade/bulk enquiry capabilities.
 
 ## Brand Identity
-- **Company Name**: RMS | Roof Mount Systems (text-based logo: "RMS | Systems" in navbar)
+- **Company Name**: RMS | Roof Mount Systems
+- **Logo**: Official logo image (Generated_Image_November_25_2025_-_4_23AM_1764037873325.jpeg) used in header (75px) and footer (100px)
 - **Footer**: "© 2025 RMS Engineering. Roof Mount Systems."
 - **Tagline**: "Non-Penetrating Roof Mounting Systems for the UK Telecoms Industry"
-- **Color Palette**: Navy (#003366), Slate Grey (#2C3E50), Safety Orange (#F39C12)
+- **Color Palette**: Navy (#003366), Slate Grey (#2C3E50), Safety Orange (#E67E22)
 - **Fonts**: Oswald/Roboto (headings), Inter/Open Sans (body text)
 - **Positioning**: UK industrial manufacturer, not retailer
+- **Header**: White background with logo image, navy text navigation
+- **Favicon**: RMS text on navy background with orange text
 
 ## Product SKUs
 - **RMS-125**: 1.25m Non-Penetrating Roof Mount (Standard) - Square footprint 1200x1200mm, 4x blocks

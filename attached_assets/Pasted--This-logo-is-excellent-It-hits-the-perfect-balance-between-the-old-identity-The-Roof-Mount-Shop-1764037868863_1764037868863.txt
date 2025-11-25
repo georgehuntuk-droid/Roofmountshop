@@ -1,0 +1,30 @@
+
+This logo is excellent. It hits the perfect balance between the old identity ("The Roof Mount Shop") and the new industrial authority ("RMS"). The colors (Blue & Safety Orange) are exactly right for the construction/telecom sector.
+Here is how to get this into your site properly without it looking stretched or blurry.
+Step 1: Preparation
+Save the image you just sent me to your computer. Name it rms-logo-main.jpg.
+Upload it to the Replit file manager (drag and drop it into the file list).
+Step 2: The Replit Prompt
+Copy and paste this into the Replit agent. I have included instructions to update the Favicon (the little icon in the browser tab) and match your website's button colors to that specific orange in the logo.
+Copy and paste this:
+I have uploaded my new official logo file named rms-logo-main.jpg. Please update the website branding to fully integrate this new visual identity.
+1. Header / Navigation Bar
+Replace Text Logo: Remove the text-based "RMS | Systems" in the top navigation bar.
+Insert Image: Replace it with the rms-logo-main.jpg image.
+Styling:
+Set the logo height to approximately 70px - 80px so the text is legible.
+Ensure the navbar container adjusts its height automatically to fit the logo without cutting it off.
+Ensure the background of the navbar is White (#ffffff) so the logo blends in seamlessly (since the logo has a white background).
+2. Visual Consistency (Color Matching)
+Accent Color: Extract the Orange color from the new logo (approx #E67E22 or #F39C12) and use this exact hex code for all Call-to-Action Buttons (e.g., "Add to Cart", "Order Direct").
+Primary Color: Use the Dark Blue from the logo for the Footer background and Headings to tie the design together.
+3. Footer Update
+Add the rms-logo-main.jpg to the Footer as well, placed above the address details. Set the footer logo height to 100px for better visibility.
+4. Favicon Update
+Update the HTML <head> section to use rms-logo-main.jpg as the site Favicon (browser tab icon).
+Please apply these changes to index.html, product.html, and any other pages.
+A Design Tip for Later
+Currently, your logo is a square with a white background.
+On a white header: It will look perfect.
+On a dark background: It will look like a white box.
+Since we instructed the AI to make the Navbar White, this will look very professional immediately. Good luck!

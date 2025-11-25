@@ -1,16 +1,22 @@
 import { Link } from "wouter";
 import { Linkedin, Twitter, Facebook, MapPin } from "lucide-react";
 
+import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_23AM_1764037873325.jpeg";
+
 export default function Footer() {
   return (
     <footer className="bg-gradient-to-br from-navy via-slate-800 to-navy text-slate-300">
       <div className="container mx-auto px-4 py-16">
         <div className="text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center mb-6">
-            <div className="flex items-baseline">
-              <span className="font-heading text-3xl font-bold text-white">RMS</span>
-              <span className="text-2xl text-slate-400 mx-2">|</span>
-              <span className="font-heading text-xl text-slate-300">Roof Mount Systems</span>
+          {/* Footer Logo */}
+          <div className="flex justify-center mb-6">
+            <div className="bg-white rounded-lg p-4 shadow-lg">
+              <img 
+                src={rmsLogo} 
+                alt="RMS - Roof Mount Systems | The Roof Mount Shop" 
+                className="h-[100px] w-auto object-contain"
+                data-testid="footer-logo"
+              />
             </div>
           </div>
           
@@ -27,13 +33,13 @@ export default function Footer() {
           </div>
           
           <div className="flex justify-center space-x-6 mb-12">
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300">
+            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-linkedin">
               <Linkedin className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
             </Link>
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300">
+            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-twitter">
               <Twitter className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
             </Link>
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300">
+            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-facebook">
               <Facebook className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
             </Link>
           </div>
@@ -60,9 +66,9 @@ export default function Footer() {
               &copy; 2025 RMS Engineering. Roof Mount Systems.
             </p>
             <div className="text-slate-400 text-sm flex flex-col md:flex-row items-center gap-2 md:gap-4">
-              <Link href="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
+              <Link href="/terms" className="hover:text-white transition-colors" data-testid="link-terms">Terms & Conditions</Link>
               <span className="hidden md:inline">|</span>
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link href="/privacy" className="hover:text-white transition-colors" data-testid="link-privacy">Privacy Policy</Link>
               <span className="hidden md:inline">|</span>
               <span className="font-medium text-safety-orange">sales@roofmount.co.uk</span>
             </div>

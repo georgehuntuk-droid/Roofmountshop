@@ -11,7 +11,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// === RMS INDUSTRIAL HEADER ===
+import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_23AM_1764037873325.jpeg";
 
 export default function Header() {
   const [location] = useLocation();
@@ -39,20 +39,17 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Header */}
+      {/* Main Header - White background for logo */}
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-5">
-          {/* Logo - RMS | Systems */}
+        <div className="flex items-center justify-between py-4">
+          {/* Logo Image */}
           <Link href="/" className="flex items-center group">
-            <div className="flex items-baseline">
-              <span className="font-heading text-3xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
-                RMS
-              </span>
-              <span className="text-2xl font-heading text-slate-400 mx-2">|</span>
-              <span className="font-heading text-xl font-medium text-slate-600 tracking-wide">
-                Systems
-              </span>
-            </div>
+            <img 
+              src={rmsLogo} 
+              alt="RMS - Roof Mount Systems | The Roof Mount Shop" 
+              className="h-[75px] w-auto object-contain"
+              data-testid="header-logo"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -61,9 +58,10 @@ export default function Header() {
               href="/" 
               className={`relative font-semibold text-lg transition-all duration-300 ${
                 location === "/" 
-                  ? "text-primary" 
-                  : "text-slate-700 hover:text-primary"
+                  ? "text-navy" 
+                  : "text-slate-700 hover:text-navy"
               }`}
+              data-testid="nav-home"
             >
               Home
               {location === "/" && (
@@ -74,9 +72,10 @@ export default function Header() {
               href="/products" 
               className={`relative font-semibold text-lg transition-all duration-300 ${
                 location.startsWith("/products") 
-                  ? "text-primary" 
-                  : "text-slate-700 hover:text-primary"
+                  ? "text-navy" 
+                  : "text-slate-700 hover:text-navy"
               }`}
+              data-testid="nav-products"
             >
               Products
               {location.startsWith("/products") && (
@@ -89,26 +88,26 @@ export default function Header() {
           <div className="flex items-center space-x-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="md:hidden hover:bg-primary/10">
+                <Button variant="ghost" size="sm" className="md:hidden hover:bg-navy/10" data-testid="mobile-menu-button">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent className="w-80">
                 <div className="mt-8">
                   <div className="mb-8">
-                    <div className="flex items-baseline mb-2">
-                      <span className="font-heading text-2xl font-bold text-primary">RMS</span>
-                      <span className="text-xl text-slate-400 mx-2">|</span>
-                      <span className="font-heading text-lg text-slate-600">Systems</span>
-                    </div>
+                    <img 
+                      src={rmsLogo} 
+                      alt="RMS - Roof Mount Systems" 
+                      className="h-16 w-auto object-contain mb-4"
+                    />
                     <p className="text-sm text-slate-600">UK Industrial Roof Mount Manufacturer</p>
                   </div>
                   
                   <nav className="flex flex-col space-y-6">
-                    <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-primary transition-colors">
+                    <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-home">
                       Home
                     </Link>
-                    <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-primary transition-colors">
+                    <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-products">
                       Products
                     </Link>
                   </nav>
