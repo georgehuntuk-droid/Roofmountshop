@@ -49,10 +49,10 @@ export default function ProductDetail() {
 
   // SEO optimization for product pages
   useSEO({
-    title: product ? `${product.name} - UK Industrial Roof Mounts | TRMS Manufacturing` : `Product Details - TRMS Manufacturing`,
+    title: product ? `${product.name} - UK Industrial Roof Mounts | The Roof Mount Shop` : `Product Details - The Roof Mount Shop`,
     description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount` : `roof mount, non-penetrating mount, UK manufacturer`,
-    ogTitle: product ? `${product.name} | TRMS Manufacturing` : `Product | TRMS Manufacturing`,
+    ogTitle: product ? `${product.name} | The Roof Mount Shop` : `Product | The Roof Mount Shop`,
     ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`

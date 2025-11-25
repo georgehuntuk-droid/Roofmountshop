@@ -23,7 +23,7 @@ export function ProductStructuredData({ product, productUrl }: ProductStructured
       "sku": product.sku,
       "brand": {
         "@type": "Brand",
-        "name": "TRMS Manufacturing"
+        "name": "The Roof Mount Shop"
       },
       "offers": {
         "@type": "Offer",
@@ -32,7 +32,7 @@ export function ProductStructuredData({ product, productUrl }: ProductStructured
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
-          "name": "TRMS Manufacturing"
+          "name": "The Roof Mount Shop"
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",

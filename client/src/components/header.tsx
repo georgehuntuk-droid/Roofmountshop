@@ -33,7 +33,7 @@ export default function Header() {
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
-              <span className="text-slate-300">UK Manufacturer • Est. 2019 • Fast Delivery</span>
+              <span className="text-slate-300">UK Manufacturer • Fast Delivery</span>
             </div>
           </div>
         </div>
@@ -42,17 +42,11 @@ export default function Header() {
       {/* Main Header */}
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-5">
-          {/* Logo - Text Based TRMS */}
+          {/* Logo - The Roof Mount Shop */}
           <Link href="/" className="flex items-center group">
-            <div className="flex items-baseline">
-              <span className="font-heading text-3xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
-                TRMS
-              </span>
-              <span className="text-2xl font-heading text-slate-400 mx-2">|</span>
-              <span className="font-heading text-xl font-medium text-slate-600 tracking-wide">
-                Manufacturing
-              </span>
-            </div>
+            <span className="font-heading text-2xl font-bold text-primary tracking-tight group-hover:text-primary/80 transition-colors duration-300">
+              The Roof Mount Shop
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -96,11 +90,7 @@ export default function Header() {
               <SheetContent className="w-80">
                 <div className="mt-8">
                   <div className="mb-8">
-                    <div className="flex items-baseline mb-4">
-                      <span className="font-heading text-2xl font-bold text-primary">TRMS</span>
-                      <span className="text-xl text-slate-400 mx-2">|</span>
-                      <span className="font-heading text-lg text-slate-600">Manufacturing</span>
-                    </div>
+                    <span className="font-heading text-xl font-bold text-primary block mb-2">The Roof Mount Shop</span>
                     <p className="text-sm text-slate-600">UK Industrial Roof Mount Manufacturer</p>
                   </div>
                   

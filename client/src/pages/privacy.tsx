@@ -4,7 +4,7 @@ import { useSEO } from "@/hooks/useSEO";
 
 export default function Privacy() {
   useSEO({
-    title: "Privacy Policy | TRMS Manufacturing",
+    title: "Privacy Policy | The Roof Mount Shop",
     description: "Privacy policy for The Roof Mount Shop - how we collect, use, and protect your personal information.",
     canonicalUrl: "https://roofmount.co.uk/privacy"
   });
@@ -24,9 +24,8 @@ export default function Privacy() {
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">1. Who We Are</h2>
               <p className="text-slate-700 mb-4">
-                The Roof Mount Shop (trading as TRMS Manufacturing) is a UK-based sole trader manufacturing 
-                industrial roof mounting systems. We are committed to protecting your privacy and handling 
-                your personal data responsibly.
+                The Roof Mount Shop is a UK-based business manufacturing industrial roof mounting systems. 
+                We are committed to protecting your privacy and handling your personal data responsibly.
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">2. Information We Collect</h2>

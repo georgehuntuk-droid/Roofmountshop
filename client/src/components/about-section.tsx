@@ -7,19 +7,16 @@ export default function AboutSection() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-navy mb-4">
-              About TRMS Manufacturing
+              About The Roof Mount Shop
             </h2>
             <div className="w-20 h-1 bg-safety-orange mx-auto mb-6"></div>
           </div>
 
           <div className="prose prose-slate max-w-none text-center mb-12">
             <p className="text-lg text-slate-700 leading-relaxed">
-              Founded in 2019, The Roof Mount Shop (trading as TRMS Manufacturing) specialises 
-              in non-penetrating mounting solutions for the Telecoms and ISP sectors. We design 
-              and fabricate our galvanised steel mounts in-house to ensure industrial-grade quality.
-            </p>
-            <p className="text-sm text-slate-500 mt-4">
-              UK Sole Trader • Established 2019
+              The Roof Mount Shop specialises in non-penetrating mounting solutions for the 
+              Telecoms and ISP sectors. We design and fabricate our galvanised steel mounts 
+              in-house to ensure industrial-grade quality.
             </p>
           </div>
 
@@ -58,9 +55,9 @@ export default function AboutSection() {
               <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
                 <Award className="h-7 w-7 text-navy" />
               </div>
-              <h3 className="font-heading font-semibold text-navy mb-2">Since 2019</h3>
+              <h3 className="font-heading font-semibold text-navy mb-2">Trade Specialists</h3>
               <p className="text-sm text-slate-600">
-                Serving the UK Telecoms industry for over 5 years
+                Serving the UK Telecoms and ISP industry
               </p>
             </div>
           </div>

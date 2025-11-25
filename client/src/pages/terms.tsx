@@ -4,7 +4,7 @@ import { useSEO } from "@/hooks/useSEO";
 
 export default function Terms() {
   useSEO({
-    title: "Terms & Conditions | TRMS Manufacturing",
+    title: "Terms & Conditions | The Roof Mount Shop",
     description: "Terms and conditions for purchasing industrial roof mounting systems from The Roof Mount Shop.",
     canonicalUrl: "https://roofmount.co.uk/terms"
   });
@@ -24,9 +24,8 @@ export default function Terms() {
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">1. About Us</h2>
               <p className="text-slate-700 mb-4">
-                The Roof Mount Shop (trading as TRMS Manufacturing) designs and manufactures non-penetrating roof 
-                mounting systems for the telecoms, satellite, and ISP sectors. We operate as a sole trader 
-                manufacturing entity based in the United Kingdom.
+                The Roof Mount Shop designs and manufactures non-penetrating roof mounting systems 
+                for the telecoms, satellite, and ISP sectors. We are based in the United Kingdom.
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">2. Orders & Payment</h2>

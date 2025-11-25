@@ -12,11 +12,11 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="TRMS Manufacturing - Industrial Non-Penetrating Roof Mounts | UK Manufacturer"
+        title="The Roof Mount Shop - Industrial Non-Penetrating Roof Mounts | UK Manufacturer"
         description="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Galvanised to BS EN ISO 1461. Telecoms, satellite, and heavy-duty antenna applications."
-        keywords="roof mount, non-penetrating mount, UK manufacturer, telecoms mounting, antenna mount, satellite mount, industrial roof mount, TRMS, roof mounting systems"
+        keywords="roof mount, non-penetrating mount, UK manufacturer, telecoms mounting, antenna mount, satellite mount, industrial roof mount, roof mounting systems"
         canonicalUrl="https://roofmount.co.uk/"
-        ogTitle="TRMS Manufacturing - Industrial Non-Penetrating Roof Mounts"
+        ogTitle="The Roof Mount Shop - Industrial Non-Penetrating Roof Mounts"
         ogDescription="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Fast UK delivery."
         ogUrl="https://roofmount.co.uk/"
       />

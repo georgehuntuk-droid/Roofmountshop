@@ -1,10 +1,10 @@
 # Overview
 
-This is a full-stack e-commerce application for **TRMS | Manufacturing** (formerly "The Roof Mount Shop") - a UK manufacturer of industrial non-penetrating roof mounting systems. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes Stripe checkout with quantity selection (1-10 items), product catalog management, and trade/bulk enquiry capabilities.
+This is a full-stack e-commerce application for **The Roof Mount Shop** - a UK manufacturer of industrial non-penetrating roof mounting systems. The application features a React frontend with a modern component library (shadcn/ui), an Express.js backend API, and PostgreSQL database integration using Drizzle ORM. The system includes Stripe checkout with quantity selection (1-10 items), product catalog management, and trade/bulk enquiry capabilities.
 
 ## Brand Identity
-- **Company Name**: TRMS | Manufacturing (text-based logo)
-- **Tagline**: "Engineering & Fabrication. Serving the UK Telecoms Industry since 2019."
+- **Company Name**: The Roof Mount Shop (text-based logo)
+- **Tagline**: "Non-Penetrating Roof Mounting Systems for the UK Telecoms Industry"
 - **Color Palette**: Navy (#003366), Slate Grey (#2C3E50), Safety Orange (#F39C12)
 - **Fonts**: Oswald/Roboto (headings), Inter/Open Sans (body text)
 - **Positioning**: UK industrial manufacturer, not retailer

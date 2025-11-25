@@ -45,7 +45,7 @@ export default function Hero() {
             <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
               <Factory className="h-8 w-8 text-safety-orange flex-shrink-0" />
               <div>
-                <span className="font-semibold block text-white">Est. 2019</span>
+                <span className="font-semibold block text-white">UK Made</span>
                 <span className="text-sm text-slate-300">UK Manufactured</span>
               </div>
             </div>

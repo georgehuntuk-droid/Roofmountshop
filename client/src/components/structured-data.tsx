@@ -27,7 +27,7 @@ interface ProductStructuredDataProps {
 }
 
 export function OrganizationStructuredData({
-  name = "TRMS Manufacturing",
+  name = "The Roof Mount Shop",
   url = "https://roofmount.co.uk",
   logo = "https://roofmount.co.uk/logo.png",
   description = "UK manufacturer of industrial non-penetrating roof mounting systems",
@@ -79,7 +79,7 @@ export function ProductStructuredData({
     "url": url,
     "brand": {
       "@type": "Brand",
-      "name": "TRMS Manufacturing"
+      "name": "The Roof Mount Shop"
     },
     "offers": {
       "@type": "Offer",
@@ -88,7 +88,7 @@ export function ProductStructuredData({
       "availability": "https://schema.org/InStock",
       "seller": {
         "@type": "Organization",
-        "name": "TRMS Manufacturing"
+        "name": "The Roof Mount Shop"
       }
     },
     "category": "Roof Mounting Systems"
@@ -108,7 +108,7 @@ export function WebsiteStructuredData() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "TRMS Manufacturing",
+    "name": "The Roof Mount Shop",
     "url": "https://roofmount.co.uk",
     "description": "UK manufacturer of industrial non-penetrating roof mounting systems",
     "potentialAction": {
