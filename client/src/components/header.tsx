@@ -29,7 +29,7 @@ export default function Header() {
               </div>
               <div className="hidden sm:flex items-center">
                 <Mail className="h-4 w-4 mr-2 text-safety-orange" />
-                <a href="mailto:sales@theroofmountshop.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@theroofmountshop.co.uk</a>
+                <a href="mailto:sales@roofmount.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@roofmount.co.uk</a>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">

@@ -68,7 +68,7 @@ export default function Footer() {
               <span className="hidden md:inline">|</span>
               <Link href="/privacy" className="hover:text-white transition-colors" data-testid="link-privacy">Privacy Policy</Link>
               <span className="hidden md:inline">|</span>
-              <span className="font-medium text-safety-orange">sales@theroofmountshop.co.uk</span>
+              <span className="font-medium text-safety-orange">sales@roofmount.co.uk</span>
             </div>
           </div>
         </div>
