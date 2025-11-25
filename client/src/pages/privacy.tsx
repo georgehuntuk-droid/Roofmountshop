@@ -4,8 +4,8 @@ import { useSEO } from "@/hooks/useSEO";
 
 export default function Privacy() {
   useSEO({
-    title: "Privacy Policy | The Roof Mount Shop",
-    description: "Privacy policy for The Roof Mount Shop - how we collect, use, and protect your personal information.",
+    title: "Privacy Policy | RMS Roof Mount Systems",
+    description: "Privacy policy for RMS Roof Mount Systems - how we collect, use, and protect your personal information.",
     canonicalUrl: "https://roofmount.co.uk/privacy"
   });
 

@@ -35,11 +35,11 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="Industrial Roof Mount Products | The Roof Mount Shop UK"
-        description="Browse our complete collection of non-penetrating roof mounting solutions. Professional 1.25M & 2.5M Roof Mount Kits, Compact Mini Mount Kits. UK manufactured. Galvanised to BS EN ISO 1461."
-        keywords="industrial roof mount products, non-penetrating mounts, UK manufacturer, telecoms mounting, antenna mount, satellite mount, roof mounting kits"
+        title="Industrial Roof Mount Products | RMS Roof Mount Systems UK"
+        description="Browse our complete collection of non-penetrating roof mounting solutions. RMS-125 Standard, RMS-250 Heavy Duty, RMS-MINI Compact. UK manufactured. Galvanised to BS EN ISO 1461."
+        keywords="industrial roof mount products, non-penetrating mounts, UK manufacturer, telecoms mounting, antenna mount, satellite mount, roof mounting kits, RMS"
         canonicalUrl="https://roofmount.co.uk/products"
-        ogTitle="Industrial Roof Mount Products | The Roof Mount Shop"
+        ogTitle="Industrial Roof Mount Products | RMS Roof Mount Systems"
         ogDescription="UK manufactured non-penetrating roof mounting solutions. Direct from manufacturer. Fast UK delivery."
         ogUrl="https://roofmount.co.uk/products"
       />

@@ -4,8 +4,8 @@ import { useSEO } from "@/hooks/useSEO";
 
 export default function Terms() {
   useSEO({
-    title: "Terms & Conditions | The Roof Mount Shop",
-    description: "Terms and conditions for purchasing industrial roof mounting systems from The Roof Mount Shop.",
+    title: "Terms & Conditions | RMS Roof Mount Systems",
+    description: "Terms and conditions for purchasing industrial roof mounting systems from RMS Roof Mount Systems.",
     canonicalUrl: "https://roofmount.co.uk/terms"
   });
 
