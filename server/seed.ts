@@ -30,29 +30,29 @@ async function seed() {
   // Seed roof mount products
   await db.insert(products).values([
     {
-      name: "Professional 1.25M Roof Mount Kit",
+      name: "1.25m Non-Penetrating Roof Mount (Standard)",
       slug: "professional-125m-roof-mount-kit",
-      sku: "RMK-125-PRO",
-      description: "Galvanized to BS ENISO 1461:1999. 1.25 metre pole without stays, 76Ø support poles standard. Lightweight construction with foot print 1200 x 1200. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. Concrete ballast not supplied.",
+      sku: "RMS-125",
+      description: "The industry standard square-footprint mount. Provides maximum stability for terrestrial and satellite antennas. Galvanized to BS EN ISO 1461. 1.25 metre pole without stays, 76mm support poles standard. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.",
       price: "995.00",
       categoryId: roofMountsCategory.id,
       loadCapacity: "Heavy Duty - 123kg",
-      material: "Galvanized to BS ENISO 1461:1999",
-      size: "1.25M Height, 76mm Pole",
+      material: "Galvanized to BS EN ISO 1461",
+      size: "1200mm x 1200mm (Square), 4x Standard Blocks",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
     },
     {
-      name: "Professional 2.5M Roof Mount Kit",
+      name: "2.5m Non-Penetrating Roof Mount (Heavy Duty)",
       slug: "professional-25m-roof-mount-kit",
-      sku: "RMK-250-PRO",
-      description: "Galvanized to BS ENISO 1461:1999. 2.5 metre pole as illustrated, 76Ø support poles standard. Lightweight construction with foot print 1200 x 1200. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. Concrete ballast not supplied.",
+      sku: "RMS-250",
+      description: "Heavy-duty roof mount for larger antenna installations. Galvanized to BS EN ISO 1461. 2.5 metre pole with stays, 76mm support poles standard. Square footprint 1200 x 1200mm. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.",
       price: "1340.00",
       categoryId: roofMountsCategory.id,
       loadCapacity: "Heavy Duty - 174kg",
-      material: "Galvanized to BS ENISO 1461:1999",
-      size: "2.5M Height, 76mm Pole",
+      material: "Galvanized to BS EN ISO 1461",
+      size: "1200mm x 1200mm (Square), 4x Standard Blocks",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
@@ -64,15 +64,15 @@ async function seed() {
   // Seed mini mount products  
   await db.insert(products).values([
     {
-      name: "Compact Mini Mount Kit",
+      name: "Compact Mini Roof Mount (Low Profile)",
       slug: "compact-mini-mount-kit",
-      sku: "MMK-COMPACT",
-      description: "Galvanized to BS ENISO 1461:1999. Quick and easy to install, ideal for restricted roof space. No drilling required with foot print 1200 x 600. Built in trays for additional ballast if required. Polystyrene foam base construction. 60mm tube diameter.",
+      sku: "RMS-MINI",
+      description: "Space-saving rectangular design. Ideal for tight roof spaces, Starlink, and lightweight antennas. Uses 2x standard concrete blocks. Galvanized to BS EN ISO 1461. Quick and easy to install, no drilling required. Built in trays for additional ballast if required. Polystyrene foam base construction. 60mm tube diameter.",
       price: "500.00",
       categoryId: miniMountsCategory.id,
       loadCapacity: "Light Duty - 95kg",
-      material: "Galvanized to BS ENISO 1461:1999",
-      size: "1200 x 600 Footprint",
+      material: "Galvanized to BS EN ISO 1461",
+      size: "Rectangular (Compact), 2x Standard Blocks",
       inStock: true,
       featured: true,
       imageUrl: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
