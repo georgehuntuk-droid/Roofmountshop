@@ -41,13 +41,13 @@ export default function Header() {
 
       {/* Main Header - White background with oversized logo */}
       <div className="container mx-auto px-4 relative">
-        <div className="flex items-center justify-between py-2">
+        <div className="flex items-center justify-between py-2 ">
           {/* Oversized Logo - touches the blue bar */}
-          <Link href="/" className="flex items-center group relative -mt-8 z-10">
+          <Link href="/" className="absolute top-full left">
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="h-[120px] w-auto object-contain drop-shadow-xl"
+              className="-mt-10 h-[160px] w-auto object-contain drop-shadow-xl"
               data-testid="header-logo"
             />
           </Link>
@@ -56,7 +56,7 @@ export default function Header() {
           <nav className="hidden md:flex items-center space-x-12">
             <Link 
               href="/" 
-              className={`relative font-semibold text-lg transition-all duration-300 ${
+              className={`ml-48 relative font-semibold text-lg transition-all duration-300 ${
                 location === "/" 
                   ? "text-navy" 
                   : "text-slate-700 hover:text-navy"
