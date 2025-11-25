@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus, Download, FileText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
@@ -254,6 +254,51 @@ export default function ProductDetail() {
                   </p>
                 </div>
               </div>
+
+              {/* Downloads Section - Assembly Guides */}
+              {(product.slug === "professional-125m-roof-mount-kit" || product.slug === "professional-25m-roof-mount-kit") && (
+                <>
+                  <Separator />
+                  <div>
+                    <h3 className="font-heading text-lg font-semibold mb-4 text-navy flex items-center gap-2">
+                      <Download className="h-5 w-5" />
+                      Downloads
+                    </h3>
+                    <div className="space-y-2">
+                      {product.slug === "professional-125m-roof-mount-kit" && (
+                        <a
+                          href="/manual-125.html"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-navy/30 transition-colors group"
+                          data-testid="download-assembly-guide"
+                        >
+                          <FileText className="h-5 w-5 text-navy group-hover:text-safety-orange transition-colors" />
+                          <div>
+                            <span className="font-medium text-slate-800">Assembly Guide (1.25m)</span>
+                            <span className="text-xs text-slate-500 block">Digital assembly instructions - printable PDF</span>
+                          </div>
+                        </a>
+                      )}
+                      {product.slug === "professional-25m-roof-mount-kit" && (
+                        <a
+                          href="/manual-250.html"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-navy/30 transition-colors group"
+                          data-testid="download-assembly-guide"
+                        >
+                          <FileText className="h-5 w-5 text-navy group-hover:text-safety-orange transition-colors" />
+                          <div>
+                            <span className="font-medium text-slate-800">Assembly Guide (2.5m)</span>
+                            <span className="text-xs text-slate-500 block">Digital assembly instructions - printable PDF</span>
+                          </div>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
 
               <Separator />
 

@@ -1,0 +1,57 @@
+I need to generate two new HTML files to serve as "Digital Assembly Instructions" for my products. These must be standalone pages (no website navigation bar) designed to look like professional, printable A4 industrial datasheets.
+General Styling Requirements (CSS):
+Font: Helvetica or Arial (Clean, sans-serif).
+Layout: Centered container, max-width 800px. White background, black text.
+Header: Two columns. Left: "TRMS | The Roof Mount Shop". Right: "Technical Support: sales@roofmount.co.uk".
+Footer: "© 2024 TRMS Engineering. Manufactured in the United Kingdom."
+Print Friendly: Add @media print CSS to ensure the header/footer look good when printed to PDF.
+File 1: Create manual-125.html
+Title: Assembly Instructions: 1.25m Non-Penetrating Mount
+SKU: TRMS-125-STD
+Image: Embed <img src="diagram-125.png" alt="1.25m Diagram" style="width:100%; max-width:500px; display:block; margin: 20px auto;">
+Parts List Table (Rebranded):
+4x Frame Channel Section (Part: TRMS-001)
+2x Cross Channels (Part: TRMS-004)
+2x Wire Grillage (Part: TRMS-007)
+4x Corner Brackets (Part: TRMS-008)
+1x Base Pole (Part: TRMS-011)
+2x Roof Mate Board (Part: TRMS-RM-003)
+Fixings: 32x M12x40 Bolts, 1x M16x35 Bolt.
+Instructions:
+Site the Roof Mate board in the position required.
+Bolt together the frame channels on top of the board using M12 bolts. Insert wire grillage on lower lip of frame channels before securing the last side. Ensure the adjoining tongue is on the outside of the channel.
+Fit the corner brackets on top of each corner using M12 bolts.
+Bolt the cross channels across the top of the frame channels using M12 bolts. Leave bolts loose initially.
+Position and secure the pole assembly using 4x M12 bolts.
+If lightning finial is not required, fit M16 bolt in threaded hole at top of pole.
+Tighten all bolts firmly.
+BALLAST: Install concrete blocks on top of wire grillage to ensure stability. (Blocks not supplied).
+File 2: Create manual-250.html
+Title: Assembly Instructions: 2.5m Heavy Duty Mount
+SKU: TRMS-250-HD
+Image: Embed <img src="diagram-250.png" alt="2.5m Diagram" style="width:100%; max-width:500px; display:block; margin: 20px auto;">
+Parts List Table (Rebranded):
+4x Frame Channel Section (Part: TRMS-001)
+1x Base Pole (Part: TRMS-002)
+1x Top Pole (Part: TRMS-003)
+2x Cross Channel (Part: TRMS-004)
+4x Stay Angles (Part: TRMS-005)
+4x Corner Brackets (Part: TRMS-006)
+2x Wire Grillage (Part: TRMS-007)
+2x Roof Mate Board (Part: TRMS-RM-003)
+Fixings: 44x M12x40 Bolts, 1x M16x35 Bolt, 4x M16x55 Bolts.
+Instructions:
+Site the Roof Mate board in the position required.
+Bolt together the frame channels on top of the board using M12 bolts. Insert wire grillage on lower lip of frame channels before securing the last side.
+Fit the corner brackets on top of each corner using M12 bolts.
+Bolt the cross channels across the top of the frame channels using M12 bolts. Leave bolts loose.
+Position and secure the base pole assembly using 4x M12 bolts.
+Position and secure the Stay Angles (Bracing struts) using M12 x 55 bolts.
+Position and secure the top pole using M16 x 55 bolts.
+If lightning finial is not required, fit M16 bolt in threaded hole at top of pole.
+Tighten all bolts.
+BALLAST: Install concrete blocks on top of wire grillage to ensure stability. (Blocks not supplied).
+Final Step:
+Update the "Downloads" section on the main Product Page (product.html or similar) to link to these new files:
+Link 1: <a href="manual-125.html" target="_blank">Assembly Guide (1.25m)</a>
+Link 2: <a href="manual-250.html" target="_blank">Assembly Guide (2.5m)</a>
