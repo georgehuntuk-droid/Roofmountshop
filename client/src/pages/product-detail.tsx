@@ -20,6 +20,9 @@ import roofMountsImage from "@assets/b3c2a5dedee54ca3fe5ef3c40db1d431_1758759849
 import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg";
 import miniMountImage from "@assets/d65808fd5fbb8c057970a1be9b129d2c_1758759861632.png";
 
+// Import video for 2.5m mount
+import roofMount25mVideo from "@assets/generated-video-9a2a640d-631d-41d7-a7a6-c3baca09c36f_1764031902151.mp4";
+
 // Map products to their correct images
 const getProductImage = (product: Product): string => {
   switch (product.slug) {
@@ -147,15 +150,29 @@ export default function ProductDetail() {
           />
 
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Product Image */}
+            {/* Product Media - Video for 2.5m mount, Image for others */}
             <div className="space-y-4">
-              <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm p-4">
-                <img
-                  src={getProductImage(product)}
-                  alt={product.name}
-                  className="w-full h-auto object-contain"
-                />
-              </div>
+              {product.slug === "professional-25m-roof-mount-kit" ? (
+                <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm">
+                  <video
+                    src={roofMount25mVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-auto object-contain"
+                    data-testid="product-video"
+                  />
+                </div>
+              ) : (
+                <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm p-4">
+                  <img
+                    src={getProductImage(product)}
+                    alt={product.name}
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              )}
             </div>
 
             {/* Product Info */}
