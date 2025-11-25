@@ -1,6 +1,7 @@
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import FeaturedProducts from "@/components/featured-products";
+import AboutSection from "@/components/about-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import { SEOHead } from "@/components/seo-head";
@@ -22,6 +23,7 @@ export default function Home() {
       <Header />
       <Hero />
       <FeaturedProducts />
+      <AboutSection />
       <ContactSection />
       <Footer />
     </>

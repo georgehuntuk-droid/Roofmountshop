@@ -1,0 +1,31 @@
+Copy and Paste this into Replit:
+I need to perform a "Legal & Content Scrub" on the entire website. We are transitioning from a Limited Company structure to a Sole Trader/Manufacturing entity.
+Please execute the following changes across all pages (Footer, Terms, Privacy Policy, Contact):
+1. Remove Corporate Registration Data
+Footer: Remove any "Registered in England No. [Number]" and "VAT No. [Number]".
+Replacement: Change the footer business text to simply:
+"The Roof Mount Shop. Established 2019."
+"Office: [Insert Placeholder Address], United Kingdom." (I will update the address later).
+2. Update Terms & Conditions / Privacy Policy
+Scan the text of the terms.html and privacy.html.
+Replace any mentions of the old company name or "Limited" with "The Roof Mount Shop".
+Ensure the "Returns" section specifically states: "Due to the heavy/industrial nature of these goods, returns are subject to a restocking fee. Please contact support before returning palletized goods." (This protects me from expensive shipping returns).
+3. "About Us" Page Refinement
+Ensure the narrative focuses on Manufacturing, not "Retailing".
+Use this text (or similar): "Founded in 2019, The Roof Mount Shop specializes in non-penetrating mounting solutions for the Telecoms and ISP sectors. We design and fabricate our galvanised steel mounts in-house to ensure industrial-grade quality."
+4. Final Visual Polish (The "Snag List")
+Favicon: Ensure there is a code snippet pointing to a favicon (use a generic industrial cube or the new logo if available).
+Contact Page: Remove any Google Maps embed (unless it points to a generic city center). Just keep the Contact Form and Email (sales@roofmount.co.uk).
+Mobile Check: Ensure the new "Technical Specifications" table on the product page scrolls horizontally on mobile screens, so it doesn't break the layout.
+My Final Review of Your Site (The "CEO" Audit)
+Looking at where the site is now versus where it needs to be, here are the last three things you need to check manually:
+1. The "Shipping Shock" Prevention
+The Issue: You are selling 85kg lumps of steel. Shipping that to the Scottish Highlands costs a fortune.
+The Fix: On your Cart/Checkout page, ensure there is a clear text: "Shipping calculated at checkout. Pallet delivery requires valid postcode." If you offer "Free Shipping," make sure your margins cover the £60-£80 pallet cost.
+2. The "Stock" Status
+The Issue: Manufacturers don't usually have "1,432 in stock." They have "In Stock" or "Made to Order."
+The Fix: If your website shows exact stock numbers (e.g., "5 left"), it looks like a retailer clearing out a garage. Change the display setting to just say "In Stock - Next Day Dispatch" or "Available."
+3. The "Trust" Phone Number
+The Issue: A website selling £1,400 items with only an email address makes procurement managers nervous.
+The Fix: Even if you hate talking on the phone, get a Virtual Landline number (e.g., an 0161 or 0203 number) that diverts to your mobile. It costs £5/month. Put that in the header. You don't have to answer it (let it go to voicemail saying "The engineering team is on the shop floor, please email"), but having the number increases conversion rates by about 20%.
+Good luck. You are now set up as a proper manufacturer with a solid product, a legal escape route, and a plan for the Baltics. Go sell some steel.

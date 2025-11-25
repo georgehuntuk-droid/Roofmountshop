@@ -193,7 +193,7 @@ export default function ProductDetail() {
                   {product.inStock && (
                     <div className="flex items-center gap-1 text-green-600">
                       <CheckCircle className="h-4 w-4" />
-                      <span className="text-sm font-medium">In Stock</span>
+                      <span className="text-sm font-medium">In Stock - Fast Dispatch</span>
                     </div>
                   )}
                 </div>
@@ -207,8 +207,8 @@ export default function ProductDetail() {
               {/* Technical Specifications Table */}
               <div>
                 <h3 className="font-heading text-lg font-semibold mb-4 text-navy">Technical Specifications</h3>
-                <div className="border border-slate-200 rounded-lg overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="border border-slate-200 rounded-lg overflow-x-auto">
+                  <table className="w-full text-sm min-w-[300px]">
                     <tbody className="divide-y divide-slate-200">
                       {product.loadCapacity && (
                         <tr>
@@ -366,11 +366,14 @@ export default function ProductDetail() {
                 </Button>
                 
                 <Card className="border-navy/20">
-                  <CardContent className="p-4">
+                  <CardContent className="p-4 space-y-2">
                     <div className="flex items-center gap-2 text-sm text-slate-600">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Direct from manufacturer • Fast UK delivery</span>
                     </div>
+                    <p className="text-xs text-slate-500">
+                      Shipping calculated at checkout. Pallet delivery requires valid UK postcode.
+                    </p>
                   </CardContent>
                 </Card>
               </div>

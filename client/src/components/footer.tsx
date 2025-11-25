@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Linkedin, Twitter, Facebook } from "lucide-react";
+import { Linkedin, Twitter, Facebook, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -14,12 +14,17 @@ export default function Footer() {
             </div>
           </div>
           
-          <p className="text-lg text-slate-300 mb-8 leading-relaxed">
+          <p className="text-lg text-slate-300 mb-4 leading-relaxed">
             Engineering & Fabrication. Serving the UK Telecoms Industry since 2019.
             <span className="block mt-2 text-slate-400">
               Non-Penetrating • Membrane Friendly • BS EN ISO 1461 Galvanised
             </span>
           </p>
+          
+          <div className="flex items-center justify-center gap-2 text-slate-400 mb-8">
+            <MapPin className="h-4 w-4" />
+            <span className="text-sm">United Kingdom</span>
+          </div>
           
           <div className="flex justify-center space-x-6 mb-12">
             <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300">
@@ -52,14 +57,14 @@ export default function Footer() {
         <div className="border-t border-slate-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
             <p className="text-slate-400 mb-4 md:mb-0">
-              &copy; TRMS | Manufacturing. Engineering & Fabrication. Serving the UK Telecoms Industry since 2019.
+              &copy; The Roof Mount Shop. Established 2019.
             </p>
-            <div className="text-slate-400 text-sm">
-              <span className="block md:inline">Company no: 13489009</span>
-              <span className="hidden md:inline mx-2">|</span>
-              <span className="block md:inline">VAT no: 388187050</span>
-              <span className="hidden md:inline mx-2">|</span>
-              <span className="block md:inline font-medium text-safety-orange">sales@roofmount.co.uk</span>
+            <div className="text-slate-400 text-sm flex flex-col md:flex-row items-center gap-2 md:gap-4">
+              <Link href="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
+              <span className="hidden md:inline">|</span>
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <span className="hidden md:inline">|</span>
+              <span className="font-medium text-safety-orange">sales@roofmount.co.uk</span>
             </div>
           </div>
         </div>
