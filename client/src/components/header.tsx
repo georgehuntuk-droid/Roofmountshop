@@ -39,10 +39,20 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Header - White area with overlapping logo */}
+      {/* Main Header - White background with oversized logo */}
       <div className="container mx-auto px-4 relative">
-        <div className="flex items-center justify-between py-4">
-          {/* Navigation - Left side */}
+        <div className="flex items-center justify-between py-2">
+          {/* Oversized Logo - touches the blue bar */}
+          <Link href="/" className="flex items-center group relative -mt-8 z-10">
+            <img 
+              src={rmsLogo} 
+              alt="The Roof Mount Shop - RMS" 
+              className="h-[120px] w-auto object-contain drop-shadow-xl"
+              data-testid="header-logo"
+            />
+          </Link>
+
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-12">
             <Link 
               href="/" 
@@ -74,11 +84,11 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Mobile Menu - Left on mobile */}
-          <div className="flex items-center md:hidden">
+          {/* Mobile Menu */}
+          <div className="flex items-center space-x-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="hover:bg-navy/10" data-testid="mobile-menu-button">
+                <Button variant="ghost" size="sm" className="md:hidden hover:bg-navy/10" data-testid="mobile-menu-button">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
@@ -88,7 +98,7 @@ export default function Header() {
                     <img 
                       src={rmsLogo} 
                       alt="The Roof Mount Shop - RMS" 
-                      className="h-28 w-auto object-contain"
+                      className="h-24 w-auto object-contain"
                     />
                   </div>
                   
@@ -104,23 +114,7 @@ export default function Header() {
               </SheetContent>
             </Sheet>
           </div>
-
-          {/* Spacer for logo on right */}
-          <div className="w-[120px] lg:w-[160px]"></div>
         </div>
-
-        {/* Oversized Logo - Right aligned, overlapping bottom of white header */}
-        <Link 
-          href="/" 
-          className="absolute right-4 lg:right-8 top-0 z-20 transform -translate-y-[40%]"
-        >
-          <img 
-            src={rmsLogo} 
-            alt="The Roof Mount Shop - RMS" 
-            className="h-[200px] lg:h-[280px] w-auto object-contain drop-shadow-2xl"
-            data-testid="header-logo"
-          />
-        </Link>
       </div>
     </header>
   );
