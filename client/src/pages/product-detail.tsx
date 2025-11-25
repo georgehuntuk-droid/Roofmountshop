@@ -8,22 +8,20 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus, Download, FileText } from "lucide-react";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus, Download, FileText, ZoomIn, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Product } from "@shared/schema";
 
-// Import your actual roof mount product images
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
 import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg";
 import miniMountImage from "@assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg";
 
-// Import video for 2.5m mount
 import roofMount25mVideo from "@assets/generated-video-9a2a640d-631d-41d7-a7a6-c3baca09c36f_1764031902151.mp4";
 
-// Map products to their correct images
 const getProductImage = (product: Product): string => {
   switch (product.slug) {
     case "professional-125m-roof-mount-kit":
@@ -33,8 +31,13 @@ const getProductImage = (product: Product): string => {
     case "compact-mini-mount-kit":
       return miniMountImage;
     default:
-      return product.imageUrl; // fallback
+      return product.imageUrl;
   }
+};
+
+const getAllProductImages = (product: Product): string[] => {
+  const mainImage = getProductImage(product);
+  return [mainImage];
 };
 
 export default function ProductDetail() {
@@ -42,12 +45,13 @@ export default function ProductDetail() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const { data: product, isLoading, error } = useQuery<Product>({
     queryKey: [`/api/products/${slug}`],
   });
 
-  // SEO optimization for product pages
   useSEO({
     title: product ? `${product.name} - UK Industrial Roof Mounts | RMS Roof Mount Systems` : `Product Details - RMS Roof Mount Systems`,
     description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)} + VAT.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
@@ -75,7 +79,7 @@ export default function ProductDetail() {
       
       if (response.ok) {
         const { url } = await response.json();
-        window.location.href = url; // Redirect to Stripe Checkout
+        window.location.href = url;
       } else {
         throw new Error('Failed to create checkout session');
       }
@@ -122,9 +126,10 @@ export default function ProductDetail() {
     );
   }
 
+  const productImages = getAllProductImages(product);
+
   return (
     <>
-      {/* Add structured data for SEO */}
       <ProductStructuredData 
         product={product} 
         productUrl={`https://roofmount.co.uk/product/${slug}`} 
@@ -140,8 +145,8 @@ export default function ProductDetail() {
       <Header />
       
       <div className="min-h-screen bg-slate-50">
-        <div className="container mx-auto px-4 py-8">
-          {/* Breadcrumb Navigation */}
+        {/* Wider Container - 1400px max or 90vw */}
+        <div className="w-full max-w-[1400px] mx-auto px-4 lg:px-8 py-8">
           <Breadcrumbs
             items={[
               { name: "Products", href: "/products" },
@@ -149,11 +154,13 @@ export default function ProductDetail() {
             ]}
           />
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Product Media - Video for 2.5m mount, Image for others */}
+          {/* Grid with 60/40 split for desktop */}
+          <div className="grid lg:grid-cols-[60fr_40fr] gap-8 lg:gap-12">
+            {/* Product Media Column - 60% width on desktop */}
             <div className="space-y-4">
               {product.slug === "professional-25m-roof-mount-kit" ? (
-                <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm">
+                /* Video for 2.5m mount - Full width */
+                <div className="w-full bg-white rounded-xl overflow-hidden shadow-lg">
                   <video
                     src={roofMount25mVideo}
                     autoPlay
@@ -165,28 +172,94 @@ export default function ProductDetail() {
                   />
                 </div>
               ) : (
-                <div className="max-w-md bg-white rounded-lg overflow-hidden shadow-sm p-4">
-                  <img
-                    src={getProductImage(product)}
-                    alt={product.name}
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
+                /* Image with Lightbox for other products */
+                <>
+                  <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+                    <DialogTrigger asChild>
+                      <div 
+                        className="w-full bg-white rounded-xl overflow-hidden shadow-lg cursor-zoom-in group relative"
+                        data-testid="product-image-container"
+                      >
+                        <img
+                          src={productImages[selectedImageIndex]}
+                          alt={product.name}
+                          className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                          data-testid="product-main-image"
+                        />
+                        {/* Zoom indicator overlay */}
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-3 shadow-lg">
+                            <ZoomIn className="h-6 w-6 text-navy" />
+                          </div>
+                        </div>
+                      </div>
+                    </DialogTrigger>
+                    
+                    {/* Lightbox Modal - Full screen image view */}
+                    <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-none">
+                      <button 
+                        onClick={() => setLightboxOpen(false)}
+                        className="absolute top-4 right-4 z-50 bg-white/10 hover:bg-white/20 rounded-full p-2 transition-colors"
+                        data-testid="lightbox-close"
+                      >
+                        <X className="h-6 w-6 text-white" />
+                      </button>
+                      <div className="flex items-center justify-center w-full h-full p-4">
+                        <img
+                          src={productImages[selectedImageIndex]}
+                          alt={product.name}
+                          className="max-w-full max-h-[90vh] object-contain"
+                          data-testid="lightbox-image"
+                        />
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+
+                  {/* Thumbnail Gallery - 100x100px thumbnails */}
+                  {productImages.length > 1 && (
+                    <div className="flex gap-3 justify-start flex-wrap">
+                      {productImages.map((image, index) => (
+                        <button
+                          key={index}
+                          onClick={() => setSelectedImageIndex(index)}
+                          className={`w-[100px] h-[100px] rounded-lg overflow-hidden border-2 transition-all ${
+                            selectedImageIndex === index 
+                              ? 'border-safety-orange shadow-lg' 
+                              : 'border-slate-200 hover:border-navy/50'
+                          }`}
+                          data-testid={`thumbnail-${index}`}
+                        >
+                          <img
+                            src={image}
+                            alt={`${product.name} view ${index + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Click to enlarge hint */}
+                  <p className="text-sm text-slate-500 text-center">
+                    <ZoomIn className="h-4 w-4 inline mr-1" />
+                    Click image to view full size
+                  </p>
+                </>
               )}
             </div>
 
-            {/* Product Info */}
+            {/* Product Info Column - 40% width on desktop */}
             <div className="space-y-6">
               <div>
                 <Badge className="mb-2 bg-safety-orange text-white hover:bg-safety-orange/90">
                   UK Manufactured
                 </Badge>
-                <h1 className="font-heading text-3xl font-bold text-navy mb-2">
+                <h1 className="font-heading text-3xl lg:text-4xl font-bold text-navy mb-2">
                   {product.name}
                 </h1>
                 <p className="text-sm text-slate-500 mb-4">SKU: {product.sku}</p>
                 <div className="flex items-center gap-4 mb-4">
-                  <span className="text-3xl font-bold text-navy">
+                  <span className="text-3xl lg:text-4xl font-bold text-navy">
                     £{(product.priceGBP / 100).toFixed(2)}
                     <span className="text-sm text-slate-500 ml-2">+ VAT</span>
                   </span>
@@ -197,7 +270,7 @@ export default function ProductDetail() {
                     </div>
                   )}
                 </div>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="text-slate-700 leading-relaxed text-base lg:text-lg">
                   {product.description}
                 </p>
               </div>
@@ -255,7 +328,7 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              {/* Downloads Section - Assembly Guides */}
+              {/* Downloads Section */}
               {(product.slug === "professional-125m-roof-mount-kit" || product.slug === "professional-25m-roof-mount-kit") && (
                 <>
                   <Separator />
@@ -345,9 +418,9 @@ export default function ProductDetail() {
                   </div>
                   
                   {/* Total Price Display */}
-                  <div className="flex justify-between items-center py-2 px-3 bg-slate-50 rounded-lg">
-                    <span className="text-sm text-slate-600">Total:</span>
-                    <span className="text-lg font-bold text-primary">
+                  <div className="flex justify-between items-center py-3 px-4 bg-slate-100 rounded-lg">
+                    <span className="text-sm font-medium text-slate-600">Total:</span>
+                    <span className="text-xl font-bold text-navy">
                       £{((product.priceGBP * quantity) / 100).toFixed(2)}
                       <span className="text-sm text-slate-500 ml-1">+ VAT</span>
                     </span>
@@ -356,12 +429,12 @@ export default function ProductDetail() {
 
                 <Button 
                   size="lg" 
-                  className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold"
+                  className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg py-6"
                   onClick={handleBuyNow}
                   disabled={!product.inStock}
                   data-testid="buy-now-button"
                 >
-                  <ShoppingCart className="mr-2 h-4 w-4" />
+                  <ShoppingCart className="mr-2 h-5 w-5" />
                   Order Direct - {quantity} item{quantity > 1 ? 's' : ''}
                 </Button>
                 
