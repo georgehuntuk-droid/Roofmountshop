@@ -17,15 +17,16 @@ export default function Privacy() {
           <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-8 md:p-12">
             <h1 className="font-heading text-3xl font-bold text-navy mb-8">Privacy Policy</h1>
             
-            <div className="prose prose-slate max-w-none">
+            <div className="prose prose-slate max-w-none" data-testid="privacy-content">
               <p className="text-slate-600 mb-6">
-                Last updated: November 2024
+                Last updated: November 2025
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">1. Who We Are</h2>
               <p className="text-slate-700 mb-4">
-                The Roof Mount Shop is a UK-based manufacturer of industrial roof mounting systems. 
-                We are committed to protecting your privacy and handling your personal data responsibly.
+                The Roof Mount Shop (trading as TRMS Manufacturing) is a UK-based sole trader manufacturing 
+                industrial roof mounting systems. We are committed to protecting your privacy and handling 
+                your personal data responsibly.
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">2. Information We Collect</h2>

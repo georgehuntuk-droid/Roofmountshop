@@ -17,15 +17,16 @@ export default function Terms() {
           <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-8 md:p-12">
             <h1 className="font-heading text-3xl font-bold text-navy mb-8">Terms & Conditions</h1>
             
-            <div className="prose prose-slate max-w-none">
+            <div className="prose prose-slate max-w-none" data-testid="terms-content">
               <p className="text-slate-600 mb-6">
-                Last updated: November 2024
+                Last updated: November 2025
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">1. About Us</h2>
               <p className="text-slate-700 mb-4">
-                The Roof Mount Shop designs and manufactures non-penetrating roof mounting systems for the telecoms, 
-                satellite, and ISP sectors. We operate as a sole trader/manufacturing entity based in the United Kingdom.
+                The Roof Mount Shop (trading as TRMS Manufacturing) designs and manufactures non-penetrating roof 
+                mounting systems for the telecoms, satellite, and ISP sectors. We operate as a sole trader 
+                manufacturing entity based in the United Kingdom.
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">2. Orders & Payment</h2>

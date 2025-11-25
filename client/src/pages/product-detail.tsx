@@ -372,7 +372,8 @@ export default function ProductDetail() {
                       <span>Direct from manufacturer • Fast UK delivery</span>
                     </div>
                     <p className="text-xs text-slate-500">
-                      Shipping calculated at checkout. Pallet delivery requires valid UK postcode.
+                      Shipping calculated at checkout. Pallet delivery requires valid UK postcode. 
+                      Returns subject to restocking fee due to heavy goods nature.
                     </p>
                   </CardContent>
                 </Card>
