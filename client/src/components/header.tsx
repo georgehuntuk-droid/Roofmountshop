@@ -47,7 +47,7 @@ export default function Header() {
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="-mt-10 h-[160px] w-auto object-contain drop-shadow-xl"
+              className="-mt-8 h-[160px] w-auto object-contain drop-shadow-xl"
               data-testid="header-logo"
             />
           </Link>
