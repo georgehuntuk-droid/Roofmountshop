@@ -17,11 +17,15 @@ export default function Header() {
   const [location] = useLocation();
 
   return (
-    <header className="sticky top-0 z-50">
-      {/* Top Bar - Contact info - Normal slim bar */}
-      <div className="bg-navy text-white relative z-10">
+    <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
+      {/* Top Bar with Logo overlapping bottom */}
+      <div className="bg-navy text-white relative">
         <div className="container mx-auto px-4">
-          <div className="flex justify-end items-center py-2 text-sm">
+          <div className="flex justify-between items-center py-3 text-sm">
+            {/* Left side spacer for logo */}
+            <div className="w-[160px] lg:w-[200px]"></div>
+            
+            {/* Contact info - centered/right */}
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
                 <Phone className="h-4 w-4 mr-2 text-safety-orange" />
@@ -31,91 +35,88 @@ export default function Header() {
                 <Mail className="h-4 w-4 mr-2 text-safety-orange" />
                 <a href="mailto:sales@theroofmountshop.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@theroofmountshop.co.uk</a>
               </div>
-              <div className="hidden lg:flex items-center">
-                <span className="text-slate-300">UK Manufacturer • Fast Delivery</span>
-              </div>
+            </div>
+            <div className="hidden md:flex items-center space-x-4">
+              <span className="text-slate-300">UK Manufacturer • Fast Delivery</span>
             </div>
           </div>
         </div>
+        
+        {/* Logo positioned to overlap bottom of navy bar */}
+        <Link href="/" className="absolute left-4 lg:left-8 top-1 z-20">
+          <img 
+            src={rmsLogo} 
+            alt="The Roof Mount Shop - RMS" 
+            className="h-[140px] lg:h-[160px] w-auto object-contain drop-shadow-2xl"
+            data-testid="header-logo"
+          />
+        </Link>
       </div>
 
-      {/* Main Header - White bar with overlapping logo */}
-      <div className="bg-white shadow-lg border-b border-slate-200 relative">
-        <div className="container mx-auto px-4 lg:px-12">
-          <div className="flex items-end justify-between py-3 min-h-[80px] lg:min-h-[100px]">
-            
-            {/* Oversized Logo - Overlaps the navy bar above */}
-            <Link href="/" className="relative z-20 -mt-[140px] sm:-mt-[180px] lg:-mt-[200px] ml-4 lg:ml-8">
-              <img 
-                src={rmsLogo} 
-                alt="The Roof Mount Shop - RMS" 
-                className="h-[180px] sm:h-[240px] lg:h-[280px] w-auto object-contain drop-shadow-2xl"
-                data-testid="header-logo"
-              />
+      {/* Main Header - Navigation area with space for overlapping logo */}
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-end py-6 lg:py-8">
+          {/* Desktop Navigation - Right aligned */}
+          <nav className="hidden md:flex items-center space-x-12">
+            <Link 
+              href="/" 
+              className={`relative font-semibold text-lg transition-all duration-300 ${
+                location === "/" 
+                  ? "text-navy" 
+                  : "text-slate-700 hover:text-navy"
+              }`}
+              data-testid="nav-home"
+            >
+              Home
+              {location === "/" && (
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
+              )}
             </Link>
-            
-            {/* Desktop Navigation - Right side */}
-            <nav className="hidden md:flex items-center space-x-10 pb-2">
-              <Link 
-                href="/" 
-                className={`relative font-semibold text-lg transition-all duration-300 ${
-                  location === "/" 
-                    ? "text-navy" 
-                    : "text-slate-700 hover:text-navy"
-                }`}
-                data-testid="nav-home"
-              >
-                Home
-                {location === "/" && (
-                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-safety-orange"></div>
-                )}
-              </Link>
-              <Link 
-                href="/products" 
-                className={`relative font-semibold text-lg transition-all duration-300 ${
-                  location.startsWith("/products") || location.startsWith("/product/")
-                    ? "text-navy" 
-                    : "text-slate-700 hover:text-navy"
-                }`}
-                data-testid="nav-products"
-              >
-                Products
-                {(location.startsWith("/products") || location.startsWith("/product/")) && (
-                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-safety-orange"></div>
-                )}
-              </Link>
-            </nav>
+            <Link 
+              href="/products" 
+              className={`relative font-semibold text-lg transition-all duration-300 ${
+                location.startsWith("/products") || location.startsWith("/product/")
+                  ? "text-navy" 
+                  : "text-slate-700 hover:text-navy"
+              }`}
+              data-testid="nav-products"
+            >
+              Products
+              {(location.startsWith("/products") || location.startsWith("/product/")) && (
+                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
+              )}
+            </Link>
+          </nav>
 
-            {/* Mobile Menu */}
-            <div className="md:hidden pb-2">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="outline" size="sm" className="hover:bg-navy/10 border-navy" data-testid="mobile-menu-button">
-                    <Menu className="h-6 w-6 text-navy" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent className="w-80">
-                  <div className="mt-8">
-                    <div className="mb-8 flex justify-center">
-                      <img 
-                        src={rmsLogo} 
-                        alt="The Roof Mount Shop - RMS" 
-                        className="h-32 w-auto object-contain"
-                      />
-                    </div>
-                    
-                    <nav className="flex flex-col space-y-6">
-                      <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-home">
-                        Home
-                      </Link>
-                      <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-products">
-                        Products
-                      </Link>
-                    </nav>
+          {/* Mobile Menu */}
+          <div className="flex items-center space-x-4 md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="sm" className="hover:bg-navy/10" data-testid="mobile-menu-button">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="w-80">
+                <div className="mt-8">
+                  <div className="mb-8 flex justify-center">
+                    <img 
+                      src={rmsLogo} 
+                      alt="The Roof Mount Shop - RMS" 
+                      className="h-28 w-auto object-contain"
+                    />
                   </div>
-                </SheetContent>
-              </Sheet>
-            </div>
+                  
+                  <nav className="flex flex-col space-y-6">
+                    <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-home">
+                      Home
+                    </Link>
+                    <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-products">
+                      Products
+                    </Link>
+                  </nav>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
