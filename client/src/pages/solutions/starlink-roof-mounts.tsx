@@ -25,17 +25,17 @@ export default function StarlinkRoofMounts() {
       <Header />
       <div className="min-h-screen bg-slate-50">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-navy via-slate-800 to-navy text-white py-20">
+        <section className="bg-slate-100 border-b border-slate-200 py-20">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <Badge className="mb-4 bg-safety-orange text-white hover:bg-safety-orange/90 text-sm px-4 py-1">
                   High Demand Solution
                 </Badge>
-                <h1 className="font-heading text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+                <h1 className="font-heading text-4xl lg:text-5xl font-bold mb-6 leading-tight text-navy">
                   Starlink Roof Mounts
                 </h1>
-                <p className="text-xl text-slate-300 mb-8 leading-relaxed">
+                <p className="text-xl text-slate-600 mb-8 leading-relaxed">
                   Non-penetrating, ballasted roof mounts designed for Starlink satellite dishes. 
                   Install on flat roofs without drilling a single hole. Protect your roof membrane 
                   and maintain your building warranty.
@@ -48,7 +48,7 @@ export default function StarlinkRoofMounts() {
                     </Button>
                   </Link>
                   <Link href="/products">
-                    <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 font-semibold text-lg px-8 py-6">
+                    <Button size="lg" variant="outline" className="border-navy text-navy hover:bg-navy/10 font-semibold text-lg px-8 py-6">
                       All Products
                     </Button>
                   </Link>

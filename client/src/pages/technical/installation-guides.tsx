@@ -26,16 +26,16 @@ export default function InstallationGuides() {
       <Header />
       <div className="min-h-screen bg-slate-50">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-navy via-slate-800 to-navy text-white py-16">
+        <section className="bg-slate-100 border-b border-slate-200 py-16">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <div className="max-w-3xl">
               <Badge className="mb-4 bg-safety-orange text-white hover:bg-safety-orange/90 text-sm px-4 py-1">
                 Technical Documentation
               </Badge>
-              <h1 className="font-heading text-4xl lg:text-5xl font-bold mb-6">
+              <h1 className="font-heading text-4xl lg:text-5xl font-bold mb-6 text-navy">
                 Installation Guides
               </h1>
-              <p className="text-xl text-slate-300 leading-relaxed">
+              <p className="text-xl text-slate-600 leading-relaxed">
                 Step-by-step assembly instructions and safety guidance for all RMS non-penetrating 
                 roof mounts. Download, print, and take to site.
               </p>
