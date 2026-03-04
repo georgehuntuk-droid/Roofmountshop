@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
-import { ArrowLeft, CheckCircle, Download, FileText, ZoomIn, X, Wrench } from "lucide-react";
+import { ArrowLeft, CheckCircle, Download, FileText, ZoomIn, X } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -358,51 +358,6 @@ export default function ProductDetail() {
                   </div>
                 </>
               )}
-
-              {/* Compatible Hardware Section */}
-              <Separator />
-              <div>
-                <h3 className="font-heading text-lg font-semibold mb-4 text-navy flex items-center gap-2">
-                  <Wrench className="h-5 w-5" />
-                  Compatible Hardware
-                </h3>
-                <div className="border border-slate-200 rounded-lg overflow-x-auto">
-                  <table className="w-full text-sm min-w-[400px]">
-                    <thead>
-                      <tr className="border-b border-slate-200">
-                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Part No.</th>
-                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Description</th>
-                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Specification</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      <tr>
-                        <td className="px-4 py-3 text-slate-900 font-medium">20UB005</td>
-                        <td className="px-4 py-3 text-slate-900">U-Bolt Kit (48.3mm)</td>
-                        <td className="px-4 py-3 text-slate-600">Kit with 4 nuts & 2 sets washers</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-3 text-slate-900 font-medium">20UB006</td>
-                        <td className="px-4 py-3 text-slate-900">U-Bolt Kit (60.3mm)</td>
-                        <td className="px-4 py-3 text-slate-600">Kit with 4 nuts & 2 sets washers</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-3 text-slate-900 font-medium">COP-S355</td>
-                        <td className="px-4 py-3 text-slate-900">Crossover Plate (Profile Plate)</td>
-                        <td className="px-4 py-3 text-slate-600">S355 steel, 6mm/8mm thickness</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-3 text-slate-900 font-medium">TUBE-48</td>
-                        <td className="px-4 py-3 text-slate-900">Galvanised Antenna Tube</td>
-                        <td className="px-4 py-3 text-slate-600">48.3mm OD x 3.2mm wall</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p className="mt-3 text-xs text-slate-500">
-                  All hardware manufactured from S355 structural grade steel. Include in your quote request.
-                </p>
-              </div>
 
               <Separator />
 
