@@ -16,6 +16,7 @@ import NotFound from "@/pages/not-found";
 import StarlinkRoofMounts from "@/pages/solutions/starlink-roof-mounts";
 import Telecom5gSmallCell from "@/pages/solutions/telecom-5g-small-cell";
 import BallastedTripodMounts from "@/pages/solutions/ballasted-tripod-mounts";
+import DefenceTactical from "@/pages/solutions/defence-tactical";
 
 import WindLoadingCharts from "@/pages/technical/wind-loading-charts";
 import InstallationGuides from "@/pages/technical/installation-guides";
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/solutions/starlink-roof-mounts" component={StarlinkRoofMounts} />
       <Route path="/solutions/telecom-5g-small-cell" component={Telecom5gSmallCell} />
       <Route path="/solutions/ballasted-tripod-mounts" component={BallastedTripodMounts} />
+      <Route path="/solutions/defence-tactical" component={DefenceTactical} />
 
       <Route path="/technical/wind-loading-charts" component={WindLoadingCharts} />
       <Route path="/technical/installation-guides" component={InstallationGuides} />

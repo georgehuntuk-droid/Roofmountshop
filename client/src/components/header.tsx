@@ -9,7 +9,8 @@ import {
   Radio,
   Triangle,
   Wind,
-  BookOpen
+  BookOpen,
+  Shield
 } from "lucide-react";
 import {
   Sheet,
@@ -131,6 +132,16 @@ export default function Header() {
                       <span className="text-xs text-slate-500">Classic rigger solution</span>
                     </div>
                   </Link>
+                  <Link 
+                    href="/solutions/defence-tactical"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <Shield className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Defence & Tactical</span>
+                      <span className="text-xs text-slate-500">Tactical comms & surveillance</span>
+                    </div>
+                  </Link>
                   </div>
                 </div>
               )}
@@ -221,6 +232,10 @@ export default function Header() {
                     <Link href="/solutions/ballasted-tripod-mounts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <Triangle className="h-4 w-4 text-safety-orange" />
                       Ballasted Tripod Mounts
+                    </Link>
+                    <Link href="/solutions/defence-tactical" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <Shield className="h-4 w-4 text-safety-orange" />
+                      Defence & Tactical
                     </Link>
 
                     <div className="pt-3 pb-1">
