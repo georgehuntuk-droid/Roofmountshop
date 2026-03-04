@@ -1,8 +1,15 @@
 import { Link, useLocation } from "wouter";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { 
   Menu, 
-  Mail
+  Mail,
+  ChevronDown,
+  Satellite,
+  Radio,
+  Triangle,
+  Wind,
+  BookOpen
 } from "lucide-react";
 import {
   Sheet,
@@ -14,6 +21,12 @@ import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_176403972
 
 export default function Header() {
   const [location] = useLocation();
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [technicalOpen, setTechnicalOpen] = useState(false);
+
+  const isSolutionsActive = location.startsWith("/solutions");
+  const isTechnicalActive = location.startsWith("/technical");
+  const isProductsActive = location.startsWith("/products") || location.startsWith("/product/");
 
   return (
     <header className="bg-white shadow-lg border-b border-slate-200 sticky top-0 z-50">
@@ -34,60 +47,145 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Header - White background with oversized logo */}
+      {/* Main Header */}
       <div className="container mx-auto px-4 relative">
-        <div className="flex items-center justify-between py-2 ">
-          {/* Oversized Logo - touches the blue bar */}
-          <Link href="/" className="absolute top-full left">
+        <div className="flex items-center justify-between py-2">
+          {/* Oversized Logo */}
+          <Link href="/" className="flex items-center group relative -mt-8 z-10">
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="-mt-8 h-[160px] w-auto object-contain drop-shadow-xl"
+              className="h-[120px] w-auto object-contain drop-shadow-xl"
               data-testid="header-logo"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-12">
+          <nav className="hidden lg:flex items-center space-x-8">
             <Link 
               href="/" 
-              className={`ml-48 relative font-semibold text-lg transition-all duration-300 ${
-                location === "/" 
-                  ? "text-navy" 
-                  : "text-slate-700 hover:text-navy"
+              className={`relative font-semibold text-base transition-all duration-300 ${
+                location === "/" ? "text-navy" : "text-slate-700 hover:text-navy"
               }`}
-              data-testid="nav-home"
             >
               Home
-              {location === "/" && (
-                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
-              )}
+              {location === "/" && <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>}
             </Link>
+
             <Link 
               href="/products" 
-              className={`relative font-semibold text-lg transition-all duration-300 ${
-                location.startsWith("/products") || location.startsWith("/product/")
-                  ? "text-navy" 
-                  : "text-slate-700 hover:text-navy"
+              className={`relative font-semibold text-base transition-all duration-300 ${
+                isProductsActive ? "text-navy" : "text-slate-700 hover:text-navy"
               }`}
-              data-testid="nav-products"
             >
               Products
-              {(location.startsWith("/products") || location.startsWith("/product/")) && (
-                <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>
-              )}
+              {isProductsActive && <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>}
             </Link>
+
+            {/* Solutions Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setSolutionsOpen(true)}
+              onMouseLeave={() => setSolutionsOpen(false)}
+            >
+              <button 
+                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 ${
+                  isSolutionsActive ? "text-navy" : "text-slate-700 hover:text-navy"
+                }`}
+              >
+                Solutions
+                <ChevronDown className={`h-4 w-4 transition-transform ${solutionsOpen ? 'rotate-180' : ''}`} />
+                {isSolutionsActive && <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>}
+              </button>
+
+              {solutionsOpen && (
+                <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                  <Link 
+                    href="/solutions/starlink-roof-mounts"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <Satellite className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Starlink Roof Mounts</span>
+                      <span className="text-xs text-slate-500">Satellite dish mounting solutions</span>
+                    </div>
+                  </Link>
+                  <Link 
+                    href="/solutions/telecom-5g-small-cell"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <Radio className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Telecom & 5G Small Cell</span>
+                      <span className="text-xs text-slate-500">MNO and ISP deployments</span>
+                    </div>
+                  </Link>
+                  <Link 
+                    href="/solutions/ballasted-tripod-mounts"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <Triangle className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Ballasted Tripod Mounts</span>
+                      <span className="text-xs text-slate-500">Classic rigger solution</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Technical Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setTechnicalOpen(true)}
+              onMouseLeave={() => setTechnicalOpen(false)}
+            >
+              <button 
+                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 ${
+                  isTechnicalActive ? "text-navy" : "text-slate-700 hover:text-navy"
+                }`}
+              >
+                Technical
+                <ChevronDown className={`h-4 w-4 transition-transform ${technicalOpen ? 'rotate-180' : ''}`} />
+                {isTechnicalActive && <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-safety-orange"></div>}
+              </button>
+
+              {technicalOpen && (
+                <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                  <Link 
+                    href="/technical/wind-loading-charts"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <Wind className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Wind Loading Charts</span>
+                      <span className="text-xs text-slate-500">Ballast calculation guidance</span>
+                    </div>
+                  </Link>
+                  <Link 
+                    href="/technical/installation-guides"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                  >
+                    <BookOpen className="h-5 w-5 text-safety-orange" />
+                    <div>
+                      <span className="font-semibold text-sm text-slate-800 block">Installation Guides</span>
+                      <span className="text-xs text-slate-500">Assembly instructions & safety</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Mobile Menu */}
           <div className="flex items-center space-x-4">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="md:hidden hover:bg-navy/10" data-testid="mobile-menu-button">
+                <Button variant="ghost" size="sm" className="lg:hidden hover:bg-navy/10" data-testid="mobile-menu-button">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent className="w-80">
+              <SheetContent className="w-80 overflow-y-auto">
                 <div className="mt-8">
                   <div className="mb-8 flex justify-center">
                     <img 
@@ -97,12 +195,40 @@ export default function Header() {
                     />
                   </div>
                   
-                  <nav className="flex flex-col space-y-6">
-                    <Link href="/" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-home">
+                  <nav className="flex flex-col space-y-2">
+                    <Link href="/" className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
                       Home
                     </Link>
-                    <Link href="/products" className="text-xl font-semibold text-slate-900 hover:text-navy transition-colors" data-testid="mobile-nav-products">
+                    <Link href="/products" className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
                       Products
+                    </Link>
+
+                    <div className="pt-3 pb-1">
+                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Solutions</span>
+                    </div>
+                    <Link href="/solutions/starlink-roof-mounts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <Satellite className="h-4 w-4 text-safety-orange" />
+                      Starlink Roof Mounts
+                    </Link>
+                    <Link href="/solutions/telecom-5g-small-cell" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <Radio className="h-4 w-4 text-safety-orange" />
+                      Telecom & 5G Small Cell
+                    </Link>
+                    <Link href="/solutions/ballasted-tripod-mounts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <Triangle className="h-4 w-4 text-safety-orange" />
+                      Ballasted Tripod Mounts
+                    </Link>
+
+                    <div className="pt-3 pb-1">
+                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Technical</span>
+                    </div>
+                    <Link href="/technical/wind-loading-charts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <Wind className="h-4 w-4 text-safety-orange" />
+                      Wind Loading Charts
+                    </Link>
+                    <Link href="/technical/installation-guides" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                      <BookOpen className="h-4 w-4 text-safety-orange" />
+                      Installation Guides
                     </Link>
                   </nav>
                 </div>

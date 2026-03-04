@@ -4,7 +4,6 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-// === CLEAN MINIMAL PAGES - NO COMPLEXITY ===
 import Home from "@/pages/home";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
@@ -12,6 +11,13 @@ import OrderSuccess from "@/pages/order-success";
 import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
 import NotFound from "@/pages/not-found";
+
+import StarlinkRoofMounts from "@/pages/solutions/starlink-roof-mounts";
+import Telecom5gSmallCell from "@/pages/solutions/telecom-5g-small-cell";
+import BallastedTripodMounts from "@/pages/solutions/ballasted-tripod-mounts";
+
+import WindLoadingCharts from "@/pages/technical/wind-loading-charts";
+import InstallationGuides from "@/pages/technical/installation-guides";
 
 function Router() {
   return (
@@ -22,6 +28,14 @@ function Router() {
       <Route path="/order-success" component={OrderSuccess} />
       <Route path="/terms" component={Terms} />
       <Route path="/privacy" component={Privacy} />
+
+      <Route path="/solutions/starlink-roof-mounts" component={StarlinkRoofMounts} />
+      <Route path="/solutions/telecom-5g-small-cell" component={Telecom5gSmallCell} />
+      <Route path="/solutions/ballasted-tripod-mounts" component={BallastedTripodMounts} />
+
+      <Route path="/technical/wind-loading-charts" component={WindLoadingCharts} />
+      <Route path="/technical/installation-guides" component={InstallationGuides} />
+
       <Route component={NotFound} />
     </Switch>
   );

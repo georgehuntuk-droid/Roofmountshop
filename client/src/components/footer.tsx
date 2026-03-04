@@ -42,18 +42,30 @@ export default function Footer() {
             </Link>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 mb-12 text-center">
+          <div className="grid md:grid-cols-3 gap-8 mb-12 text-left">
             <div>
-              <h4 className="text-white font-semibold mb-2">UK Manufactured</h4>
-              <p className="text-slate-400 text-sm">Hot-dip galvanised steel construction</p>
+              <h4 className="text-white font-semibold mb-3">Solutions</h4>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/solutions/starlink-roof-mounts" className="text-slate-400 hover:text-white transition-colors">Starlink Roof Mounts</Link></li>
+                <li><Link href="/solutions/telecom-5g-small-cell" className="text-slate-400 hover:text-white transition-colors">Telecom & 5G Small Cell</Link></li>
+                <li><Link href="/solutions/ballasted-tripod-mounts" className="text-slate-400 hover:text-white transition-colors">Ballasted Tripod Mounts</Link></li>
+              </ul>
             </div>
             <div>
-              <h4 className="text-white font-semibold mb-2">Technical Support</h4>
-              <p className="text-slate-400 text-sm">Speak directly to our engineering team</p>
+              <h4 className="text-white font-semibold mb-3">Technical</h4>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/technical/wind-loading-charts" className="text-slate-400 hover:text-white transition-colors">Wind Loading Charts</Link></li>
+                <li><Link href="/technical/installation-guides" className="text-slate-400 hover:text-white transition-colors">Installation Guides</Link></li>
+                <li><Link href="/products" className="text-slate-400 hover:text-white transition-colors">All Products</Link></li>
+              </ul>
             </div>
             <div>
-              <h4 className="text-white font-semibold mb-2">Fast Delivery</h4>
-              <p className="text-slate-400 text-sm">Rapid dispatch across the UK</p>
+              <h4 className="text-white font-semibold mb-3">Company</h4>
+              <ul className="space-y-2 text-sm">
+                <li><span className="text-slate-400">UK Manufactured</span></li>
+                <li><span className="text-slate-400">Hot-dip Galvanised Steel</span></li>
+                <li><span className="text-slate-400">Fast UK Delivery</span></li>
+              </ul>
             </div>
           </div>
         </div>
