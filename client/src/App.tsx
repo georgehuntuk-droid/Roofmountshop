@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
 import OrderSuccess from "@/pages/order-success";
+import Pay from "@/pages/pay";
 import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
 import NotFound from "@/pages/not-found";
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
       <Route path="/order-success" component={OrderSuccess} />
+      <Route path="/pay" component={Pay} />
       <Route path="/terms" component={Terms} />
       <Route path="/privacy" component={Privacy} />
 

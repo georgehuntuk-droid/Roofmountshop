@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ShieldCheck, Factory, Truck } from "lucide-react";
+import { ShieldCheck, Shield, Truck } from "lucide-react";
+import QuoteRequestForm from "@/components/quote-request-form";
 import heroImage from "@assets/image_1749130157937.png";
 
 export default function Hero() {
@@ -24,13 +25,13 @@ export default function Hero() {
           </div>
           
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
-            Industrial Non-Penetrating
-            <span className="text-safety-orange block">Roof Mounting Systems</span>
+            Precision Engineered Roof Solutions
+            <span className="text-safety-orange block">for UK Telecom & Aviation</span>
           </h1>
           
           <p className="text-xl lg:text-2xl mb-8 text-slate-200 leading-relaxed max-w-3xl font-body">
-            Direct from the Manufacturer. Galvanised to BS EN ISO 1461. 
-            <span className="text-slate-300 block mt-2">Designed for Telecoms, Satellite, and heavy-duty Antenna applications.</span>
+            Aviation-grade mounting systems with full material traceability. S355 structural grade steel, galvanised to BS EN ISO 1461.
+            <span className="text-slate-300 block mt-2">Trusted by telecoms riggers and installation contractors across the UK.</span>
           </p>
           
           {/* Key Benefits */}
@@ -43,10 +44,10 @@ export default function Hero() {
               </div>
             </div>
             <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
-              <Factory className="h-8 w-8 text-safety-orange flex-shrink-0" />
+              <Shield className="h-8 w-8 text-safety-orange flex-shrink-0" />
               <div>
-                <span className="font-semibold block text-white">UK Made</span>
-                <span className="text-sm text-slate-300">UK Manufactured</span>
+                <span className="font-semibold block text-white">Material Traceability</span>
+                <span className="text-sm text-slate-300">S355 Structural Steel</span>
               </div>
             </div>
             <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
@@ -64,17 +65,10 @@ export default function Hero() {
               size="lg"
               className="bg-safety-orange hover:bg-safety-orange/90 text-white px-8 py-4 text-lg font-semibold"
             >
-              <Link href="/products">View Products</Link>
+              <Link href="/products">View Solutions</Link>
             </Button>
             
-            <Button 
-              asChild 
-              variant="outline" 
-              size="lg"
-              className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-navy px-8 py-4 text-lg font-semibold transition-all duration-300"
-            >
-              <Link href="#contact">Trade Enquiries</Link>
-            </Button>
+            <QuoteRequestForm trigger={<Button variant="outline" size="lg" className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-navy px-8 py-4 text-lg font-semibold transition-all duration-300">Request Technical Quote</Button>} />
           </div>
         </div>
       </div>

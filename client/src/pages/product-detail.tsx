@@ -7,13 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
-import { ArrowLeft, ShoppingCart, CheckCircle, Minus, Plus, Download, FileText, ZoomIn, X } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { ArrowLeft, CheckCircle, Download, FileText, ZoomIn, X, Wrench } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import QuoteRequestForm from "@/components/quote-request-form";
 import type { Product } from "@shared/schema";
 
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
@@ -43,8 +42,6 @@ const getAllProductImages = (product: Product): string[] => {
 export default function ProductDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
-  const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -61,36 +58,6 @@ export default function ProductDetail() {
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
-
-  const handleBuyNow = async () => {
-    if (!product) return;
-    
-    try {
-      const response = await fetch('/api/checkout/session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          productId: product.id,
-          quantity: quantity
-        }),
-      });
-      
-      if (response.ok) {
-        const { url } = await response.json();
-        window.location.href = url;
-      } else {
-        throw new Error('Failed to create checkout session');
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to start checkout. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
 
   if (isLoading) {
     return (
@@ -277,6 +244,26 @@ export default function ProductDetail() {
 
               <Separator />
 
+              {/* What's in the Box Section */}
+              {product.whatsInTheBox && product.whatsInTheBox.length > 0 && (
+                <>
+                  <Card>
+                    <CardContent className="p-5">
+                      <h3 className="font-heading text-lg font-semibold mb-3 text-navy">What's in the Box</h3>
+                      <ul className="space-y-2">
+                        {product.whatsInTheBox.map((item, index) => (
+                          <li key={index} className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                            <span className="text-slate-700 text-sm">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Separator />
+                </>
+              )}
+
               {/* Technical Specifications Table */}
               <div>
                 <h3 className="font-heading text-lg font-semibold mb-4 text-navy">Technical Specifications</h3>
@@ -314,6 +301,10 @@ export default function ProductDetail() {
                       <tr>
                         <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Origin</td>
                         <td className="px-4 py-3 text-slate-900">UK Manufactured</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700">Traceability</td>
+                        <td className="px-4 py-3 text-slate-900">Full Material Traceability — S355 Structural Grade Steel</td>
                       </tr>
                     </tbody>
                   </table>
@@ -373,79 +364,76 @@ export default function ProductDetail() {
                 </>
               )}
 
+              {/* Compatible Hardware Section */}
+              <Separator />
+              <div>
+                <h3 className="font-heading text-lg font-semibold mb-4 text-navy flex items-center gap-2">
+                  <Wrench className="h-5 w-5" />
+                  Compatible Hardware
+                </h3>
+                <div className="border border-slate-200 rounded-lg overflow-x-auto">
+                  <table className="w-full text-sm min-w-[400px]">
+                    <thead>
+                      <tr className="border-b border-slate-200">
+                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Part No.</th>
+                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Description</th>
+                        <th className="px-4 py-3 bg-slate-50 text-left font-medium text-slate-700">Specification</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      <tr>
+                        <td className="px-4 py-3 text-slate-900 font-medium">20UB005</td>
+                        <td className="px-4 py-3 text-slate-900">U-Bolt Kit (48.3mm)</td>
+                        <td className="px-4 py-3 text-slate-600">Kit with 4 nuts & 2 sets washers</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 text-slate-900 font-medium">20UB006</td>
+                        <td className="px-4 py-3 text-slate-900">U-Bolt Kit (60.3mm)</td>
+                        <td className="px-4 py-3 text-slate-600">Kit with 4 nuts & 2 sets washers</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 text-slate-900 font-medium">COP-S355</td>
+                        <td className="px-4 py-3 text-slate-900">Crossover Plate (Profile Plate)</td>
+                        <td className="px-4 py-3 text-slate-600">S355 steel, 6mm/8mm thickness</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 text-slate-900 font-medium">TUBE-48</td>
+                        <td className="px-4 py-3 text-slate-900">Galvanised Antenna Tube</td>
+                        <td className="px-4 py-3 text-slate-600">48.3mm OD x 3.2mm wall</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-xs text-slate-500">
+                  All hardware manufactured from S355 structural grade steel. Include in your quote request.
+                </p>
+              </div>
+
               <Separator />
 
-              {/* Quantity and Add to Cart */}
+              {/* Request Technical Quote */}
               <div className="space-y-4">
-                <div className="space-y-3">
-                  <label className="text-sm font-medium text-slate-700">Quantity</label>
-                  <div className="flex items-center gap-3">
+                <QuoteRequestForm
+                  trigger={
                     <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      disabled={quantity <= 1}
-                      data-testid="quantity-decrease"
+                      size="lg"
+                      className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg py-6"
                     >
-                      <Minus className="h-4 w-4" />
+                      <FileText className="mr-2 h-5 w-5" />
+                      Request Technical Quote
                     </Button>
-                    <span className="w-12 text-center font-medium text-lg" data-testid="quantity-display">
-                      {quantity}
-                    </span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setQuantity(Math.min(10, quantity + 1))}
-                      disabled={quantity >= 10}
-                      data-testid="quantity-increase"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </Button>
-                    <div className="ml-auto">
-                      <Select value={quantity.toString()} onValueChange={(value) => setQuantity(parseInt(value))}>
-                        <SelectTrigger className="w-20" data-testid="quantity-select">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                            <SelectItem key={num} value={num.toString()}>
-                              {num}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  
-                  {/* Total Price Display */}
-                  <div className="flex justify-between items-center py-3 px-4 bg-slate-100 rounded-lg">
-                    <span className="text-sm font-medium text-slate-600">Total:</span>
-                    <span className="text-xl font-bold text-navy">
-                      £{((product.priceGBP * quantity) / 100).toFixed(2)}
-                    </span>
-                  </div>
-                </div>
-
-                <Button 
-                  size="lg" 
-                  className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg py-6"
-                  onClick={handleBuyNow}
-                  disabled={!product.inStock}
-                  data-testid="buy-now-button"
-                >
-                  <ShoppingCart className="mr-2 h-5 w-5" />
-                  Order Direct - {quantity} item{quantity > 1 ? 's' : ''}
-                </Button>
+                  }
+                  defaultProduct={product.sku + " - " + product.name}
+                />
                 
                 <Card className="border-navy/20">
                   <CardContent className="p-4 space-y-2">
                     <div className="flex items-center gap-2 text-sm text-slate-600">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Direct from manufacturer • Fast UK delivery</span>
+                      <span>Quote includes freight calculation & technical validation</span>
                     </div>
                     <p className="text-xs text-slate-500">
-                      Shipping calculated at checkout. Pallet delivery requires valid UK postcode. 
-                      Returns subject to restocking fee due to heavy goods nature.
+                      Pallet delivery across mainland UK. Our team will confirm lead times and shipping costs in your quotation.
                     </p>
                   </CardContent>
                 </Card>

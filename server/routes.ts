@@ -2,12 +2,9 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { checkoutRequestSchema } from "@shared/schema";
+import { insertQuoteRequestSchema, invoicePaymentRequestSchema } from "@shared/schema";
 import Stripe from "stripe";
 
-// === CLEAN MINIMAL ROUTES - NO COMPLEXITY ===
-
-// Lazy Stripe initialization
 function getStripe(): Stripe {
   if (!process.env.STRIPE_SECRET_KEY) {
     throw new Error('Missing STRIPE_SECRET_KEY');
@@ -17,7 +14,6 @@ function getStripe(): Stripe {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // === HEALTH CHECK ===
   app.get("/api/health", async (req, res) => {
     try {
       const products = await storage.getProducts();
@@ -25,7 +21,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: "healthy", 
         timestamp: new Date().toISOString(),
         productsCount: products.length,
-        products: products.map(p => ({ id: p.id, name: p.name, slug: p.slug })),
         hasStripeSecret: !!process.env.STRIPE_SECRET_KEY,
         hasWebhookSecret: !!process.env.STRIPE_WEBHOOK_SECRET,
       });
@@ -38,15 +33,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // === PRODUCTS ===
   app.get("/api/products", async (req, res) => {
     try {
-      const products = await storage.getProducts();
-      console.log(`[API] /api/products - Found ${products.length} products`);
+      const category = req.query.category as string | undefined;
+      let products;
+      if (category === "kit" || category === "spare") {
+        products = await storage.getProductsByCategory(category);
+      } else {
+        products = await storage.getProductsByCategory("kit");
+      }
+      console.log(`[API] /api/products - Found ${products.length} products (category: ${category || 'kit'})`);
       res.json(products);
     } catch (error) {
       console.error('[API] Error fetching products:', error);
       res.status(500).json({ message: "Failed to fetch products" });
+    }
+  });
+
+  app.get("/api/products/spares", async (req, res) => {
+    try {
+      const spares = await storage.getProductsByCategory("spare");
+      res.json(spares);
+    } catch (error) {
+      console.error('[API] Error fetching spares:', error);
+      res.status(500).json({ message: "Failed to fetch spares" });
     }
   });
 
@@ -63,82 +73,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // === STRIPE CHECKOUT ===
-  app.post("/api/checkout/session", async (req, res) => {
+  app.post("/api/quote-request", async (req, res) => {
     try {
-      console.log('[API] Creating Stripe Checkout Session:', {
-        hasStripeKey: !!process.env.STRIPE_SECRET_KEY,
-        origin: req.headers.origin,
-        host: req.headers.host
-      });
-      
-      // Validate request
-      const { productId, quantity } = checkoutRequestSchema.parse(req.body);
-      
-      // Get product
-      const product = await storage.getProductById(productId);
-      if (!product || !product.inStock) {
-        return res.status(404).json({ message: "Product not found" });
+      const validated = insertQuoteRequestSchema.parse(req.body);
+      const quote = await storage.createQuoteRequest(validated);
+      res.json({ success: true, message: "Quote request submitted successfully", quoteId: quote.id });
+    } catch (error) {
+      console.error('[API] Error creating quote request:', error);
+      if (error instanceof Error && error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid form data", error: (error as any).errors });
       }
+      res.status(500).json({ message: "Failed to submit quote request" });
+    }
+  });
+
+  app.post("/api/invoice-payment", async (req, res) => {
+    try {
+      const { invoiceReference, amountGBP, email } = invoicePaymentRequestSchema.parse(req.body);
       
-      // Calculate pricing (price is already in pence)
-      const unitAmountPence = product.priceGBP;
-      
-      console.log(`[API] Creating session - ${product.name} x${quantity} = £${(unitAmountPence * quantity / 100).toFixed(2)}`);
-      
-      // Create Stripe session
       const stripe = getStripe();
-      
-      // Prepare product data - only include images if we have a valid absolute URL
-      const productData: any = {
-        name: product.name,
-        description: product.description,
-      };
-      
-      // Only add images if the URL is absolute (starts with http:// or https://)
-      if (product.imageUrl && (product.imageUrl.startsWith('http://') || product.imageUrl.startsWith('https://'))) {
-        productData.images = [product.imageUrl];
-      }
-      
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
         line_items: [{
           price_data: {
             currency: 'gbp',
-            product_data: productData,
-            unit_amount: unitAmountPence, // Already in pence
+            product_data: {
+              name: `Invoice Payment — ${invoiceReference}`,
+              description: `Payment for invoice ${invoiceReference}`,
+            },
+            unit_amount: amountGBP,
           },
-          quantity: quantity,
+          quantity: 1,
         }],
         mode: 'payment',
-        shipping_address_collection: {
-          allowed_countries: ['GB'], // UK only for now
-        },
+        customer_email: email,
         success_url: `${req.headers.origin || `https://${req.headers.host}`}/order-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin || `https://${req.headers.host}`}/`,
+        cancel_url: `${req.headers.origin || `https://${req.headers.host}`}/pay`,
         metadata: {
-          productId: productId.toString(),
-          quantity: quantity.toString(),
-          productName: product.name,
-          productSku: product.sku,
+          invoiceReference,
+          type: 'invoice_payment',
         },
       });
       
-      res.json({
-        url: session.url,
-        sessionId: session.id
-      });
-      
+      res.json({ url: session.url, sessionId: session.id });
     } catch (error) {
-      console.error('[API] Error creating checkout session:', error);
+      console.error('[API] Error creating invoice payment session:', error);
       res.status(500).json({ 
-        message: "Failed to create checkout session",
+        message: "Failed to create payment session",
         details: error instanceof Error ? error.message : 'Unknown error'
       });
     }
   });
 
-  // === STRIPE WEBHOOK ===
   app.post("/api/stripe/webhook", express.raw({type: 'application/json'}), async (req, res) => {
     const sig = req.headers['stripe-signature'] as string;
     
@@ -157,14 +143,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         console.log('[Webhook] Processing completed session:', session.id);
         
-        // Create order record
         const orderData = {
           stripeSessionId: session.id,
           items: [{
-            productId: parseInt(session.metadata?.productId || '0'),
-            productName: session.metadata?.productName || 'Unknown Product',
-            quantity: parseInt(session.metadata?.quantity || '1'),
-            unitPriceGBP: Math.round((session.amount_total || 0) / parseInt(session.metadata?.quantity || '1')),
+            productId: 0,
+            productName: session.metadata?.invoiceReference ? `Invoice Payment — ${session.metadata.invoiceReference}` : 'Payment',
+            quantity: 1,
+            unitPriceGBP: session.amount_total || 0,
           }],
           totalGBP: session.amount_total || 0,
           customerEmail: session.customer_details?.email || '',
@@ -172,22 +157,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         };
         
         const order = await storage.createOrder(orderData);
-        console.log('[Webhook] Order created:', order.id);
         
-        // Log customer and shipping details for your reference
-        console.log('=== NEW ORDER RECEIVED ===');
+        console.log('=== PAYMENT RECEIVED ===');
         console.log('Order ID:', order.id);
-        console.log('Customer Name:', session.customer_details?.name || 'Name not provided');
-        console.log('Customer Email:', session.customer_details?.email || 'Email not provided');
-        console.log('Customer Phone:', session.customer_details?.phone || 'Phone not provided');
-        console.log('Product:', session.metadata?.productName || 'Unknown');
-        console.log('Quantity:', session.metadata?.quantity || '1');
-        console.log('Total Amount: £' + ((session.amount_total || 0) / 100).toFixed(2));
-        
-        // Note: Stripe shipping address will be available through expanded session
-        // For now, customers will need to email you their delivery address
-        console.log('NOTE: Customer will email delivery address to sales@roofmount.co.uk');
-        console.log('=============================');
+        console.log('Customer:', session.customer_details?.name || 'N/A');
+        console.log('Email:', session.customer_details?.email || 'N/A');
+        console.log('Invoice:', session.metadata?.invoiceReference || 'N/A');
+        console.log('Amount: £' + ((session.amount_total || 0) / 100).toFixed(2));
+        console.log('========================');
       }
 
       res.json({received: true});
@@ -198,7 +175,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // === ORDER SUCCESS ===
   app.get("/api/orders/summary", async (req, res) => {
     try {
       const sessionId = req.query.session_id as string;

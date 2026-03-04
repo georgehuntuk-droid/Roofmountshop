@@ -10,18 +10,20 @@ import type { Order } from "@shared/schema";
 export default function OrderSuccess() {
   const [, setLocation] = useLocation();
   
-  // Get session_id from URL parameters
   const urlParams = new URLSearchParams(window.location.search);
   const sessionId = urlParams.get('session_id');
   
-  // Fetch order details using session ID 
   const { data: order, isLoading, error } = useQuery<Order>({
-    queryKey: [`/api/orders/summary?session_id=${sessionId}`],
+    queryKey: ['/api/orders/summary', sessionId],
+    queryFn: async () => {
+      const res = await fetch(`/api/orders/summary?session_id=${sessionId}`);
+      if (!res.ok) throw new Error('Order not found');
+      return res.json();
+    },
     enabled: !!sessionId,
     retry: false
   });
 
-  // Loading state
   if (isLoading) {
     return (
       <>
@@ -29,7 +31,7 @@ export default function OrderSuccess() {
         <div className="min-h-screen bg-slate-50 flex items-center justify-center">
           <div className="text-center">
             <Loader2 className="h-16 w-16 animate-spin text-primary mx-auto mb-4" />
-            <h2 className="text-xl font-semibold text-slate-800 mb-2">Processing Your Order</h2>
+            <h2 className="text-xl font-semibold text-slate-800 mb-2">Processing Your Payment</h2>
             <p className="text-slate-600">Please wait while we confirm your payment...</p>
           </div>
         </div>
@@ -38,7 +40,6 @@ export default function OrderSuccess() {
     );
   }
 
-  // Error state (payment failed or session not found)
   if (error || !sessionId || !order) {
     return (
       <>
@@ -46,9 +47,9 @@ export default function OrderSuccess() {
         <div className="min-h-screen bg-slate-50 flex items-center justify-center">
           <div className="text-center max-w-md mx-auto px-4">
             <AlertCircle className="h-16 w-16 text-red-500 mx-auto mb-4" />
-            <h2 className="text-xl font-semibold text-slate-800 mb-2">Order Not Found</h2>
+            <h2 className="text-xl font-semibold text-slate-800 mb-2">Payment Not Found</h2>
             <p className="text-slate-600 mb-6">
-              We couldn't find your order. This might be because:
+              We couldn't find your payment record. This might be because:
             </p>
             <ul className="text-sm text-slate-600 mb-6 text-left">
               <li>• The payment is still being processed</li>
@@ -56,9 +57,9 @@ export default function OrderSuccess() {
               <li>• The session has expired</li>
             </ul>
             <div className="space-y-3">
-              <Button onClick={() => setLocation("/products")} className="w-full">
+              <Button onClick={() => setLocation("/")} className="w-full">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Return to Products
+                Return to Home
               </Button>
               <Button 
                 variant="outline" 
@@ -80,29 +81,27 @@ export default function OrderSuccess() {
       <Header />
       <div className="min-h-screen bg-slate-50">
         <div className="container mx-auto px-4 py-8">
-          {/* Success Header */}
           <div className="text-center mb-8">
             <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">Order Confirmed!</h1>
+            <h1 className="text-3xl font-bold text-slate-800 mb-2">Payment Confirmed</h1>
             <p className="text-slate-600">
-              Thank you for your purchase. Your order has been successfully processed.
+              Thank you. Your invoice payment has been successfully processed.
             </p>
           </div>
 
-          {/* Order Details */}
           <Card className="mb-6 max-w-2xl mx-auto">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Package className="h-5 w-5" />
-                Order Details
+                Payment Details
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-slate-600">Order ID:</span>
+                  <span className="text-slate-600">Reference:</span>
                   <p className="font-semibold">{order.id}</p>
                 </div>
                 <div>
@@ -119,51 +118,24 @@ export default function OrderSuccess() {
             </CardContent>
           </Card>
 
-          {/* Order Items */}
-          <Card className="mb-6 max-w-2xl mx-auto">
-            <CardHeader>
-              <CardTitle>Items Ordered</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {order.items.map((item, index) => (
-                  <div key={index} className="flex justify-between items-center py-3 border-b border-slate-100 last:border-b-0">
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-slate-800">{item.productName}</h4>
-                      <p className="text-sm text-slate-600">Quantity: {item.quantity}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-semibold">£{(item.unitPriceGBP / 100).toFixed(2)} each</p>
-                      <p className="text-sm text-slate-600">
-                        Total: £{((item.unitPriceGBP * item.quantity) / 100).toFixed(2)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+          <Card className="mb-8 max-w-2xl mx-auto">
+            <CardContent className="p-6">
+              <div className="flex justify-between items-center text-lg font-bold">
+                <span>Amount Paid:</span>
+                <span className="text-navy">{"\u00A3"}{(order.totalGBP / 100).toFixed(2)}</span>
               </div>
             </CardContent>
           </Card>
 
-          {/* Order Total */}
-          <Card className="mb-8 max-w-2xl mx-auto">
-            <CardContent className="p-6">
-              <div className="flex justify-between items-center text-lg font-bold">
-                <span>Total Amount:</span>
-                <span className="text-primary">£{(order.totalGBP / 100).toFixed(2)}</span>
-              </div>
-                          </CardContent>
-          </Card>
-
-          {/* Next Steps */}
           <div className="text-center max-w-2xl mx-auto">
-            <h3 className="text-xl font-semibold text-slate-800 mb-4">What's Next?</h3>
+            <h3 className="text-xl font-semibold text-slate-800 mb-4">Payment Complete</h3>
             <p className="text-slate-600 mb-6">
-              We'll process your order and contact you via email with delivery information.
-              For any questions, please contact us at sales@roofmount.co.uk
+              A payment confirmation has been sent to your email address.
+              For any questions, contact us at sales@roofmount.co.uk
             </p>
             <Button onClick={() => setLocation("/")} size="lg">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Continue Shopping
+              Return to Home
             </Button>
           </div>
         </div>

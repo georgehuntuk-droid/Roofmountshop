@@ -2,16 +2,13 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ShoppingCart, CheckCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import type { Product } from "@shared/schema";
 
-// Import your actual roof mount product images
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
 import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg";
 import miniMountImage from "@assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg";
 
-// Map products to their correct images
 const getProductImage = (product: Product): string => {
   switch (product.slug) {
     case "professional-125m-roof-mount-kit":
@@ -21,7 +18,7 @@ const getProductImage = (product: Product): string => {
     case "compact-mini-mount-kit":
       return miniMountImage;
     default:
-      return product.imageUrl; // fallback
+      return product.imageUrl;
   }
 };
 
@@ -31,39 +28,6 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, variant = "grid" }: ProductCardProps) {
-  const { toast } = useToast();
-
-  const handleBuyNow = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    try {
-      const response = await fetch('/api/checkout/session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          productId: product.id,
-          quantity: 1
-        }),
-      });
-      
-      if (response.ok) {
-        const { url } = await response.json();
-        window.location.href = url; // Redirect to Stripe Checkout
-      } else {
-        throw new Error('Failed to create checkout session');
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to start checkout. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
-
   if (variant === "list") {
     return (
       <Link href={`/product/${product.slug}`}>
@@ -93,12 +57,8 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
                 </div>
               </div>
               <div className="flex items-center">
-                <Button 
-                  size="sm"
-                  onClick={handleBuyNow}
-                  disabled={!product.inStock}
-                >
-                  <ShoppingCart className="h-4 w-4" />
+                <Button size="sm">
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </div>
@@ -146,11 +106,9 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           
           <Button 
             className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105"
-            onClick={handleBuyNow}
-            disabled={!product.inStock}
           >
-            <ShoppingCart className="mr-2 h-5 w-5" />
-            Order Direct
+            View Details
+            <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </CardContent>
       </Card>

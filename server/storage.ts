@@ -1,71 +1,153 @@
 import { 
   type Product, 
   type Order, 
+  type QuoteRequest,
   type InsertProduct, 
-  type InsertOrder
+  type InsertOrder,
+  type InsertQuoteRequest
 } from "@shared/schema";
 
-// === CLEAN IN-MEMORY STORAGE - NO DATABASE COMPLEXITY ===
-
 export interface IStorage {
-  // Products
   getProducts(): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | undefined>;
   getProductById(id: number): Promise<Product | undefined>;
-  
-  // Orders (for webhook tracking)
+  getProductsByCategory(category: "kit" | "spare"): Promise<Product[]>;
   createOrder(order: InsertOrder): Promise<Order>;
   getOrderByStripeSessionId(stripeSessionId: string): Promise<Order | undefined>;
+  createQuoteRequest(quote: InsertQuoteRequest): Promise<QuoteRequest>;
+  getQuoteRequests(): Promise<QuoteRequest[]>;
 }
 
 export class MemStorage implements IStorage {
-  private orders: Map<string, Order> = new Map(); // Key: stripe session ID
+  private orders: Map<string, Order> = new Map();
+  private quoteRequests: QuoteRequest[] = [];
+  private quoteIdCounter = 1;
 
-  // HARDCODED PRODUCTS - No database sync issues!
   private readonly PRODUCTS: Product[] = [
     {
       id: 18,
       slug: 'professional-125m-roof-mount-kit',
       name: '1.25m Non-Penetrating Roof Mount (Standard)',
       sku: 'RMS-125',
-      description: 'The industry standard square-footprint mount. Provides maximum stability for terrestrial and satellite antennas. Galvanised to BS EN ISO 1461. 1.25 metre pole without stays, 76mm support poles standard. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.',
-      priceGBP: 108500, // £1,085.00 in pence
+      description: 'The industry standard square-footprint mount. Provides maximum stability for terrestrial and satellite antennas. Manufactured from S355 structural grade steel with full material traceability. Galvanised to BS EN ISO 1461. 1.25 metre pole without stays, 76mm support poles standard. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.',
+      priceGBP: 108500,
       imageUrl: '/attached_assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg',
       loadCapacity: 'Heavy Duty - 123kg',
-      material: 'Galvanised to BS EN ISO 1461',
+      material: 'S355 Structural Grade Steel — Galvanised to BS EN ISO 1461',
       size: '1200mm x 1200mm (Square), 4x Standard Blocks',
       inStock: true,
+      category: 'kit',
+      whatsInTheBox: [
+        '1x Non-penetrating roof frame (1200 x 1200mm)',
+        '1x 1.25m galvanised antenna pole (76mm OD)',
+        '4x Extruded polystyrene foam base pads',
+        '4x Integral mesh supports for concrete block ballast',
+        '1x Complete fastener set (bolts, nuts, washers)',
+        'Assembly instructions',
+      ],
     },
     {
       id: 19,
       slug: 'professional-25m-roof-mount-kit',
       name: '2.5m Non-Penetrating Roof Mount (Heavy Duty)',
       sku: 'RMS-250',
-      description: 'Heavy-duty roof mount for larger antenna installations. Galvanised to BS EN ISO 1461. 2.5 metre pole with stays, 76mm support poles standard. Square footprint 1200 x 1200mm. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.',
-      priceGBP: 143000, // £1,430.00 in pence
+      description: 'Heavy-duty roof mount for larger antenna installations. Manufactured from S355 structural grade steel with full material traceability. Galvanised to BS EN ISO 1461. 2.5 metre pole with stays, 76mm support poles standard. Square footprint 1200 x 1200mm. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast.',
+      priceGBP: 143000,
       imageUrl: '/attached_assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg',
       loadCapacity: 'Heavy Duty - 174kg',
-      material: 'Galvanised to BS EN ISO 1461',
+      material: 'S355 Structural Grade Steel — Galvanised to BS EN ISO 1461',
       size: '1200mm x 1200mm (Square), 4x Standard Blocks',
       inStock: true,
+      category: 'kit',
+      whatsInTheBox: [
+        '1x Non-penetrating roof frame (1200 x 1200mm)',
+        '1x 2.5m galvanised antenna pole (76mm OD)',
+        '3x Guy wire stays with turnbuckles',
+        '4x Extruded polystyrene foam base pads',
+        '4x Integral mesh supports for concrete block ballast',
+        '1x Complete fastener set (bolts, nuts, washers)',
+        'Assembly instructions',
+      ],
     },
     {
       id: 20,
       slug: 'compact-mini-mount-kit',
       name: 'Compact Mini Roof Mount (Low Profile)',
       sku: 'RMS-MINI',
-      description: 'Space-saving rectangular design. Ideal for tight roof spaces, Starlink, and lightweight antennas. Uses 2x standard concrete blocks. Galvanised to BS EN ISO 1461. Quick and easy to install, no drilling required. Built in trays for additional ballast if required. Polystyrene foam base construction. 60mm tube diameter.',
-      priceGBP: 59000, // £590.00 in pence
+      description: 'Space-saving rectangular design. Ideal for tight roof spaces, Starlink, and lightweight antennas. Uses 2x standard concrete blocks. Manufactured from S355 structural grade steel with full material traceability. Galvanised to BS EN ISO 1461. Quick and easy to install, no drilling required. Built-in trays for additional ballast if required. Polystyrene foam base construction. 60mm tube diameter.',
+      priceGBP: 59000,
       imageUrl: '/attached_assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg',
       loadCapacity: 'Light Duty - 95kg',
-      material: 'Galvanised to BS EN ISO 1461',
+      material: 'S355 Structural Grade Steel — Galvanised to BS EN ISO 1461',
       size: 'Rectangular (Compact), 2x Standard Blocks',
       inStock: true,
+      category: 'kit',
+      whatsInTheBox: [
+        '1x Compact non-penetrating roof frame',
+        '1x Galvanised antenna pole (60mm OD)',
+        '2x Extruded polystyrene foam base pads',
+        '2x Integral mesh supports for concrete block ballast',
+        '1x Complete fastener set (bolts, nuts, washers)',
+        'Assembly instructions',
+      ],
+    },
+    {
+      id: 30,
+      slug: 'u-bolt-48mm-kit',
+      name: 'U-Bolt Kit — 48.3mm',
+      sku: '20UB005',
+      description: 'Heavy-duty U-bolt kit for 48.3mm OD tubes. Supplied complete with 4 nuts and 2 sets of washers. S355 grade steel, galvanised to BS EN ISO 1461. Designed for secure antenna pole and crossover plate connections on non-penetrating roof mount systems.',
+      priceGBP: 0,
+      imageUrl: '',
+      material: 'S355 Grade Steel — Galvanised to BS EN ISO 1461',
+      inStock: true,
+      category: 'spare',
+    },
+    {
+      id: 31,
+      slug: 'u-bolt-60mm-kit',
+      name: 'U-Bolt Kit — 60.3mm',
+      sku: '20UB006',
+      description: 'Heavy-duty U-bolt kit for 60.3mm OD tubes. Supplied complete with 4 nuts and 2 sets of washers. S355 grade steel, galvanised to BS EN ISO 1461. Designed for secure antenna pole and crossover plate connections on non-penetrating roof mount systems.',
+      priceGBP: 0,
+      imageUrl: '',
+      material: 'S355 Grade Steel — Galvanised to BS EN ISO 1461',
+      inStock: true,
+      category: 'spare',
+    },
+    {
+      id: 32,
+      slug: 'crossover-plate-profile',
+      name: 'Crossover Plate (Profile Plate)',
+      sku: 'COP-S355',
+      description: 'Heavy-duty crossover plate manufactured from S355 structural grade steel. Available in 6mm and 8mm plate thickness for heavy-duty applications. Enables pole-to-pole connections at 90° angles. Galvanised to BS EN ISO 1461. Full material traceability. Designed to work with all RMS non-penetrating roof mount kits.',
+      priceGBP: 0,
+      imageUrl: '',
+      material: 'S355 Structural Grade Steel (6mm / 8mm plate)',
+      inStock: true,
+      category: 'spare',
+    },
+    {
+      id: 33,
+      slug: 'antenna-tube-48mm',
+      name: 'Galvanised Antenna Tube — 48.3mm OD',
+      sku: 'TUBE-48',
+      description: '48.3mm OD x 3.2mm wall thickness galvanised antenna tube. Hot-formed CHS S355J2H to BS EN 10210. Galvanised to BS EN ISO 1461. Available in lengths from 1m to 4m in 500mm increments. Standard scaffolding tube diameter compatible with all industry-standard clamps and fittings.',
+      priceGBP: 0,
+      imageUrl: '',
+      material: 'S355J2H CHS — Galvanised to BS EN ISO 1461',
+      size: '48.3mm OD x 3.2mm wall thickness',
+      inStock: true,
+      category: 'spare',
     },
   ];
 
   async getProducts(): Promise<Product[]> {
-    return [...this.PRODUCTS]; // Return copy
+    return [...this.PRODUCTS];
+  }
+
+  async getProductsByCategory(category: "kit" | "spare"): Promise<Product[]> {
+    return this.PRODUCTS.filter(p => p.category === category);
   }
 
   async getProductBySlug(slug: string): Promise<Product | undefined> {
@@ -82,7 +164,6 @@ export class MemStorage implements IStorage {
       ...orderData,
       createdAt: new Date().toISOString(),
     };
-    
     this.orders.set(orderData.stripeSessionId, order);
     return order;
   }
@@ -90,7 +171,29 @@ export class MemStorage implements IStorage {
   async getOrderByStripeSessionId(stripeSessionId: string): Promise<Order | undefined> {
     return this.orders.get(stripeSessionId);
   }
+
+  async createQuoteRequest(quoteData: InsertQuoteRequest): Promise<QuoteRequest> {
+    const quote: QuoteRequest = {
+      id: this.quoteIdCounter++,
+      ...quoteData,
+      createdAt: new Date().toISOString(),
+    };
+    this.quoteRequests.push(quote);
+    console.log('=== NEW QUOTE REQUEST ===');
+    console.log('Name:', quote.name);
+    console.log('Company:', quote.company);
+    console.log('Email:', quote.email);
+    console.log('Postcode:', quote.projectPostcode);
+    console.log('Products:', quote.productsOfInterest);
+    console.log('Quantity:', quote.quantity);
+    console.log('Technical Requirements:', quote.technicalRequirements || 'None specified');
+    console.log('===========================');
+    return quote;
+  }
+
+  async getQuoteRequests(): Promise<QuoteRequest[]> {
+    return [...this.quoteRequests];
+  }
 }
 
-// Single storage instance - no database complexity!
 export const storage = new MemStorage();

@@ -55,9 +55,9 @@ export default function AboutSection() {
               <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
                 <Award className="h-7 w-7 text-navy" />
               </div>
-              <h3 className="font-heading font-semibold text-navy mb-2">Trade Specialists</h3>
+              <h3 className="font-heading font-semibold text-navy mb-2">Material Traceability</h3>
               <p className="text-sm text-slate-600">
-                Serving the UK Telecoms and ISP industry
+                Full traceability on all S355 structural grade steel components
               </p>
             </div>
           </div>
