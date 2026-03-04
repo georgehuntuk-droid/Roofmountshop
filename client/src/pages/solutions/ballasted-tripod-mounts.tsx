@@ -206,7 +206,7 @@ export default function BallastedTripodMounts() {
                     <li>• 2x ballast blocks</li>
                     <li>• 95kg load capacity</li>
                   </ul>
-                  <p className="text-xl font-bold text-navy mb-4">£590.00</p>
+                  <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/compact-mini-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white" size="sm">
                       View Details <ArrowRight className="ml-2 h-4 w-4" />
@@ -228,7 +228,7 @@ export default function BallastedTripodMounts() {
                     <li>• 4x ballast blocks</li>
                     <li>• 123kg load capacity</li>
                   </ul>
-                  <p className="text-xl font-bold text-navy mb-4">£1,085.00</p>
+                  <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-125m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white" size="sm">
                       View Details <ArrowRight className="ml-2 h-4 w-4" />
@@ -249,7 +249,7 @@ export default function BallastedTripodMounts() {
                     <li>• 4x ballast blocks</li>
                     <li>• 174kg load capacity</li>
                   </ul>
-                  <p className="text-xl font-bold text-navy mb-4">£1,430.00</p>
+                  <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-25m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white" size="sm">
                       View Details <ArrowRight className="ml-2 h-4 w-4" />

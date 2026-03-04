@@ -46,15 +46,12 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
                 <h3 className="font-semibold text-slate-800 mb-1">{product.name}</h3>
                 <p className="text-xs text-slate-500 mb-2">SKU: {product.sku}</p>
                 <p className="text-sm text-slate-600 mb-3 line-clamp-2">{product.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-lg font-bold text-primary">£{(product.priceGBP / 100).toFixed(2)}</span>
-                  {product.inStock && (
-                    <div className="flex items-center gap-1 text-green-600">
-                      <CheckCircle className="h-3 w-3" />
-                      <span className="text-xs">In Stock</span>
-                    </div>
-                  )}
-                </div>
+                {product.inStock && (
+                  <div className="flex items-center gap-1 text-green-600">
+                    <CheckCircle className="h-3 w-3" />
+                    <span className="text-xs">In Stock — Quote on Request</span>
+                  </div>
+                )}
               </div>
               <div className="flex items-center">
                 <Button size="sm">
@@ -98,10 +95,8 @@ export default function ProductCard({ product, variant = "grid" }: ProductCardPr
           
           <p className="text-slate-600 mb-6 line-clamp-3 leading-relaxed">{product.description}</p>
           
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <span className="text-2xl font-bold text-navy">£{(product.priceGBP / 100).toFixed(2)}</span>
-            </div>
+          <div className="mb-6">
+            <span className="text-sm font-medium text-navy">Price on Application — Includes Delivery</span>
           </div>
           
           <Button 

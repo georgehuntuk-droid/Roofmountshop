@@ -193,7 +193,7 @@ export default function Telecom5gSmallCell() {
                   <Badge className="mb-3 bg-safety-orange text-white">Best for 5G</Badge>
                   <h3 className="font-heading text-xl font-bold text-navy mb-2">RMS-250 Heavy Duty</h3>
                   <p className="text-sm text-slate-600 mb-4">2.5m mast height, 174kg load capacity, 1200x1200mm footprint</p>
-                  <p className="text-2xl font-bold text-navy mb-4">£1,430.00</p>
+                  <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-25m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white">
                       View Details <ArrowRight className="ml-2 h-4 w-4" />
@@ -209,7 +209,7 @@ export default function Telecom5gSmallCell() {
                   <Badge className="mb-3 bg-navy text-white">Versatile</Badge>
                   <h3 className="font-heading text-xl font-bold text-navy mb-2">RMS-125 Standard</h3>
                   <p className="text-sm text-slate-600 mb-4">1.25m mast height, 123kg load capacity, 1200x1200mm footprint</p>
-                  <p className="text-2xl font-bold text-navy mb-4">£1,085.00</p>
+                  <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-125m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white">
                       View Details <ArrowRight className="ml-2 h-4 w-4" />

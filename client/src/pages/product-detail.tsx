@@ -51,10 +51,10 @@ export default function ProductDetail() {
 
   useSEO({
     title: product ? `${product.name} - UK Industrial Roof Mounts | RMS Roof Mount Systems` : `Product Details - RMS Roof Mount Systems`,
-    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Price: £${(product.priceGBP / 100).toFixed(2)}.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
+    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount, RMS` : `roof mount, non-penetrating mount, UK manufacturer, RMS`,
     ogTitle: product ? `${product.name} | RMS Roof Mount Systems` : `Product | RMS Roof Mount Systems`,
-    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Price: £${(product.priceGBP / 100).toFixed(2)}.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
+    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     ogUrl: `https://roofmount.co.uk/product/${slug}`,
     canonicalUrl: `https://roofmount.co.uk/product/${slug}`
   });
@@ -226,17 +226,12 @@ export default function ProductDetail() {
                   {product.name}
                 </h1>
                 <p className="text-sm text-slate-500 mb-4">SKU: {product.sku}</p>
-                <div className="flex items-center gap-4 mb-4">
-                  <span className="text-3xl lg:text-4xl font-bold text-navy">
-                    £{(product.priceGBP / 100).toFixed(2)}
-                  </span>
-                  {product.inStock && (
-                    <div className="flex items-center gap-1 text-green-600">
-                      <CheckCircle className="h-4 w-4" />
-                      <span className="text-sm font-medium">In Stock - Fast Dispatch</span>
-                    </div>
-                  )}
-                </div>
+                {product.inStock && (
+                  <div className="flex items-center gap-1 text-green-600 mb-4">
+                    <CheckCircle className="h-4 w-4" />
+                    <span className="text-sm font-medium">In Stock — Request Quote for Pricing</span>
+                  </div>
+                )}
                 <p className="text-slate-700 leading-relaxed text-base lg:text-lg">
                   {product.description}
                 </p>

@@ -21,10 +21,8 @@ export default function Products() {
 
   const sortedProducts = [...products].sort((a, b) => {
     switch (sortBy) {
-      case "price-low":
-        return a.priceGBP - b.priceGBP;
-      case "price-high":
-        return b.priceGBP - a.priceGBP;
+      case "sku":
+        return a.sku.localeCompare(b.sku);
       case "name":
         return a.name.localeCompare(b.name);
       default:
@@ -77,8 +75,7 @@ export default function Products() {
               <SelectContent>
                 <SelectItem value="popularity">Sort by Popularity</SelectItem>
                 <SelectItem value="name">Sort by Name</SelectItem>
-                <SelectItem value="price-low">Price: Low to High</SelectItem>
-                <SelectItem value="price-high">Price: High to Low</SelectItem>
+                <SelectItem value="sku">Sort by SKU</SelectItem>
               </SelectContent>
             </Select>
 

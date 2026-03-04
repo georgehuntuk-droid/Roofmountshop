@@ -219,7 +219,7 @@ export default function StarlinkRoofMounts() {
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> 95kg load capacity</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> Galvanised to BS EN ISO 1461</li>
                     </ul>
-                    <p className="text-3xl font-bold text-navy mb-6">£590.00</p>
+                    <p className="text-lg font-medium text-navy mb-6">Price on Application — Request a Quote</p>
                     <Link href="/product/compact-mini-mount-kit">
                       <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold py-6 text-lg">
                         View Product Details

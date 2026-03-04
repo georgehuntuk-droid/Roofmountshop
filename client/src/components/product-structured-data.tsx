@@ -27,18 +27,10 @@ export function ProductStructuredData({ product, productUrl }: ProductStructured
       },
       "offers": {
         "@type": "Offer",
-        "price": (product.priceGBP / 100).toFixed(2),
-        "priceCurrency": "GBP",
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
-          "name": "RMS Engineering"
-        },
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": (product.priceGBP / 100).toFixed(2),
-          "priceCurrency": "GBP",
-          "valueAddedTaxIncluded": false
+          "name": "The Roof Mount Shop"
         }
       },
       "category": "Industrial Equipment > Mounting Systems > Roof Mounts",
