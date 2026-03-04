@@ -2,13 +2,15 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
-import { AlertTriangle, Wind, MapPin, Building, ArrowUp } from "lucide-react";
+import { AlertTriangle, Wind, MapPin, Building, ArrowUp, Download, FileText } from "lucide-react";
+import QuoteRequestForm from "@/components/quote-request-form";
 
 export default function WindLoadingCharts() {
   useSEO({
     title: "Wind Loading Charts for Roof Mounts - Ballast Calculation Guide | The Roof Mount Shop",
-    description: "Wind loading reference charts for non-penetrating roof mounts. Understand ballast requirements based on UK wind zones, roof height, and equipment wind area. BS 6399 / BS EN 1991 guidance.",
+    description: "Wind loading reference charts for non-penetrating roof mounts. Understand ballast requirements based on UK wind zones, roof height, and equipment wind area. BS EN 1991 guidance.",
     keywords: "wind loading chart, roof mount ballast calculation, wind load antenna mount, BS 6399, BS EN 1991, ballast weight calculator, non-penetrating mount wind rating, UK wind zones",
     canonicalUrl: "https://roofmount.co.uk/technical/wind-loading-charts",
     ogTitle: "Wind Loading Charts for Roof Mounts | The Roof Mount Shop",
@@ -20,7 +22,6 @@ export default function WindLoadingCharts() {
     <>
       <Header />
       <div className="min-h-screen bg-slate-50">
-        {/* Hero */}
         <section className="bg-slate-100 border-b border-slate-200 py-16">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <div className="max-w-3xl">
@@ -39,7 +40,6 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* Disclaimer */}
         <section className="py-8">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <div className="bg-amber-50 border border-amber-300 rounded-xl p-6 flex gap-4">
@@ -58,7 +58,6 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* Key Factors */}
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <h2 className="font-heading text-3xl font-bold text-navy mb-12 text-center">
@@ -121,7 +120,6 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* Reference Table */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <h2 className="font-heading text-3xl font-bold text-navy mb-4 text-center">
@@ -165,6 +163,13 @@ export default function WindLoadingCharts() {
                     <td className="px-6 py-4 text-slate-700">~250-400 kg</td>
                     <td className="px-6 py-4 text-slate-700">~400-600 kg</td>
                   </tr>
+                  <tr className="hover:bg-slate-50 bg-slate-50">
+                    <td className="px-6 py-4 font-semibold text-navy">RMS-HD</td>
+                    <td className="px-6 py-4 text-slate-700">3.3m</td>
+                    <td className="px-6 py-4 text-slate-700">~300-500 kg</td>
+                    <td className="px-6 py-4 text-slate-700">~500-800 kg</td>
+                    <td className="px-6 py-4 text-slate-700">~800-1200 kg</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -176,8 +181,143 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* Wind Zones */}
         <section className="py-16">
+          <div className="container mx-auto px-4 max-w-[1400px]">
+            <h2 className="font-heading text-3xl font-bold text-navy mb-4 text-center">
+              Structural Calculation Data — RMS Roof Mount Frame
+            </h2>
+            <p className="text-center text-slate-600 mb-12 max-w-3xl mx-auto">
+              The following data is extracted from The Roof Mount Shop's structural frame calculations. 
+              Ballast requirements are given as number of 25kg sandbags for 300mm and 600mm diameter 
+              microwave dishes at various design wind speeds. Factor of safety against overturning: 1.2.
+            </p>
+
+            <div className="grid lg:grid-cols-2 gap-8 mb-12">
+              <Card className="border-0 shadow-lg">
+                <CardContent className="p-6">
+                  <h3 className="font-heading text-lg font-semibold text-navy mb-4">Frame Self Weight Breakdown</h3>
+                  <div className="space-y-3">
+                    <div className="flex justify-between text-sm border-b border-slate-100 pb-2">
+                      <span className="text-slate-600">Dish support pole (114mm dia × 5.0mm CHS – 2.5m)</span>
+                      <span className="font-medium text-navy">0.35 kN</span>
+                    </div>
+                    <div className="flex justify-between text-sm border-b border-slate-100 pb-2">
+                      <span className="text-slate-600">Base plinth (4No. 160×60×4mm channel – 1.2m)</span>
+                      <span className="font-medium text-navy">0.35 kN</span>
+                    </div>
+                    <div className="flex justify-between text-sm border-b border-slate-100 pb-2">
+                      <span className="text-slate-600">Open steel flooring (2No. trays 1.18×0.5m)</span>
+                      <span className="font-medium text-navy">0.28 kN</span>
+                    </div>
+                    <div className="flex justify-between text-sm border-b border-slate-100 pb-2">
+                      <span className="text-slate-600">Diagonal brace members (4No. 45×45×5mm angle – 1.48m)</span>
+                      <span className="font-medium text-navy">0.20 kN</span>
+                    </div>
+                    <div className="flex justify-between text-sm border-b border-slate-100 pb-2">
+                      <span className="text-slate-600">Cross channels (2No. 156×76×4mm channel – 1.2m)</span>
+                      <span className="font-medium text-navy">0.22 kN</span>
+                    </div>
+                    <div className="flex justify-between text-sm font-semibold pt-2">
+                      <span className="text-navy">Total Frame Self Weight</span>
+                      <span className="text-safety-orange">1.40 kN</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-0 shadow-lg">
+                <CardContent className="p-6">
+                  <h3 className="font-heading text-lg font-semibold text-navy mb-4">Design Wind Loads on Antennas</h3>
+                  <p className="text-xs text-slate-500 mb-4">Horizontal loads from antenna manufacturer literature. Moment arm to point of rotation: 2.70m.</p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b-2 border-navy">
+                          <th className="py-2 text-left text-navy font-semibold">Wind Speed</th>
+                          <th className="py-2 text-center text-navy font-semibold">300mm Dish</th>
+                          <th className="py-2 text-center text-navy font-semibold">600mm Dish</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        <tr>
+                          <td className="py-2 text-slate-700 font-medium">70 mph</td>
+                          <td className="py-2 text-center text-slate-600">0.102 kN</td>
+                          <td className="py-2 text-center text-slate-600">0.294 kN</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 text-slate-700 font-medium">100 mph</td>
+                          <td className="py-2 text-center text-slate-600">0.194 kN</td>
+                          <td className="py-2 text-center text-slate-600">0.595 kN</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 text-slate-700 font-medium">125 mph</td>
+                          <td className="py-2 text-center text-slate-600">0.334 kN</td>
+                          <td className="py-2 text-center text-slate-600">0.960 kN</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2 text-slate-700 font-medium">150 mph</td>
+                          <td className="py-2 text-center text-slate-600">0.481 kN</td>
+                          <td className="py-2 text-center text-slate-600">1.382 kN</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardContent className="p-6">
+                <h3 className="font-heading text-lg font-semibold text-navy mb-4">
+                  Ballast Requirements — 25kg Sandbags Required
+                </h3>
+                <p className="text-xs text-slate-500 mb-4">
+                  Based on overturning analysis with FOS = 1.2. Ballast positioned symmetrically on base frame. 
+                  Minimum 2 × 25kg bags in all cases.
+                </p>
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse">
+                    <thead>
+                      <tr className="bg-navy text-white">
+                        <th className="px-4 py-3 text-left text-sm font-heading" rowSpan={2}>Antenna Diameter</th>
+                        <th className="px-4 py-3 text-center text-sm font-heading" colSpan={4}>Wind Speed</th>
+                      </tr>
+                      <tr className="bg-navy/90 text-white">
+                        <th className="px-4 py-2 text-center text-xs font-normal">70 mph</th>
+                        <th className="px-4 py-2 text-center text-xs font-normal">100 mph</th>
+                        <th className="px-4 py-2 text-center text-xs font-normal">125 mph</th>
+                        <th className="px-4 py-2 text-center text-xs font-normal">150 mph</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      <tr className="hover:bg-slate-50">
+                        <td className="px-4 py-3 font-semibold text-navy">300mm (1ft)</td>
+                        <td className="px-4 py-3 text-center text-slate-700">2 bags<br /><span className="text-xs text-slate-400">50 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700">2 bags<br /><span className="text-xs text-slate-400">50 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700">2 bags<br /><span className="text-xs text-slate-400">50 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700 font-medium">5 bags<br /><span className="text-xs text-slate-400">125 kg</span></td>
+                      </tr>
+                      <tr className="hover:bg-slate-50">
+                        <td className="px-4 py-3 font-semibold text-navy">600mm (2ft)</td>
+                        <td className="px-4 py-3 text-center text-slate-700">2 bags<br /><span className="text-xs text-slate-400">50 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700 font-medium">8 bags<br /><span className="text-xs text-slate-400">200 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700 font-medium">16 bags<br /><span className="text-xs text-slate-400">400 kg</span></td>
+                        <td className="px-4 py-3 text-center text-slate-700 font-semibold text-safety-orange">25 bags<br /><span className="text-xs text-slate-400">625 kg</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-xs text-slate-500 mt-4">
+                  Sandbags must be positioned as evenly as possible on the base frame to ensure ballast weight 
+                  acts through the centre. Rigid insulation board provided to underside of base to protect roof membrane. 
+                  Base frame dimensions: 1200mm × 1200mm.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="py-16 bg-white">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <h2 className="font-heading text-3xl font-bold text-navy mb-12 text-center">
               UK Wind Speed Zones (BS EN 1991-1-4)
@@ -217,14 +357,13 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* Standards Reference */}
-        <section className="py-16 bg-white">
+        <section className="py-16">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="font-heading text-3xl font-bold text-navy mb-8 text-center">
               Relevant Standards
             </h2>
             <div className="space-y-6">
-              <div className="p-6 bg-slate-50 rounded-xl">
+              <div className="p-6 bg-white rounded-xl shadow-md">
                 <h3 className="font-heading font-semibold text-navy mb-2">BS EN 1991-1-4: Wind Actions</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   The Eurocode for wind loading on structures, used alongside the UK National Annex. 
@@ -232,7 +371,7 @@ export default function WindLoadingCharts() {
                   for calculating design wind forces on rooftop equipment.
                 </p>
               </div>
-              <div className="p-6 bg-slate-50 rounded-xl">
+              <div className="p-6 bg-white rounded-xl shadow-md">
                 <h3 className="font-heading font-semibold text-navy mb-2">BS EN ISO 1461: Hot-Dip Galvanising</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   The standard governing hot-dip galvanised coatings applied to iron and steel articles. 
@@ -240,7 +379,7 @@ export default function WindLoadingCharts() {
                   in outdoor environments across all UK climate zones.
                 </p>
               </div>
-              <div className="p-6 bg-slate-50 rounded-xl">
+              <div className="p-6 bg-white rounded-xl shadow-md">
                 <h3 className="font-heading font-semibold text-navy mb-2">BS 8104: Code of Practice for Assessing Exposure to Wind</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   Provides guidance on assessing wind-driven rain exposure, useful for understanding 
@@ -251,7 +390,34 @@ export default function WindLoadingCharts() {
           </div>
         </section>
 
-        {/* CTA */}
+        <section className="py-12 bg-white">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <Card className="border-0 shadow-lg">
+              <CardContent className="p-8 text-center">
+                <FileText className="h-12 w-12 text-navy mx-auto mb-4" />
+                <h3 className="font-heading text-xl font-semibold text-navy mb-2">
+                  Download Full Structural Calculations
+                </h3>
+                <p className="text-slate-600 text-sm mb-6 max-w-lg mx-auto">
+                  The full RMS roof mount frame structural calculation document is available for download. 
+                  Includes detailed overturning analysis, bearing pressures, and ballast requirements 
+                  for various wind speeds and antenna configurations.
+                </p>
+                <a 
+                  href="/attached_assets/Roof_Mount_Frame_Calcs_1772667644536.pdf" 
+                  download="RMS_Roof_Mount_Frame_Calculations.pdf"
+                  className="inline-block"
+                >
+                  <Button className="bg-navy hover:bg-navy/90 text-white font-semibold px-8 py-4">
+                    <Download className="mr-2 h-5 w-5" />
+                    Download Calculations (PDF)
+                  </Button>
+                </a>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <section className="py-16 bg-navy text-white">
           <div className="container mx-auto px-4 text-center max-w-2xl">
             <h2 className="font-heading text-3xl font-bold mb-4">Need Help with Wind Loading?</h2>
@@ -259,12 +425,14 @@ export default function WindLoadingCharts() {
               If you need help specifying the correct mount and ballast for your site, 
               contact our technical team. We can provide guidance based on your location and equipment.
             </p>
-            <a 
-              href="mailto:sales@roofmount.co.uk" 
-              className="inline-flex items-center px-8 py-4 bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold rounded-lg text-lg transition-colors"
-            >
-              Contact Technical Support
-            </a>
+            <QuoteRequestForm
+              defaultProduct="Wind Loading Enquiry — Technical Support"
+              trigger={
+                <Button size="lg" className="bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg px-8 py-4">
+                  Contact Technical Support
+                </Button>
+              }
+            />
           </div>
         </section>
       </div>
