@@ -89,8 +89,8 @@ export default function Telecom5gSmallCell() {
                   </div>
                   <h3 className="font-heading font-semibold text-navy mb-3">5G Small Cells</h3>
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    Support 5G small cell radios, mmWave panels, and integrated antenna units up to 174kg 
-                    total load capacity.
+                    Support 5G small cell radios, mmWave panels, and integrated antenna units. 
+                    Heavy-duty S355 steel construction weighing up to 174kg.
                   </p>
                 </CardContent>
               </Card>
@@ -192,7 +192,7 @@ export default function Telecom5gSmallCell() {
                 <CardContent className="p-6">
                   <Badge className="mb-3 bg-safety-orange text-white">Best for 5G</Badge>
                   <h3 className="font-heading text-xl font-bold text-navy mb-2">RMS-250 Heavy Duty</h3>
-                  <p className="text-sm text-slate-600 mb-4">2.5m mast height, 174kg load capacity, 1200x1200mm footprint</p>
+                  <p className="text-sm text-slate-600 mb-4">2.5m mast height, 174kg frame weight, 1200x1200mm footprint</p>
                   <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-25m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white">
@@ -208,7 +208,7 @@ export default function Telecom5gSmallCell() {
                 <CardContent className="p-6">
                   <Badge className="mb-3 bg-navy text-white">Versatile</Badge>
                   <h3 className="font-heading text-xl font-bold text-navy mb-2">RMS-125 Standard</h3>
-                  <p className="text-sm text-slate-600 mb-4">1.25m mast height, 123kg load capacity, 1200x1200mm footprint</p>
+                  <p className="text-sm text-slate-600 mb-4">1.25m mast height, 123kg frame weight, 1200x1200mm footprint</p>
                   <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-125m-roof-mount-kit">
                     <Button className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white">
@@ -233,8 +233,8 @@ export default function Telecom5gSmallCell() {
                   What is the maximum equipment load these mounts can support?
                 </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  The RMS-250 supports up to 174kg of equipment load, suitable for most 5G small cell 
-                  radios, sector antennas, and associated cabling. The RMS-125 supports up to 123kg, 
+                  The RMS-250 weighs 174kg and provides a robust, heavy-duty platform for most 5G small cell 
+                  radios, sector antennas, and associated cabling. The RMS-125 weighs 123kg, 
                   ideal for lighter WISP and CPE installations.
                 </p>
               </div>

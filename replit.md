@@ -23,10 +23,10 @@ This is a full-stack e-commerce/quoting website for **The Roof Mount Shop (RMS)*
 - **No VAT**: All VAT references removed from the site
 
 ## Product SKUs — Kits
-- **RMS-125**: 1.25m Non-Penetrating Roof Mount (Standard) - £1,085.00, 1200x1200mm, 4x blocks, 123kg load
-- **RMS-250**: 2.5m Non-Penetrating Roof Mount (Heavy Duty) - £1,430.00, 1200x1200mm, 4x blocks, 174kg load
-- **RMS-MINI**: Compact Mini Roof Mount (Low Profile) - £590.00, Rectangular compact, 2x blocks, 95kg load
-- **RMS-HD**: 3.3m HD Non-Penetrating Roof Mount (Extra Heavy Duty) - Price on Application, 2000x2000mm, 114.3mm pole, 350kg load
+- **RMS-MINI**: Compact Mini Roof Mount (Low Profile) - £590.00, Rectangular compact, 2x blocks, 95kg frame weight
+- **RMS-125**: 1.25m Non-Penetrating Roof Mount (Standard) - £1,085.00, 1200x1200mm, 4x blocks, 123kg frame weight
+- **RMS-250**: 2.5m Non-Penetrating Roof Mount (Heavy Duty) - £1,430.00, 1200x1200mm, 4x blocks, 174kg frame weight
+- **RMS-HD**: 3.3m HD Non-Penetrating Roof Mount (Extra Heavy Duty) - Price on Application, 2000x2000mm, 114.3mm pole, 350kg frame weight
 
 ## Product SKUs — Specialist Spares (Compatible Hardware)
 - **20UB005**: U-Bolt Kit 48.3mm — Kit with 4 nuts & 2 sets washers

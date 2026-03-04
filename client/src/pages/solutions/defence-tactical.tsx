@@ -283,7 +283,7 @@ export default function DefenceTactical() {
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-[#8fa87e] flex-shrink-0 mt-0.5" />
-                    <p className="text-[#a0a8b0]">Load capacity from 95kg to 174kg depending on mount configuration</p>
+                    <p className="text-[#a0a8b0]">Frame weight from 95kg to 350kg depending on mount configuration</p>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-[#8fa87e] flex-shrink-0 mt-0.5" />
@@ -320,7 +320,7 @@ export default function DefenceTactical() {
                     <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-MINI</h3>
                     <p className="text-[#8a929a] text-sm mb-4">Compact Low Profile Mount</p>
                     <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 95kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 95kg frame weight</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 2x ballast blocks</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> Compact footprint</li>
                     </ul>
@@ -343,7 +343,7 @@ export default function DefenceTactical() {
                     <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-125</h3>
                     <p className="text-[#8a929a] text-sm mb-4">1.25m Standard Mount</p>
                     <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 123kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 123kg frame weight</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 4x ballast blocks</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
@@ -366,7 +366,7 @@ export default function DefenceTactical() {
                     <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-250</h3>
                     <p className="text-[#8a929a] text-sm mb-4">2.5m Heavy Duty Mount</p>
                     <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 174kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 174kg frame weight</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 4x ballast blocks</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
@@ -389,7 +389,7 @@ export default function DefenceTactical() {
                     <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-HD</h3>
                     <p className="text-[#8a929a] text-sm mb-4">3.3m HD Mount</p>
                     <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 350kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 350kg frame weight</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 114.3mm pole diameter</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 2000x2000mm footprint</li>
                     </ul>

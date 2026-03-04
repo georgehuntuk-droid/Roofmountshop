@@ -216,7 +216,7 @@ export default function StarlinkRoofMounts() {
                     <ul className="space-y-2 mb-6 text-sm text-slate-700">
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> Compact rectangular footprint</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> 2x standard ballast blocks</li>
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> 95kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> 95kg frame weight</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> Galvanised to BS EN ISO 1461</li>
                     </ul>
                     <p className="text-lg font-medium text-navy mb-6">Price on Application — Request a Quote</p>

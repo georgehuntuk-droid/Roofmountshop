@@ -267,7 +267,7 @@ export default function ProductDetail() {
                     <tbody className="divide-y divide-slate-200">
                       {product.loadCapacity && (
                         <tr>
-                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700 w-1/2">Load Capacity</td>
+                          <td className="px-4 py-3 bg-slate-50 font-medium text-slate-700 w-1/2">Weight</td>
                           <td className="px-4 py-3 text-slate-900">{product.loadCapacity}</td>
                         </tr>
                       )}

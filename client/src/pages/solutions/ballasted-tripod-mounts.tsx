@@ -204,7 +204,7 @@ export default function BallastedTripodMounts() {
                   <ul className="space-y-1 mb-4 text-sm text-slate-600">
                     <li>• Rectangular compact footprint</li>
                     <li>• 2x ballast blocks</li>
-                    <li>• 95kg load capacity</li>
+                    <li>• 95kg frame weight</li>
                   </ul>
                   <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/compact-mini-mount-kit">
@@ -226,7 +226,7 @@ export default function BallastedTripodMounts() {
                   <ul className="space-y-1 mb-4 text-sm text-slate-600">
                     <li>• 1200x1200mm square footprint</li>
                     <li>• 4x ballast blocks</li>
-                    <li>• 123kg load capacity</li>
+                    <li>• 123kg frame weight</li>
                   </ul>
                   <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-125m-roof-mount-kit">
@@ -247,7 +247,7 @@ export default function BallastedTripodMounts() {
                   <ul className="space-y-1 mb-4 text-sm text-slate-600">
                     <li>• 1200x1200mm square footprint</li>
                     <li>• 4x ballast blocks</li>
-                    <li>• 174kg load capacity</li>
+                    <li>• 174kg frame weight</li>
                   </ul>
                   <p className="text-sm font-medium text-navy mb-4">Price on Application</p>
                   <Link href="/product/professional-25m-roof-mount-kit">
