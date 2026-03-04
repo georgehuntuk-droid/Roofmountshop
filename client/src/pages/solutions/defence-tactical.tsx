@@ -310,7 +310,7 @@ export default function DefenceTactical() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               <Card className="border-[#3d4a3e] bg-[#22272e] overflow-hidden">
                 <CardContent className="p-0">
                   <div className="bg-[#4f5d47]/20 border-b border-[#3d4a3e] px-6 py-4">
@@ -322,22 +322,22 @@ export default function DefenceTactical() {
                     <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 95kg load capacity</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 2x ballast blocks</li>
-                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> Compact rectangular footprint</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> Compact footprint</li>
                     </ul>
-                    <p className="text-xs text-[#6b7a5e] mb-4">Ideal for: Starlink terminals, lightweight cameras</p>
+                    <p className="text-xs text-[#6b7a5e] mb-4">Starlink, lightweight cameras</p>
                     <Link href="/product/compact-mini-mount-kit">
-                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e]">
-                        View Specifications <ArrowRight className="ml-2 h-4 w-4" />
+                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e] text-sm">
+                        View Specs <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </Link>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border-[#4f5d47] bg-[#22272e] overflow-hidden ring-1 ring-[#4f5d47]">
+              <Card className="border-[#3d4a3e] bg-[#22272e] overflow-hidden">
                 <CardContent className="p-0">
-                  <div className="bg-[#4f5d47]/30 border-b border-[#4f5d47] px-6 py-4">
-                    <Badge className="bg-[#4f5d47] text-white border-[#6b7a5e] font-mono text-xs">STANDARD</Badge>
+                  <div className="bg-[#4f5d47]/20 border-b border-[#3d4a3e] px-6 py-4">
+                    <Badge className="bg-[#4f5d47] text-[#c8d4bc] border-[#6b7a5e] font-mono text-xs">STANDARD</Badge>
                   </div>
                   <div className="p-6">
                     <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-125</h3>
@@ -347,10 +347,10 @@ export default function DefenceTactical() {
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 4x ballast blocks</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
-                    <p className="text-xs text-[#6b7a5e] mb-4">Ideal for: Small cells, CCTV arrays, RF sensors</p>
+                    <p className="text-xs text-[#6b7a5e] mb-4">Small cells, CCTV arrays, RF sensors</p>
                     <Link href="/product/professional-125m-roof-mount-kit">
-                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e]">
-                        View Specifications <ArrowRight className="ml-2 h-4 w-4" />
+                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e] text-sm">
+                        View Specs <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </Link>
                   </div>
@@ -370,10 +370,33 @@ export default function DefenceTactical() {
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 4x ballast blocks</li>
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
-                    <p className="text-xs text-[#6b7a5e] mb-4">Ideal for: Multi-antenna arrays, heavy payloads</p>
+                    <p className="text-xs text-[#6b7a5e] mb-4">Multi-antenna arrays, heavy payloads</p>
                     <Link href="/product/professional-25m-roof-mount-kit">
-                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e]">
-                        View Specifications <ArrowRight className="ml-2 h-4 w-4" />
+                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e] text-sm">
+                        View Specs <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-[#4f5d47] bg-[#22272e] overflow-hidden ring-1 ring-[#4f5d47]">
+                <CardContent className="p-0">
+                  <div className="bg-[#4f5d47]/30 border-b border-[#4f5d47] px-6 py-4">
+                    <Badge className="bg-[#4f5d47] text-white border-[#6b7a5e] font-mono text-xs">EXTRA HEAVY DUTY</Badge>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-heading text-xl font-bold text-white mb-1">RMS-HD</h3>
+                    <p className="text-[#8a929a] text-sm mb-4">3.3m HD Mount</p>
+                    <ul className="space-y-2 text-sm text-[#a0a8b0] mb-6">
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 350kg load capacity</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 114.3mm pole diameter</li>
+                      <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 2000x2000mm footprint</li>
+                    </ul>
+                    <p className="text-xs text-[#6b7a5e] mb-4">Major infrastructure, tall arrays</p>
+                    <Link href="/product/hd-3m-roof-mount-kit">
+                      <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e] text-sm">
+                        View Specs <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </Link>
                   </div>
