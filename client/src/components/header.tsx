@@ -89,7 +89,7 @@ export default function Header() {
               onMouseLeave={() => setSolutionsOpen(false)}
             >
               <button 
-                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 ${
+                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 py-4 ${
                   isSolutionsActive ? "text-navy" : "text-slate-700 hover:text-navy"
                 }`}
               >
@@ -99,7 +99,8 @@ export default function Header() {
               </button>
 
               {solutionsOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                <div className="absolute top-full left-0 pt-0 w-72 z-50">
+                  <div className="bg-white rounded-xl shadow-xl border border-slate-200 py-2">
                   <Link 
                     href="/solutions/starlink-roof-mounts"
                     className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
@@ -130,6 +131,7 @@ export default function Header() {
                       <span className="text-xs text-slate-500">Classic rigger solution</span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -141,7 +143,7 @@ export default function Header() {
               onMouseLeave={() => setTechnicalOpen(false)}
             >
               <button 
-                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 ${
+                className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 py-4 ${
                   isTechnicalActive ? "text-navy" : "text-slate-700 hover:text-navy"
                 }`}
               >
@@ -151,7 +153,8 @@ export default function Header() {
               </button>
 
               {technicalOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
+                <div className="absolute top-full left-0 pt-0 w-72 z-50">
+                  <div className="bg-white rounded-xl shadow-xl border border-slate-200 py-2">
                   <Link 
                     href="/technical/wind-loading-charts"
                     className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
@@ -172,6 +175,7 @@ export default function Header() {
                       <span className="text-xs text-slate-500">Assembly instructions & safety</span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
