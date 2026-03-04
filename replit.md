@@ -40,7 +40,7 @@ This is a full-stack e-commerce/quoting website for **The Roof Mount Shop (RMS)*
 - `/product/:slug` - Kit detail pages (60/40 split, lightbox, What's in the Box, Quote button)
 - `/solutions/starlink-roof-mounts` - Starlink satellite dish mounting solutions
 - `/solutions/telecom-5g-small-cell` - 5G small cell and telecom antenna mounts
-- `/solutions/ballasted-tripod-mounts` - Classic ballasted tripod mount guide
+
 - `/solutions/defence-tactical` - Defence & tactical infrastructure (dark military theme, comms/surveillance/CCTV)
 - `/technical/wind-loading-charts` - Wind loading reference tables and BS EN 1991 guidance
 - `/technical/installation-guides` - Assembly instructions and safety documentation

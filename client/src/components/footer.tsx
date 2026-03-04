@@ -36,7 +36,7 @@ export default function Footer() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/solutions/starlink-roof-mounts" className="text-slate-400 hover:text-white transition-colors">Starlink Roof Mounts</Link></li>
                 <li><Link href="/solutions/telecom-5g-small-cell" className="text-slate-400 hover:text-white transition-colors">Telecom & 5G Small Cell</Link></li>
-                <li><Link href="/solutions/ballasted-tripod-mounts" className="text-slate-400 hover:text-white transition-colors">Ballasted Tripod Mounts</Link></li>
+
                 <li><Link href="/solutions/defence-tactical" className="text-slate-400 hover:text-white transition-colors">Defence & Tactical</Link></li>
               </ul>
             </div>
