@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Linkedin, Twitter, Facebook, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
 
@@ -28,18 +28,6 @@ export default function Footer() {
           <div className="flex items-center justify-center gap-2 text-slate-400 mb-8">
             <MapPin className="h-4 w-4" />
             <span className="text-sm">United Kingdom</span>
-          </div>
-          
-          <div className="flex justify-center space-x-6 mb-12">
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-linkedin">
-              <Linkedin className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
-            </Link>
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-twitter">
-              <Twitter className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
-            </Link>
-            <Link href="#" className="group p-3 bg-slate-800 rounded-full hover:bg-safety-orange transition-all duration-300" data-testid="social-facebook">
-              <Facebook className="h-6 w-6 text-slate-400 group-hover:text-white transition-colors" />
-            </Link>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 mb-12 text-left">
