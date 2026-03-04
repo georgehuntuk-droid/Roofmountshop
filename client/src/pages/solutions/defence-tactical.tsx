@@ -348,7 +348,7 @@ export default function DefenceTactical() {
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
                     <p className="text-xs text-[#6b7a5e] mb-4">Ideal for: Small cells, CCTV arrays, RF sensors</p>
-                    <Link href="/product/professional-125m-roof-mount">
+                    <Link href="/product/professional-125m-roof-mount-kit">
                       <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e]">
                         View Specifications <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
@@ -371,7 +371,7 @@ export default function DefenceTactical() {
                       <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-[#8fa87e]" /> 1200x1200mm footprint</li>
                     </ul>
                     <p className="text-xs text-[#6b7a5e] mb-4">Ideal for: Multi-antenna arrays, heavy payloads</p>
-                    <Link href="/product/heavy-duty-25m-roof-mount">
+                    <Link href="/product/professional-25m-roof-mount-kit">
                       <Button className="w-full bg-[#4f5d47] hover:bg-[#5d6e53] text-white border border-[#6b7a5e]">
                         View Specifications <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
