@@ -19,8 +19,8 @@ export default function FeaturedProducts() {
             <Skeleton className="h-6 w-96 mx-auto" />
           </div>
           <div className="flex justify-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl">
-              {[1, 2, 3].map((i) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+              {[1, 2, 3, 4].map((i) => (
                 <Skeleton key={i} className="h-80 rounded-lg" />
               ))}
             </div>
@@ -43,7 +43,7 @@ export default function FeaturedProducts() {
         </div>
 
         <div className="flex justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
