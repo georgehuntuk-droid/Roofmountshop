@@ -1,0 +1,44 @@
+interface QuoteRequestFormProps {
+  trigger?: React.ReactNode;
+  defaultProduct?: string;
+  defaultQuantity?: number;
+}
+
+function buildMailtoLink(product?: string, quantity?: number): string {
+  const to = "sales@roofmount.co.uk";
+  const subject = product
+    ? `Technical Quote Request — ${product}`
+    : "Technical Quote Request";
+
+  const lines = [
+    "Hi RMS Team,",
+    "",
+    "I'd like to request a technical quote for the following:",
+    "",
+    product ? `Product: ${product}` : "Product: [Please specify]",
+    quantity && quantity > 1 ? `Quantity: ${quantity}` : "Quantity: ",
+    "",
+    "Project Postcode: ",
+    "Company: ",
+    "Technical Requirements: ",
+    "",
+    "Please include delivery costs in the quotation.",
+    "",
+    "Kind regards,",
+  ];
+
+  const body = lines.join("\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export default function QuoteRequestForm({ trigger, defaultProduct, defaultQuantity }: QuoteRequestFormProps) {
+  const href = buildMailtoLink(defaultProduct, defaultQuantity);
+
+  return (
+    <a href={href}>
+      {trigger}
+    </a>
+  );
+}
+
+export { buildMailtoLink };

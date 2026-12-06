@@ -1,0 +1,35 @@
+I need to overhaul my website, "The Roof Mount Shop," to reflect that we are a premium UK manufacturer, not just a reseller. I need you to act as a senior industrial developer and UX designer to implement the following changes to the code and design.
+1. Branding & Visual Identity (The "Industrial" Look)
+Color Palette: Update the CSS variables. Move away from the default bright blue.
+Primary: #003366 (Deep Navy - Professional, Trust).
+Secondary: #2C3E50 (Slate Grey - Industrial).
+Accent/Buttons: #F39C12 (Safety Orange - High visibility for "Buy" buttons).
+Background: Keep clean white/light grey #F8F9FA.
+Logo Placeholder: I am generating a new logo separately. For now, replace the current image logo with a text-based logo in the header: "TRMS | Manufacturing" using a heavy, bold font (like Oswald or Roboto).
+Fonts: Update headings to a technical/industrial font (e.g., 'Roboto' or 'Oswald') and body text to 'Inter' or 'Open Sans' for readability.
+2. Homepage Messaging (Authority & Clarity)
+Hero Headline: Change to: "Industrial Non-Penetrating Roof Mounting Systems."
+Sub-Headline: Change to: "Direct from the Manufacturer. Galvanised to BS EN ISO 1461. Designed for Telecoms, Satellite, and heavy-duty Antenna applications."
+Key Benefits (Icons/Bullets under Hero):
+No Drilling Required (Protects Roof Warranty).
+Est. 5 Years – UK Manufactured.
+In Stock – Fast UK Delivery.
+Remove: Any references to "Zero Leaks" (it sounds unprofessional). Focus instead on "Non-penetrative" and "Membrane Friendly."
+3. Product Page Overhaul (Technical Focus)
+Data Presentation: Convert the paragraph text descriptions into a Technical Specifications Table:
+Material: Hot-dip Galvanised Steel.
+Pole Diameter: 76mm.
+Footprint: 1200mm x 1200mm (or relevant size).
+Application: Flat Roof / Commercial.
+Ballast: Standard 440x215mm blocks (Not Supplied).
+Ballast Note: Add a clear notice near the price: "Compatible with standard builder's merchant concrete blocks."
+Call to Action: Rename the "Buy Now" button to "Order Direct".
+4. SEO & Structure
+Page Titles: Update HTML <title> tags for better ranking.
+Use: "Non-Penetrating Roof Mounts | Direct from Manufacturer | TRMS"
+Meta Description: "Heavy-duty, galvanised steel roof mounts for telecoms and satellite. No drilling required. Manufactured in the UK."
+Footer: Update the footer text to: "© The Roof Mount Shop. Engineering & Fabrication. Serving the UK Telecoms Industry since 2019."
+5. "Quote" Section Update
+Change the "Request a Quote" section to "Trade & Bulk Enquiries."
+Text: "Need a custom fabrication or bulk pricing for a large project? Speak directly to our engineering team."
+Please apply these changes across the project.
