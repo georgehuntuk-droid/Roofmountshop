@@ -17,7 +17,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
+const rmsLogo = "/rms-roof-mount-shop-logo.png";
 
 export default function Header() {
   const [location] = useLocation();
