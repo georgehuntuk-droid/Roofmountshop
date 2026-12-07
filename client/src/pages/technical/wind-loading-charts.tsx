@@ -426,13 +426,12 @@ export default function WindLoadingCharts() {
               contact our technical team. We can provide guidance based on your location and equipment.
             </p>
             <QuoteRequestForm
+              size="lg"
+              className="bg-safety-orange px-8 py-4 text-lg font-semibold text-white hover:bg-safety-orange/90"
               defaultProduct="Wind Loading Enquiry — Technical Support"
-              trigger={
-                <Button size="lg" className="bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg px-8 py-4">
-                  Contact Technical Support
-                </Button>
-              }
-            />
+            >
+              Contact Technical Support
+            </QuoteRequestForm>
           </div>
         </section>
       </div>

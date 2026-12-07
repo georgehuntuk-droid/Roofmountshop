@@ -365,17 +365,13 @@ export default function ProductDetail() {
               {/* Request Technical Quote */}
               <div className="space-y-4">
                 <QuoteRequestForm
-                  trigger={
-                    <Button
-                      size="lg"
-                      className="w-full bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold text-lg py-6"
-                    >
-                      <FileText className="mr-2 h-5 w-5" />
-                      Request Technical Quote
-                    </Button>
-                  }
+                  size="lg"
+                  className="w-full bg-safety-orange py-6 text-lg font-semibold text-white hover:bg-safety-orange/90"
                   defaultProduct={product.sku + " - " + product.name}
-                />
+                >
+                  <FileText className="mr-2 h-5 w-5" />
+                  Request Technical Quote
+                </QuoteRequestForm>
                 
                 <Card className="border-navy/20">
                   <CardContent className="p-4 space-y-2">

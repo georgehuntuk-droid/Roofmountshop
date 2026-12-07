@@ -68,7 +68,13 @@ export default function Hero() {
               <Link href="/products">View Solutions</Link>
             </Button>
             
-            <QuoteRequestForm trigger={<Button variant="outline" size="lg" className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-navy px-8 py-4 text-lg font-semibold transition-all duration-300">Request Technical Quote</Button>} />
+            <QuoteRequestForm
+              variant="outline"
+              size="lg"
+              className="border-2 border-white bg-transparent px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-white hover:text-navy"
+            >
+              Request Technical Quote
+            </QuoteRequestForm>
           </div>
         </div>
       </div>

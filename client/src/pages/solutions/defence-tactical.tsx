@@ -42,14 +42,13 @@ export default function DefenceTactical() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <QuoteRequestForm
+                  size="lg"
+                  className="border border-[#6b7a5e] bg-[#4f5d47] px-8 py-6 text-lg font-semibold text-white hover:bg-[#5d6e53]"
                   defaultProduct="Defence & Tactical Infrastructure"
-                  trigger={
-                    <Button size="lg" className="bg-[#4f5d47] hover:bg-[#5d6e53] text-white font-semibold text-lg px-8 py-6 border border-[#6b7a5e]">
-                      <FileText className="mr-2 h-5 w-5" />
-                      Request Capability Statement
-                    </Button>
-                  }
-                />
+                >
+                  <FileText className="mr-2 h-5 w-5" />
+                  Request Capability Statement
+                </QuoteRequestForm>
                 <Link href="/products">
                   <Button size="lg" variant="outline" className="border-[#4a5568] text-[#c8d4bc] hover:bg-[#2d3748] hover:text-white font-semibold text-lg px-8 py-6 bg-transparent">
                     View All Mounts
@@ -419,14 +418,13 @@ export default function DefenceTactical() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <QuoteRequestForm
+                  size="lg"
+                  className="border border-[#6b7a5e] bg-[#4f5d47] px-8 py-6 text-lg font-semibold text-white hover:bg-[#5d6e53]"
                   defaultProduct="Defence & Tactical Infrastructure — Capability Statement"
-                  trigger={
-                    <Button size="lg" className="bg-[#4f5d47] hover:bg-[#5d6e53] text-white font-semibold text-lg px-8 py-6 border border-[#6b7a5e]">
-                      <FileText className="mr-2 h-5 w-5" />
-                      Request Capability Statement / Technical Quote
-                    </Button>
-                  }
-                />
+                >
+                  <FileText className="mr-2 h-5 w-5" />
+                  Request Capability Statement / Technical Quote
+                </QuoteRequestForm>
               </div>
               <p className="text-xs text-[#6b7a5e] mt-6">
                 Or email directly: <a href="mailto:sales@roofmountshop.co.uk" className="text-[#8fa87e] hover:text-white transition-colors">sales@roofmountshop.co.uk</a>

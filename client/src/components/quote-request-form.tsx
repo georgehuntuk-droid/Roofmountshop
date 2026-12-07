@@ -1,7 +1,12 @@
+import { Button, type ButtonProps } from "@/components/ui/button";
+
 interface QuoteRequestFormProps {
-  trigger?: React.ReactNode;
+  children: React.ReactNode;
   defaultProduct?: string;
   defaultQuantity?: number;
+  variant?: ButtonProps["variant"];
+  size?: ButtonProps["size"];
+  className?: string;
 }
 
 function buildMailtoLink(product?: string, quantity?: number): string {
@@ -31,13 +36,20 @@ function buildMailtoLink(product?: string, quantity?: number): string {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export default function QuoteRequestForm({ trigger, defaultProduct, defaultQuantity }: QuoteRequestFormProps) {
+export default function QuoteRequestForm({
+  children,
+  defaultProduct,
+  defaultQuantity,
+  variant,
+  size,
+  className,
+}: QuoteRequestFormProps) {
   const href = buildMailtoLink(defaultProduct, defaultQuantity);
 
   return (
-    <a href={href}>
-      {trigger}
-    </a>
+    <Button asChild variant={variant} size={size} className={className}>
+      <a href={href}>{children}</a>
+    </Button>
   );
 }
 
