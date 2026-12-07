@@ -19,7 +19,7 @@ export default function Privacy() {
             
             <div className="prose prose-slate max-w-none" data-testid="privacy-content">
               <p className="text-slate-600 mb-6">
-                Last updated: November 2025
+                Last updated: December 2026
               </p>
 
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">1. Who We Are</h2>
@@ -82,7 +82,24 @@ export default function Privacy() {
                 These cookies do not track you for advertising purposes.
               </p>
 
-              <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">8. Contact</h2>
+              <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">8. Website Analytics</h2>
+              <p className="text-slate-700 mb-4">
+                We use Vercel Web Analytics to understand aggregated site usage. It may process page paths,
+                referrers, broad location, and device or browser details. Vercel states that its analytics
+                does not use third-party cookies or cross-site tracking identifiers; a hash-based visitor
+                identifier is discarded after 24 hours. We remove query strings from tracked URLs and do not
+                record page views on order confirmation pages. See Vercel&apos;s{" "}
+                <a
+                  href="https://vercel.com/docs/analytics/privacy-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline"
+                >
+                  privacy and compliance information
+                </a>.
+              </p>
+
+              <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">9. Contact</h2>
               <p className="text-slate-700 mb-4">
                 For any privacy-related enquiries, please contact us at:
               </p>

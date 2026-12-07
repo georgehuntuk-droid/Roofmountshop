@@ -1,3 +1,4 @@
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import { Switch, Route } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
@@ -20,6 +21,13 @@ import DefenceTactical from "@/pages/solutions/defence-tactical";
 
 import WindLoadingCharts from "@/pages/technical/wind-loading-charts";
 import InstallationGuides from "@/pages/technical/installation-guides";
+
+function beforeSendAnalyticsEvent(event: BeforeSendEvent) {
+  const url = event.url.split(/[?#]/, 1)[0];
+  if (url.includes("/order-success")) return null;
+
+  return { ...event, url };
+}
 
 function Router() {
   return (
@@ -51,6 +59,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <Analytics beforeSend={beforeSendAnalyticsEvent} />
       </TooltipProvider>
     </QueryClientProvider>
   );
