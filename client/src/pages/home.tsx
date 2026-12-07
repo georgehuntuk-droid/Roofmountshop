@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="NPRM Roof Mounts UK | Non-Penetrating Systems | RMS"
-        description="UK manufacturer of NPRM non-penetrating roof mounts for telecoms, satellite and antenna equipment. Explore roof mounting systems, wind-loading guidance and installation support."
+        title="The Roof Mount Shop | NPRM Non-Penetrating Roof Mounts UK"
+        description="The Roof Mount Shop manufactures NPRM non-penetrating roof mounts in the UK for telecoms, satellite and antenna systems. Explore products and technical support."
         keywords="NPRM, non-penetrating roof mount, roof mounting systems UK, telecoms roof mount, satellite mount, antenna mount, UK manufacturer, RMS"
         canonicalUrl="https://www.roofmountshop.co.uk/"
-        ogTitle="NPRM Roof Mounts UK | Non-Penetrating Systems | RMS"
-        ogDescription="UK-manufactured NPRM non-penetrating roof mounting systems for telecoms, satellite and antenna equipment."
+        ogTitle="The Roof Mount Shop | NPRM Non-Penetrating Roof Mounts UK"
+        ogDescription="The Roof Mount Shop manufactures NPRM non-penetrating roof mounts in the UK for telecoms, satellite and antenna systems."
         ogUrl="https://www.roofmountshop.co.uk/"
       />
       <Header />

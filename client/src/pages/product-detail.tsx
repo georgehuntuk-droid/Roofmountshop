@@ -50,10 +50,10 @@ export default function ProductDetail() {
   });
 
   useSEO({
-    title: product ? `${product.name} | NPRM Roof Mounts UK | RMS` : `NPRM Roof Mount Systems | The Roof Mount Shop`,
+    title: product ? `${product.name} | The Roof Mount Shop` : `NPRM Roof Mounts | The Roof Mount Shop`,
     description: product ? `${product.description.slice(0, 130)}... UK-manufactured NPRM non-penetrating roof mount. Request a quote.` : `UK-manufactured NPRM non-penetrating roof mounting systems.`,
     keywords: product ? `${product.name}, ${product.sku}, NPRM roof mount, non-penetrating mount, UK manufacturer, telecoms, antenna mount` : `NPRM roof mount, non-penetrating roof mount, UK manufacturer`,
-    ogTitle: product ? `${product.name} | NPRM Roof Mounts UK` : `NPRM Roof Mount Systems | The Roof Mount Shop`,
+    ogTitle: product ? `${product.name} | The Roof Mount Shop` : `NPRM Roof Mounts | The Roof Mount Shop`,
     ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
     ogType: "product",
     ogUrl: `https://www.roofmountshop.co.uk/product/${slug}`,

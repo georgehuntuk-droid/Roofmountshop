@@ -33,12 +33,12 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="NPRM Roof Mounts | UK Non-Penetrating Systems | RMS"
-        description="Browse UK-manufactured NPRM non-penetrating roof mount systems for telecoms, satellite and antenna applications. Compare professional, heavy-duty and compact kits."
+        title="NPRM Roof Mounts UK | The Roof Mount Shop"
+        description="Browse UK-manufactured NPRM non-penetrating roof mount systems from The Roof Mount Shop. Compare professional, heavy-duty and compact kits for telecoms, satellite and antenna use."
         keywords="NPRM roof mounts, non-penetrating roof mounts, UK roof mounting systems, telecoms mounting, antenna mount, satellite mount, RMS"
         canonicalUrl="https://www.roofmountshop.co.uk/products"
-        ogTitle="UK-Made NPRM Non-Penetrating Roof Mounts"
-        ogDescription="Compare UK-manufactured roof mounting systems for telecoms, satellite and antenna equipment."
+        ogTitle="NPRM Roof Mounts UK | The Roof Mount Shop"
+        ogDescription="Compare UK-manufactured NPRM roof mounting systems from The Roof Mount Shop."
         ogUrl="https://www.roofmountshop.co.uk/products"
       />
       <Header />

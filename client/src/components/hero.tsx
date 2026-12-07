@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="max-w-4xl">
           <div className="mb-6">
             <span className="inline-block px-4 py-2 bg-safety-orange text-white rounded-full text-sm font-semibold tracking-wide uppercase">
-              Direct from Manufacturer
+              The Roof Mount Shop | UK Manufacturer
             </span>
           </div>
           
@@ -30,8 +30,8 @@ export default function Hero() {
           </h1>
           
           <p className="text-xl lg:text-2xl mb-8 text-slate-200 leading-relaxed max-w-3xl font-body">
-            UK-manufactured NPRM (non-penetrating roof mount) systems for telecoms, satellite and antenna equipment. S355 structural steel, galvanised to BS EN ISO 1461.
-            <span className="text-slate-300 block mt-2">Trusted by telecoms riggers and installation contractors across the UK.</span>
+            The Roof Mount Shop manufactures NPRM (non-penetrating roof mount) systems for telecoms, satellite and antenna equipment. Made from S355 structural steel and galvanised to BS EN ISO 1461.
+            <span className="text-slate-300 block mt-2">Designed for telecoms, satellite and antenna installations across the UK.</span>
           </p>
           
           {/* Key Benefits */}

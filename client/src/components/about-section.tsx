@@ -7,16 +7,16 @@ export default function AboutSection() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-navy mb-4">
-              About RMS Engineering
+              About The Roof Mount Shop
             </h2>
             <div className="w-20 h-1 bg-safety-orange mx-auto mb-6"></div>
           </div>
 
           <div className="prose prose-slate max-w-none text-center mb-12">
             <p className="text-lg text-slate-700 leading-relaxed">
-              RMS Engineering specialises in non-penetrating mounting solutions for the 
-              Telecoms and ISP sectors. We design and fabricate our galvanised steel mounts 
-              in-house to ensure industrial-grade quality.
+              The Roof Mount Shop supplies non-penetrating roof mount (NPRM) systems for the
+              UK telecoms and ISP sectors. Our galvanised steel mounts are designed and
+              fabricated in-house.
             </p>
           </div>
 
