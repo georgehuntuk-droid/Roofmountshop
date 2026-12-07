@@ -3,7 +3,7 @@ import { FileText, Mail } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SEOHead } from "@/components/seo-head";
 
@@ -97,10 +97,10 @@ export default function RequestQuote() {
       <main className="min-h-screen bg-slate-50 px-4 py-12">
         <Card className="mx-auto w-full max-w-3xl">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-heading text-2xl text-navy">
+            <h1 className="flex items-center gap-2 font-heading text-2xl text-navy">
               <FileText className="h-6 w-6 text-safety-orange" />
               Request a Technical Quote
-            </CardTitle>
+            </h1>
             <p className="text-slate-600">
               Share your contact details, equipment requirements and project location so our team can prepare your quote.
             </p>
