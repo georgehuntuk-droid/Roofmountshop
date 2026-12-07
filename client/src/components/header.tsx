@@ -51,11 +51,11 @@ export default function Header() {
       <div className="container mx-auto px-4 relative">
         <div className="flex items-center justify-between py-2">
           {/* Oversized Logo */}
-          <Link href="/" className="flex items-center group relative -mt-8 z-10">
+          <Link href="/" className="group flex shrink-0 items-center">
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="h-[120px] w-auto object-contain drop-shadow-xl"
+              className="block h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-none md:h-16"
               data-testid="header-logo"
             />
           </Link>

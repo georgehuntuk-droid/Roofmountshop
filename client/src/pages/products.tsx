@@ -56,20 +56,12 @@ export default function Products() {
             <p className="text-slate-600 text-lg">
               Browse UK-manufactured NPRM (non-penetrating roof mount) systems. Galvanised to BS EN ISO 1461.
             </p>
-            <div className="mt-4 space-y-2">
-              <h2 className="text-xl font-semibold text-slate-700">Available Products:</h2>
-              <ul className="text-slate-600 space-y-1">
-                <li>• Professional 1.25M Roof Mount Kit - Compact industrial mounting solution</li>
-                <li>• Professional 2.5M Roof Mount Kit - Heavy-duty commercial mounting system</li>
-                <li>• Compact Mini Mount Kit - Space-saving mounting for smaller applications</li>
-              </ul>
-            </div>
           </div>
 
           {/* Controls */}
           <div className="flex justify-end items-center gap-4 mb-8">
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-48">
+              <SelectTrigger className="w-48" aria-label="Sort products">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -81,14 +73,24 @@ export default function Products() {
 
             <div className="flex border rounded-md">
               <button
+                type="button"
+                aria-label="Grid view"
+                aria-pressed={viewMode === "grid"}
                 onClick={() => setViewMode("grid")}
-                className={`p-2 ${viewMode === "grid" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
+                className={`rounded-l-md p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safety-orange ${
+                  viewMode === "grid" ? "bg-primary text-white" : "bg-white text-slate-600"
+                }`}
               >
                 <Grid className="h-4 w-4" />
               </button>
               <button
+                type="button"
+                aria-label="List view"
+                aria-pressed={viewMode === "list"}
                 onClick={() => setViewMode("list")}
-                className={`p-2 ${viewMode === "list" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
+                className={`rounded-r-md p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safety-orange ${
+                  viewMode === "list" ? "bg-primary text-white" : "bg-white text-slate-600"
+                }`}
               >
                 <List className="h-4 w-4" />
               </button>

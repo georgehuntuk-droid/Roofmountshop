@@ -11,7 +11,7 @@ interface ProductGridProps {
 export default function ProductGrid({ products, isLoading, viewMode = "grid" }: ProductGridProps) {
   if (isLoading) {
     return (
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {Array.from({ length: 12 }).map((_, i) => (
           <Skeleton key={i} className="h-80 rounded-lg" />
         ))}
@@ -28,8 +28,8 @@ export default function ProductGrid({ products, isLoading, viewMode = "grid" }: 
     );
   }
 
-  const gridClass = viewMode === "grid" 
-    ? "grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+  const gridClass = viewMode === "grid"
+    ? "grid grid-cols-1 gap-6 md:grid-cols-2"
     : "grid grid-cols-1 gap-4";
 
   return (
