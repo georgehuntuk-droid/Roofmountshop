@@ -131,7 +131,7 @@ export default function OrderSuccess() {
             <h3 className="text-xl font-semibold text-slate-800 mb-4">Payment Complete</h3>
             <p className="text-slate-600 mb-6">
               A payment confirmation has been sent to your email address.
-              For any questions, contact us at sales@roofmount.co.uk
+              For any questions, contact us at sales@roofmountshop.co.uk
             </p>
             <Button onClick={() => setLocation("/")} size="lg">
               <ArrowLeft className="mr-2 h-4 w-4" />

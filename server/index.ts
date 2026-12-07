@@ -17,11 +17,11 @@ app.use(cors({
       return callback(null, true);
     }
     
-    // In production, allow roofmount.co.uk and any subdomain, plus Replit domains
+    // In production, allow the shop domain and Replit domains
     const allowedOrigins = [
-      'https://roofmount.co.uk',
-      'https://www.roofmount.co.uk',
-      /^https:\/\/.*\.roofmount\.co\.uk$/,
+      'https://roofmountshop.co.uk',
+      'https://www.roofmountshop.co.uk',
+      /^https:\/\/.*\.roofmountshop\.co\.uk$/,
       /^https:\/\/.*\.replit\.app$/,
       /^https:\/\/.*\.repl\.co$/
     ];

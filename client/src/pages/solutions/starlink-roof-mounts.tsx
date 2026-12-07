@@ -14,10 +14,10 @@ export default function StarlinkRoofMounts() {
     title: "Starlink Roof Mounts - Non-Penetrating Satellite Mounts | The Roof Mount Shop",
     description: "Purpose-built non-penetrating roof mounts for Starlink satellite dishes. No drilling, no roof damage. Galvanised steel, ballasted design. UK manufactured and shipped direct.",
     keywords: "starlink roof mount, starlink dish mount, starlink flat roof mount, non-penetrating starlink mount, starlink antenna mount, satellite roof mount UK",
-    canonicalUrl: "https://roofmount.co.uk/solutions/starlink-roof-mounts",
+    canonicalUrl: "https://www.roofmountshop.co.uk/solutions/starlink-roof-mounts",
     ogTitle: "Starlink Roof Mounts - Non-Penetrating | The Roof Mount Shop",
     ogDescription: "Purpose-built non-penetrating roof mounts for Starlink satellite dishes. No drilling required. UK manufactured.",
-    ogUrl: "https://roofmount.co.uk/solutions/starlink-roof-mounts"
+    ogUrl: "https://www.roofmountshop.co.uk/solutions/starlink-roof-mounts"
   });
 
   return (

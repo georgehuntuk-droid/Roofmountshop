@@ -40,7 +40,7 @@ export default function Pay() {
       }
     },
     onError: () => {
-      setError("Failed to create payment session. Please try again or contact sales@roofmount.co.uk.");
+      setError("Failed to create payment session. Please try again or contact sales@roofmountshop.co.uk.");
     },
   });
 

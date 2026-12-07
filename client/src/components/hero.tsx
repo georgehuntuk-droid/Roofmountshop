@@ -25,12 +25,12 @@ export default function Hero() {
           </div>
           
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight">
-            Precision Engineered Roof Solutions
-            <span className="text-safety-orange block">for UK Telecom & Aviation</span>
+            NPRM Non-Penetrating Roof Mount Systems
+            <span className="text-safety-orange block">for UK Telecoms & Antenna Sites</span>
           </h1>
           
           <p className="text-xl lg:text-2xl mb-8 text-slate-200 leading-relaxed max-w-3xl font-body">
-            Aviation-grade mounting systems with full material traceability. S355 structural grade steel, galvanised to BS EN ISO 1461.
+            UK-manufactured NPRM (non-penetrating roof mount) systems for telecoms, satellite and antenna equipment. S355 structural steel, galvanised to BS EN ISO 1461.
             <span className="text-slate-300 block mt-2">Trusted by telecoms riggers and installation contractors across the UK.</span>
           </p>
           

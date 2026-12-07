@@ -33,13 +33,13 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="Industrial Roof Mount Products | RMS Roof Mount Systems UK"
-        description="Browse our complete collection of non-penetrating roof mounting solutions. RMS-125 Standard, RMS-250 Heavy Duty, RMS-MINI Compact. UK manufactured. Galvanised to BS EN ISO 1461."
-        keywords="industrial roof mount products, non-penetrating mounts, UK manufacturer, telecoms mounting, antenna mount, satellite mount, roof mounting kits, RMS"
-        canonicalUrl="https://roofmount.co.uk/products"
-        ogTitle="Industrial Roof Mount Products | RMS Roof Mount Systems"
-        ogDescription="UK manufactured non-penetrating roof mounting solutions. Direct from manufacturer. Fast UK delivery."
-        ogUrl="https://roofmount.co.uk/products"
+        title="NPRM Roof Mounts | UK Non-Penetrating Systems | RMS"
+        description="Browse UK-manufactured NPRM non-penetrating roof mount systems for telecoms, satellite and antenna applications. Compare professional, heavy-duty and compact kits."
+        keywords="NPRM roof mounts, non-penetrating roof mounts, UK roof mounting systems, telecoms mounting, antenna mount, satellite mount, RMS"
+        canonicalUrl="https://www.roofmountshop.co.uk/products"
+        ogTitle="UK-Made NPRM Non-Penetrating Roof Mounts"
+        ogDescription="Compare UK-manufactured roof mounting systems for telecoms, satellite and antenna equipment."
+        ogUrl="https://www.roofmountshop.co.uk/products"
       />
       <Header />
       
@@ -51,10 +51,10 @@ export default function Products() {
           {/* Page Header */}
           <div className="mb-8">
             <h1 className="font-heading text-3xl font-bold text-navy mb-2">
-              Industrial Roof Mount Products
+              NPRM Non-Penetrating Roof Mount Systems
             </h1>
             <p className="text-slate-600 text-lg">
-              Browse our complete collection of non-penetrating roof mounting solutions. UK manufactured. Galvanised to BS EN ISO 1461.
+              Browse UK-manufactured NPRM (non-penetrating roof mount) systems. Galvanised to BS EN ISO 1461.
             </p>
             <div className="mt-4 space-y-2">
               <h2 className="text-xl font-semibold text-slate-700">Available Products:</h2>

@@ -1,12 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Allow search engines to crawl all content
-Allow: /products
-Allow: /product/*
-
-# Sitemap location
-Sitemap: https://roofmount.co.uk/sitemap.xml
-
-# Crawl-delay to be polite to search engines
-Crawl-delay: 1
+Sitemap: https://www.roofmountshop.co.uk/sitemap.xml

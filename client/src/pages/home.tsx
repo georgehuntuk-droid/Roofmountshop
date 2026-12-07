@@ -12,13 +12,13 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="RMS | Roof Mount Systems - Industrial Non-Penetrating Roof Mounts | UK Manufacturer"
-        description="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Galvanised to BS EN ISO 1461. Telecoms, satellite, and heavy-duty antenna applications."
-        keywords="roof mount, non-penetrating mount, UK manufacturer, telecoms mounting, antenna mount, satellite mount, industrial roof mount, RMS, roof mounting systems"
-        canonicalUrl="https://roofmount.co.uk/"
-        ogTitle="RMS | Roof Mount Systems - Industrial Non-Penetrating Roof Mounts"
-        ogDescription="UK manufacturer of industrial non-penetrating roof mounting systems. Direct from manufacturer. Fast UK delivery."
-        ogUrl="https://roofmount.co.uk/"
+        title="NPRM Roof Mounts UK | Non-Penetrating Systems | RMS"
+        description="UK manufacturer of NPRM non-penetrating roof mounts for telecoms, satellite and antenna equipment. Explore roof mounting systems, wind-loading guidance and installation support."
+        keywords="NPRM, non-penetrating roof mount, roof mounting systems UK, telecoms roof mount, satellite mount, antenna mount, UK manufacturer, RMS"
+        canonicalUrl="https://www.roofmountshop.co.uk/"
+        ogTitle="NPRM Roof Mounts UK | Non-Penetrating Systems | RMS"
+        ogDescription="UK-manufactured NPRM non-penetrating roof mounting systems for telecoms, satellite and antenna equipment."
+        ogUrl="https://www.roofmountshop.co.uk/"
       />
       <Header />
       <Hero />

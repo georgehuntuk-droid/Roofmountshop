@@ -15,10 +15,10 @@ export default function InstallationGuides() {
     title: "Installation Guides - Roof Mount Assembly Instructions | The Roof Mount Shop",
     description: "Step-by-step installation guides for RMS non-penetrating roof mounts. Download assembly instructions for the RMS-125 and RMS-250. Safety guidance and best practices for flat roof installations.",
     keywords: "roof mount installation guide, non-penetrating mount assembly, RMS-125 instructions, RMS-250 assembly guide, flat roof antenna installation, roof mount setup guide",
-    canonicalUrl: "https://roofmount.co.uk/technical/installation-guides",
+    canonicalUrl: "https://www.roofmountshop.co.uk/technical/installation-guides",
     ogTitle: "Installation Guides | The Roof Mount Shop",
     ogDescription: "Download assembly instructions for RMS non-penetrating roof mounts. Step-by-step guides with safety information.",
-    ogUrl: "https://roofmount.co.uk/technical/installation-guides"
+    ogUrl: "https://www.roofmountshop.co.uk/technical/installation-guides"
   });
 
   return (
@@ -288,7 +288,7 @@ export default function InstallationGuides() {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a 
-                href="mailto:sales@roofmount.co.uk" 
+                href="mailto:sales@roofmountshop.co.uk"
                 className="inline-flex items-center px-8 py-4 bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold rounded-lg text-lg transition-colors"
               >
                 Contact Technical Support

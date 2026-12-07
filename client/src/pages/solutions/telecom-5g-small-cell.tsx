@@ -15,10 +15,10 @@ export default function Telecom5gSmallCell() {
     title: "Telecom & 5G Small Cell Roof Mounts - Non-Penetrating | The Roof Mount Shop",
     description: "Heavy-duty non-penetrating roof mounts for 5G small cells, telecom antennas, and wireless infrastructure. Galvanised steel, UK manufactured. Designed for MNO and ISP deployments.",
     keywords: "5G small cell mount, telecom roof mount, non-penetrating antenna mount, small cell installation, wireless infrastructure mount, MNO roof mount, ISP antenna mount, 5G deployment UK",
-    canonicalUrl: "https://roofmount.co.uk/solutions/telecom-5g-small-cell",
+    canonicalUrl: "https://www.roofmountshop.co.uk/solutions/telecom-5g-small-cell",
     ogTitle: "Telecom & 5G Small Cell Roof Mounts | The Roof Mount Shop",
     ogDescription: "Heavy-duty non-penetrating roof mounts for 5G small cells and telecom antennas. UK manufactured. Galvanised to BS EN ISO 1461.",
-    ogUrl: "https://roofmount.co.uk/solutions/telecom-5g-small-cell"
+    ogUrl: "https://www.roofmountshop.co.uk/solutions/telecom-5g-small-cell"
   });
 
   return (
@@ -264,7 +264,7 @@ export default function Telecom5gSmallCell() {
                 </h3>
                 <p className="text-slate-700 leading-relaxed">
                   Yes. For MNO rollouts, WISP deployments, and orders of 10+ units, please contact 
-                  us at sales@roofmount.co.uk for volume pricing and lead time information.
+                  us at sales@roofmountshop.co.uk for volume pricing and lead time information.
                 </p>
               </div>
             </div>

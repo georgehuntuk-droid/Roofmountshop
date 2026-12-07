@@ -1,12 +1,12 @@
-import React from 'react';
+import { SITE_URL } from "@/lib/seo";
 
 interface OrganizationStructuredDataProps {
   name?: string;
   url?: string;
   logo?: string;
   description?: string;
-  telephone?: string;
   email?: string;
+  sameAs?: string[];
   address?: {
     streetAddress?: string;
     addressLocality?: string;
@@ -27,47 +27,44 @@ interface ProductStructuredDataProps {
 }
 
 export function OrganizationStructuredData({
-  name = "RMS Roof Mount Systems",
-  url = "https://roofmount.co.uk",
-  logo = "https://roofmount.co.uk/logo.png",
-  description = "UK manufacturer of industrial non-penetrating roof mounting systems",
-  telephone = "+44 (0) 1234 567890",
-  email = "sales@roofmount.co.uk",
-  address = {
-    addressCountry: "GB"
-  }
+  name = "The Roof Mount Shop",
+  url = SITE_URL,
+  logo = `${SITE_URL}/rms-roof-mount-shop-logo.png`,
+  description = "UK manufacturer of NPRM non-penetrating roof mounting systems",
+  email = "sales@roofmountshop.co.uk",
+  address,
+  sameAs = [],
 }: OrganizationStructuredDataProps) {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": name,
-    "url": url,
+    "url": url || SITE_URL,
     "logo": logo,
     "description": description,
-    "telephone": telephone,
     "email": email,
-    "address": {
-      "@type": "PostalAddress",
-      ...address
-    },
-    "sameAs": [
-      url
-    ]
+    ...(address && {
+      "address": {
+        "@type": "PostalAddress",
+        ...address
+      }
+    }),
+    ...(sameAs.length > 0 && { sameAs })
   };
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(organizationSchema)
+        __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c")
       }}
     />
   );
 }
 
-export function ProductStructuredData({ 
-  product, 
-  url = `https://roofmount.co.uk/product/${product.sku}` 
+export function ProductStructuredData({
+  product,
+  url = `${SITE_URL}/product/${product.sku}`
 }: ProductStructuredDataProps) {
   const productSchema = {
     "@context": "https://schema.org",
@@ -75,21 +72,11 @@ export function ProductStructuredData({
     "name": product.name,
     "description": product.description,
     "sku": product.sku,
-    "image": product.imageUrl,
+    ...(product.imageUrl && { "image": new URL(product.imageUrl, SITE_URL).href }),
     "url": url,
     "brand": {
       "@type": "Brand",
       "name": "RMS Roof Mount Systems"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": parseFloat(product.price),
-      "priceCurrency": "GBP",
-      "availability": "https://schema.org/InStock",
-      "seller": {
-        "@type": "Organization",
-        "name": "RMS Engineering"
-      }
     },
     "category": "Roof Mounting Systems"
   };
@@ -98,7 +85,7 @@ export function ProductStructuredData({
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(productSchema)
+        __html: JSON.stringify(productSchema).replace(/</g, "\\u003c")
       }}
     />
   );
@@ -108,30 +95,26 @@ export function WebsiteStructuredData() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "RMS | Roof Mount Systems",
-    "url": "https://roofmount.co.uk",
-    "description": "UK manufacturer of industrial non-penetrating roof mounting systems",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://roofmount.co.uk/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "name": "The Roof Mount Shop",
+    "url": SITE_URL,
+    "description": "UK manufacturer of NPRM non-penetrating roof mounting systems",
+    "inLanguage": "en-GB"
   };
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(websiteSchema)
+        __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c")
       }}
     />
   );
 }
 
-export function BreadcrumbStructuredData({ 
-  items 
-}: { 
-  items: Array<{ name: string; url: string }> 
+export function BreadcrumbStructuredData({
+  items
+}: {
+  items: Array<{ name: string; url: string }>
 }) {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -148,7 +131,7 @@ export function BreadcrumbStructuredData({
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(breadcrumbSchema)
+        __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")
       }}
     />
   );

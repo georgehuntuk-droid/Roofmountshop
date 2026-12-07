@@ -1,33 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://roofmount.co.uk/</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.roofmountshop.co.uk/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://roofmount.co.uk/products</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.roofmountshop.co.uk/products</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://roofmount.co.uk/product/professional-125m-roof-mount-kit</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.roofmountshop.co.uk/product/compact-mini-mount-kit</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://roofmount.co.uk/product/professional-25m-roof-mount-kit</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.roofmountshop.co.uk/product/professional-125m-roof-mount-kit</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://roofmount.co.uk/product/compact-mini-mount-kit</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.roofmountshop.co.uk/product/professional-25m-roof-mount-kit</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/product/hd-3m-roof-mount-kit</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/solutions/starlink-roof-mounts</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/solutions/telecom-5g-small-cell</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/solutions/defence-tactical</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/technical/wind-loading-charts</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/technical/installation-guides</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://www.roofmountshop.co.uk/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

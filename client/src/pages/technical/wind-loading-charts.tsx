@@ -12,10 +12,10 @@ export default function WindLoadingCharts() {
     title: "Wind Loading Charts for Roof Mounts - Ballast Calculation Guide | The Roof Mount Shop",
     description: "Wind loading reference charts for non-penetrating roof mounts. Understand ballast requirements based on UK wind zones, roof height, and equipment wind area. BS EN 1991 guidance.",
     keywords: "wind loading chart, roof mount ballast calculation, wind load antenna mount, BS 6399, BS EN 1991, ballast weight calculator, non-penetrating mount wind rating, UK wind zones",
-    canonicalUrl: "https://roofmount.co.uk/technical/wind-loading-charts",
+    canonicalUrl: "https://www.roofmountshop.co.uk/technical/wind-loading-charts",
     ogTitle: "Wind Loading Charts for Roof Mounts | The Roof Mount Shop",
     ogDescription: "Reference charts for calculating ballast requirements on non-penetrating roof mounts. UK wind zone guidance.",
-    ogUrl: "https://roofmount.co.uk/technical/wind-loading-charts"
+    ogUrl: "https://www.roofmountshop.co.uk/technical/wind-loading-charts"
   });
 
   return (

@@ -37,10 +37,10 @@ export default function ContactSection() {
                     Email Our Engineering Team
                   </p>
                   <a 
-                    href="mailto:sales@roofmount.co.uk" 
+                    href="mailto:sales@roofmountshop.co.uk"
                     className="text-3xl font-bold text-navy hover:text-safety-orange transition-colors"
                   >
-                    sales@roofmount.co.uk
+                    sales@roofmountshop.co.uk
                   </a>
                 </div>
               </div>

@@ -13,10 +13,10 @@ export default function DefenceTactical() {
     title: "Defence & Tactical Infrastructure - Non-Penetrating Roof Mounts | The Roof Mount Shop",
     description: "Tactical communication and surveillance mounting solutions for defence and security applications. Rapid deployment, zero-footprint non-penetrating mounts built from S355 structural steel with full material traceability.",
     keywords: "defence roof mount, tactical antenna mount, military roof mount, rapid deployment mount, surveillance mount, CCTV roof mount, tactical communications, non-penetrating mount defence",
-    canonicalUrl: "https://roofmount.co.uk/solutions/defence-tactical",
+    canonicalUrl: "https://www.roofmountshop.co.uk/solutions/defence-tactical",
     ogTitle: "Defence & Tactical Infrastructure - Non-Penetrating Mounts | The Roof Mount Shop",
     ogDescription: "Tactical communication and surveillance mounting solutions. Rapid deployment, zero-footprint, S355 steel. Full material traceability for defence procurement.",
-    ogUrl: "https://roofmount.co.uk/solutions/defence-tactical"
+    ogUrl: "https://www.roofmountshop.co.uk/solutions/defence-tactical"
   });
 
   return (
@@ -429,7 +429,7 @@ export default function DefenceTactical() {
                 />
               </div>
               <p className="text-xs text-[#6b7a5e] mt-6">
-                Or email directly: <a href="mailto:sales@roofmount.co.uk" className="text-[#8fa87e] hover:text-white transition-colors">sales@roofmount.co.uk</a>
+                Or email directly: <a href="mailto:sales@roofmountshop.co.uk" className="text-[#8fa87e] hover:text-white transition-colors">sales@roofmountshop.co.uk</a>
               </p>
             </div>
           </div>

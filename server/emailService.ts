@@ -25,7 +25,7 @@ export async function sendOrderStatusEmail(order: Order, newStatus: string): Pro
     const emailData = generateOrderStatusEmail(order, newStatus);
     
     const mailOptions = {
-      from: 'sales@roofmount.co.uk',
+      from: 'sales@roofmountshop.co.uk',
       to: order.customerEmail,
       subject: emailData.subject,
       html: emailData.html,
@@ -125,14 +125,14 @@ function generateOrderStatusEmail(order: Order, status: string): EmailData {
         
         <p><strong>Next Steps:</strong> ${statusInfo.nextSteps}</p>
         
-        <p>If you have any questions about your order, please don't hesitate to contact us at sales@roofmount.co.uk or call us during business hours.</p>
+        <p>If you have any questions about your order, please don't hesitate to contact us at sales@roofmountshop.co.uk or call us during business hours.</p>
         
         <p>Best regards,<br>The RoofMount Team</p>
       </div>
       
       <div class="footer">
         <p>RoofMount - Professional Mounting Solutions</p>
-        <p>Email: sales@roofmount.co.uk | Web: roofmount.co.uk</p>
+        <p>Email: sales@roofmountshop.co.uk | Web: www.roofmountshop.co.uk</p>
       </div>
     </body>
     </html>

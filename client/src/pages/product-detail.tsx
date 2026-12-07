@@ -50,13 +50,14 @@ export default function ProductDetail() {
   });
 
   useSEO({
-    title: product ? `${product.name} - UK Industrial Roof Mounts | RMS Roof Mount Systems` : `Product Details - RMS Roof Mount Systems`,
-    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
-    keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount, RMS` : `roof mount, non-penetrating mount, UK manufacturer, RMS`,
-    ogTitle: product ? `${product.name} | RMS Roof Mount Systems` : `Product | RMS Roof Mount Systems`,
+    title: product ? `${product.name} | NPRM Roof Mounts UK | RMS` : `NPRM Roof Mount Systems | The Roof Mount Shop`,
+    description: product ? `${product.description.slice(0, 130)}... UK-manufactured NPRM non-penetrating roof mount. Request a quote.` : `UK-manufactured NPRM non-penetrating roof mounting systems.`,
+    keywords: product ? `${product.name}, ${product.sku}, NPRM roof mount, non-penetrating mount, UK manufacturer, telecoms, antenna mount` : `NPRM roof mount, non-penetrating roof mount, UK manufacturer`,
+    ogTitle: product ? `${product.name} | NPRM Roof Mounts UK` : `NPRM Roof Mount Systems | The Roof Mount Shop`,
     ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
-    ogUrl: `https://roofmount.co.uk/product/${slug}`,
-    canonicalUrl: `https://roofmount.co.uk/product/${slug}`
+    ogType: "product",
+    ogUrl: `https://www.roofmountshop.co.uk/product/${slug}`,
+    canonicalUrl: `https://www.roofmountshop.co.uk/product/${slug}`
   });
 
   if (isLoading) {
@@ -99,13 +100,13 @@ export default function ProductDetail() {
     <>
       <ProductStructuredData 
         product={product} 
-        productUrl={`https://roofmount.co.uk/product/${slug}`} 
+        productUrl={`https://www.roofmountshop.co.uk/product/${slug}`}
       />
       <BreadcrumbStructuredData 
         items={[
-          { name: "Home", url: "https://roofmount.co.uk/" },
-          { name: "Products", url: "https://roofmount.co.uk/products" },
-          { name: product.name, url: `https://roofmount.co.uk/product/${slug}` }
+          { name: "Home", url: "https://www.roofmountshop.co.uk/" },
+          { name: "Products", url: "https://www.roofmountshop.co.uk/products" },
+          { name: product.name, url: `https://www.roofmountshop.co.uk/product/${slug}` }
         ]}
       />
       
