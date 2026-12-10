@@ -1,0 +1,49 @@
+{
+  "outputDirectory": "dist/public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "roofmountshop.co.uk" }],
+      "destination": "https://www.roofmountshop.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "roofmount.co.uk" }],
+      "destination": "https://www.roofmountshop.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.roofmount.co.uk" }],
+      "destination": "https://www.roofmountshop.co.uk/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/health"
+    },
+    {
+      "source": "/api/products",
+      "destination": "/api/products"
+    },
+    {
+      "source": "/api/products/spares",
+      "destination": "/api/spares"
+    },
+    {
+      "source": "/api/products/:slug",
+      "destination": "/api/products?slug=:slug"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

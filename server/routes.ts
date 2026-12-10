@@ -1,6 +1,5 @@
 import type { Express } from "express";
 import express from "express";
-import path from "path";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertQuoteRequestSchema, invoicePaymentRequestSchema } from "@shared/schema";
@@ -14,8 +13,6 @@ function getStripe(): Stripe {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  app.use('/attached_assets', express.static(path.resolve(import.meta.dirname, '..', 'attached_assets')));
-  
   app.get("/api/health", async (req, res) => {
     try {
       const products = await storage.getProducts();

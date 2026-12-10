@@ -4,18 +4,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
-import { AlertTriangle, Wind, MapPin, Building, ArrowUp, Download, FileText } from "lucide-react";
+import { SITE_URL } from "@/lib/seo";
+import { AlertTriangle, Wind, MapPin, Building, ArrowUp } from "lucide-react";
 import QuoteRequestForm from "@/components/quote-request-form";
 
 export default function WindLoadingCharts() {
   useSEO({
-    title: "Wind Loading Charts for Roof Mounts - Ballast Calculation Guide | The Roof Mount Shop",
-    description: "Wind loading reference charts for non-penetrating roof mounts. Understand ballast requirements based on UK wind zones, roof height, and equipment wind area. BS EN 1991 guidance.",
-    keywords: "wind loading chart, roof mount ballast calculation, wind load antenna mount, BS 6399, BS EN 1991, ballast weight calculator, non-penetrating mount wind rating, UK wind zones",
-    canonicalUrl: "https://roofmount.co.uk/technical/wind-loading-charts",
+    title: "NPRM Wind Loading & Ballast Guide | Roof Mount Shop",
+    description: "Wind loading and ballast guidance for NPRM non-penetrating roof mounts. Review UK wind zones, antenna exposure and reference calculations; consult an engineer.",
+    keywords: "NPRM wind loading, non-penetrating roof mount ballast, roof mount wind load, antenna wind load, ballast calculation, UK wind zones, BS EN 1991",
+    canonicalUrl: `${SITE_URL}/technical/wind-loading-charts`,
     ogTitle: "Wind Loading Charts for Roof Mounts | The Roof Mount Shop",
     ogDescription: "Reference charts for calculating ballast requirements on non-penetrating roof mounts. UK wind zone guidance.",
-    ogUrl: "https://roofmount.co.uk/technical/wind-loading-charts"
+    ogUrl: `${SITE_URL}/technical/wind-loading-charts`
   });
 
   return (
@@ -29,11 +30,11 @@ export default function WindLoadingCharts() {
                 Technical Reference
               </Badge>
               <h1 className="font-heading text-4xl lg:text-5xl font-bold mb-6 text-navy">
-                Wind Loading & Ballast Guide
+                NPRM Wind Loading & Ballast Guide
               </h1>
               <p className="text-xl text-slate-600 leading-relaxed">
-                Reference information for estimating ballast requirements on non-penetrating 
-                roof mounts. Use these charts as a starting point — always consult a structural 
+                Reference information for estimating ballast requirements on NPRM non-penetrating
+                roof mounts. Use these charts as a starting point — always consult a structural
                 engineer for site-specific calculations.
               </p>
             </div>
@@ -184,12 +185,12 @@ export default function WindLoadingCharts() {
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-[1400px]">
             <h2 className="font-heading text-3xl font-bold text-navy mb-4 text-center">
-              Structural Calculation Data — RMS Roof Mount Frame
+              Wind Loading & Ballast Calculation Data
             </h2>
             <p className="text-center text-slate-600 mb-12 max-w-3xl mx-auto">
-              The following data is extracted from The Roof Mount Shop's structural frame calculations. 
-              Ballast requirements are given as number of 25kg sandbags for 300mm and 600mm diameter 
-              microwave dishes at various design wind speeds. Factor of safety against overturning: 1.2.
+              Reference ballast data for a roof mount frame supporting 300mm and 600mm diameter microwave
+              dishes. Requirements are expressed as the number of 25kg sandbags at various design wind
+              speeds. The source calculations use a factor of safety against overturning of 1.2.
             </p>
 
             <div className="grid lg:grid-cols-2 gap-8 mb-12">
@@ -387,34 +388,6 @@ export default function WindLoadingCharts() {
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="py-12 bg-white">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <Card className="border-0 shadow-lg">
-              <CardContent className="p-8 text-center">
-                <FileText className="h-12 w-12 text-navy mx-auto mb-4" />
-                <h3 className="font-heading text-xl font-semibold text-navy mb-2">
-                  Download Full Structural Calculations
-                </h3>
-                <p className="text-slate-600 text-sm mb-6 max-w-lg mx-auto">
-                  The full RMS roof mount frame structural calculation document is available for download. 
-                  Includes detailed overturning analysis, bearing pressures, and ballast requirements 
-                  for various wind speeds and antenna configurations.
-                </p>
-                <a 
-                  href="/attached_assets/Roof_Mount_Frame_Calcs_1772667644536.pdf" 
-                  download="RMS_Roof_Mount_Frame_Calculations.pdf"
-                  className="inline-block"
-                >
-                  <Button className="bg-navy hover:bg-navy/90 text-white font-semibold px-8 py-4">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download Calculations (PDF)
-                  </Button>
-                </a>
-              </CardContent>
-            </Card>
           </div>
         </section>
 

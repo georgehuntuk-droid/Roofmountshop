@@ -13,11 +13,13 @@ import { useSEO } from "@/hooks/useSEO";
 import { ProductStructuredData, BreadcrumbStructuredData } from "@/components/product-structured-data";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import QuoteRequestForm from "@/components/quote-request-form";
+import { SITE_URL } from "@/lib/seo";
 import type { Product } from "@shared/schema";
 
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
 import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg";
 import miniMountImage from "@assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg";
+import hdRoofMountImage from "@assets/d8fbe1ec509b8cd4e091920c03f59f2f_1772666634981.png";
 
 import roofMount25mVideo from "@assets/generated-video-9a2a640d-631d-41d7-a7a6-c3baca09c36f_1764031902151.mp4";
 
@@ -29,6 +31,8 @@ const getProductImage = (product: Product): string => {
       return roofMount25mImage;
     case "compact-mini-mount-kit":
       return miniMountImage;
+    case "hd-3m-roof-mount-kit":
+      return hdRoofMountImage;
     default:
       return product.imageUrl;
   }
@@ -50,13 +54,20 @@ export default function ProductDetail() {
   });
 
   useSEO({
-    title: product ? `${product.name} - UK Industrial Roof Mounts | RMS Roof Mount Systems` : `Product Details - RMS Roof Mount Systems`,
-    description: product ? `${product.description.slice(0, 150)}... Direct from UK manufacturer. Galvanised to BS EN ISO 1461. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
-    keywords: product ? `${product.name}, roof mount, ${product.sku}, non-penetrating mount, UK manufacturer, telecoms, antenna mount, RMS` : `roof mount, non-penetrating mount, UK manufacturer, RMS`,
-    ogTitle: product ? `${product.name} | RMS Roof Mount Systems` : `Product | RMS Roof Mount Systems`,
-    ogDescription: product ? `${product.description.slice(0, 100)}... Direct from UK manufacturer. Request a quote for pricing.` : `Industrial non-penetrating roof mounting systems. UK manufactured.`,
-    ogUrl: `https://roofmount.co.uk/product/${slug}`,
-    canonicalUrl: `https://roofmount.co.uk/product/${slug}`
+    title: product ? `${product.name} | NPRM Roof Mount | RMS` : "NPRM Roof Mounts | RMS UK",
+    description: product
+      ? `${product.description.slice(0, 115).trim()} UK-made NPRM non-penetrating roof mount. Request a technical quote.`
+      : "UK-made NPRM non-penetrating roof mounting systems. Browse industrial mounts for telecoms, satellite and antenna installations.",
+    keywords: product
+      ? `${product.name}, ${product.sku}, NPRM roof mount, non-penetrating roof mount, UK-made telecoms mount`
+      : "NPRM roof mount, non-penetrating roof mount, UK manufacturer, RMS",
+    ogTitle: product ? `${product.name} | NPRM Roof Mount | RMS` : "NPRM Roof Mounts | RMS UK",
+    ogDescription: product
+      ? `${product.name}: UK-manufactured NPRM non-penetrating roof mount. Request a technical quote.`
+      : "UK-made NPRM non-penetrating roof mounts for professional installations.",
+    ogUrl: `${SITE_URL}/product/${slug}`,
+    canonicalUrl: `${SITE_URL}/product/${slug}`,
+    ogType: "product",
   });
 
   if (isLoading) {
@@ -99,13 +110,14 @@ export default function ProductDetail() {
     <>
       <ProductStructuredData 
         product={product} 
-        productUrl={`https://roofmount.co.uk/product/${slug}`} 
+        productUrl={`${SITE_URL}/product/${slug}`}
+        productImageUrl={getProductImage(product)}
       />
       <BreadcrumbStructuredData 
         items={[
-          { name: "Home", url: "https://roofmount.co.uk/" },
-          { name: "Products", url: "https://roofmount.co.uk/products" },
-          { name: product.name, url: `https://roofmount.co.uk/product/${slug}` }
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Products", url: `${SITE_URL}/products` },
+          { name: product.name, url: `${SITE_URL}/product/${slug}` }
         ]}
       />
       
@@ -143,8 +155,10 @@ export default function ProductDetail() {
                 <>
                   <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
                     <DialogTrigger asChild>
-                      <div 
-                        className="w-full bg-white rounded-xl overflow-hidden shadow-lg cursor-zoom-in group relative"
+                      <button
+                        type="button"
+                        aria-label={`View full-size image of ${product.name}`}
+                        className="w-full p-0 text-left bg-white rounded-xl overflow-hidden shadow-lg cursor-zoom-in group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safety-orange focus-visible:ring-offset-2"
                         data-testid="product-image-container"
                       >
                         <img
@@ -159,13 +173,15 @@ export default function ProductDetail() {
                             <ZoomIn className="h-6 w-6 text-navy" />
                           </div>
                         </div>
-                      </div>
+                      </button>
                     </DialogTrigger>
                     
                     {/* Lightbox Modal - Full screen image view */}
                     <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 bg-black/95 border-none" aria-describedby={undefined}>
                       <DialogTitle className="sr-only">{product.name} - Full Size Image</DialogTitle>
                       <button 
+                        type="button"
+                        aria-label="Close image preview"
                         onClick={() => setLightboxOpen(false)}
                         className="absolute top-4 right-4 z-50 bg-white/10 hover:bg-white/20 rounded-full p-2 transition-colors"
                         data-testid="lightbox-close"

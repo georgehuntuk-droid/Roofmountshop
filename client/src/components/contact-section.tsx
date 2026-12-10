@@ -1,4 +1,4 @@
-import { Mail, Wrench, MapPin } from "lucide-react";
+import { Mail, Wrench, MapPin, ArrowUpRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function ContactSection() {
@@ -37,10 +37,11 @@ export default function ContactSection() {
                     Email Our Engineering Team
                   </p>
                   <a 
-                    href="mailto:sales@roofmount.co.uk" 
-                    className="text-3xl font-bold text-navy hover:text-safety-orange transition-colors"
+                    href="mailto:sales@roofmountshop.co.uk"
+                    className="group inline-flex items-center gap-2 text-3xl font-bold text-navy transition-colors duration-300 hover:text-safety-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-safety-orange focus-visible:ring-offset-4"
                   >
-                    sales@roofmount.co.uk
+                    sales@roofmountshop.co.uk
+                    <ArrowUpRight className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>

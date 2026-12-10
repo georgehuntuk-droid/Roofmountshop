@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { MapPin } from "lucide-react";
 
-import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
+const rmsLogo = "/rms-roof-mount-shop-logo.png";
 
 export default function Footer() {
   return (
@@ -9,17 +9,17 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-16">
         <div className="text-center max-w-3xl mx-auto">
           {/* Footer Logo - Large and prominent */}
-          <div className="flex justify-center mb-8">
+          <div className="mb-8 flex justify-center">
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="h-[140px] w-auto object-contain drop-shadow-2xl"
+              className="h-28 w-auto max-w-full rounded-lg bg-white p-3 object-contain shadow-2xl sm:h-32"
               data-testid="footer-logo"
             />
           </div>
           
           <p className="text-lg text-slate-300 mb-4 leading-relaxed">
-            Non-Penetrating Roof Mounting Systems for the UK Telecoms Industry.
+            NPRM (non-penetrating roof mount) systems for the UK telecoms industry.
             <span className="block mt-2 text-slate-400">
               Non-Penetrating • Membrane Friendly • BS EN ISO 1461 Galvanised
             </span>
@@ -62,14 +62,16 @@ export default function Footer() {
         <div className="border-t border-slate-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
             <p className="text-slate-400 mb-4 md:mb-0">
-              &copy; 2025 The Roof Mount Shop. All rights reserved.
+              &copy; {new Date().getFullYear()} The Roof Mount Shop. All rights reserved.
             </p>
             <div className="text-slate-400 text-sm flex flex-col md:flex-row items-center gap-2 md:gap-4">
               <Link href="/terms" className="hover:text-white transition-colors" data-testid="link-terms">Terms & Conditions</Link>
               <span className="hidden md:inline">|</span>
               <Link href="/privacy" className="hover:text-white transition-colors" data-testid="link-privacy">Privacy Policy</Link>
               <span className="hidden md:inline">|</span>
-              <span className="font-medium text-safety-orange">sales@roofmount.co.uk</span>
+              <a href="mailto:sales@roofmountshop.co.uk" className="font-medium text-safety-orange transition-colors hover:text-white">
+                sales@roofmountshop.co.uk
+              </a>
             </div>
           </div>
         </div>

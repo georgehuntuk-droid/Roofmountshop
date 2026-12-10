@@ -19,7 +19,7 @@ This is a full-stack e-commerce/quoting website for **The Roof Mount Shop (RMS)*
 - **Positioning**: UK industrial manufacturer, aviation-grade safety, selling certainty to riggers
 - **Header**: White background with oversized logo, navy text navigation with dropdown menus
 - **Favicon**: RMS text on navy background with orange text
-- **Email**: sales@roofmount.co.uk
+- **Email**: sales@roofmountshop.co.uk
 - **No VAT**: All VAT references removed from the site
 
 ## Product SKUs — Kits

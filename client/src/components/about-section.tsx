@@ -21,9 +21,9 @@ export default function AboutSection() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
-                <Factory className="h-7 w-7 text-navy" />
+            <div className="group rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-slate-50 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-navy/10 transition-colors duration-300 group-hover:bg-safety-orange/15">
+                <Factory className="h-7 w-7 text-navy transition-transform duration-300 group-hover:scale-110 group-hover:text-safety-orange" />
               </div>
               <h3 className="font-heading font-semibold text-navy mb-2">UK Manufactured</h3>
               <p className="text-sm text-slate-600">
@@ -31,9 +31,9 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
-                <Wrench className="h-7 w-7 text-navy" />
+            <div className="group rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-slate-50 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-navy/10 transition-colors duration-300 group-hover:bg-safety-orange/15">
+                <Wrench className="h-7 w-7 text-navy transition-transform duration-300 group-hover:scale-110 group-hover:text-safety-orange" />
               </div>
               <h3 className="font-heading font-semibold text-navy mb-2">In-House Engineering</h3>
               <p className="text-sm text-slate-600">
@@ -41,9 +41,9 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
-                <Shield className="h-7 w-7 text-navy" />
+            <div className="group rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-slate-50 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-navy/10 transition-colors duration-300 group-hover:bg-safety-orange/15">
+                <Shield className="h-7 w-7 text-navy transition-transform duration-300 group-hover:scale-110 group-hover:text-safety-orange" />
               </div>
               <h3 className="font-heading font-semibold text-navy mb-2">Industrial Quality</h3>
               <p className="text-sm text-slate-600">
@@ -51,9 +51,9 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-navy/10 rounded-full mb-4">
-                <Award className="h-7 w-7 text-navy" />
+            <div className="group rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-slate-50 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-navy/10 transition-colors duration-300 group-hover:bg-safety-orange/15">
+                <Award className="h-7 w-7 text-navy transition-transform duration-300 group-hover:scale-110 group-hover:text-safety-orange" />
               </div>
               <h3 className="font-heading font-semibold text-navy mb-2">Material Traceability</h3>
               <p className="text-sm text-slate-600">

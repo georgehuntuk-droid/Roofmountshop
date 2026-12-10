@@ -14,15 +14,19 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import rmsLogo from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
+const rmsLogo = "/rms-roof-mount-shop-logo.png";
 
 export default function Header() {
   const [location] = useLocation();
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [technicalOpen, setTechnicalOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isSolutionsActive = location.startsWith("/solutions");
   const isTechnicalActive = location.startsWith("/technical");
@@ -37,7 +41,7 @@ export default function Header() {
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
                 <Mail className="h-4 w-4 mr-2 text-safety-orange" />
-                <a href="mailto:sales@roofmount.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@roofmount.co.uk</a>
+                <a href="mailto:sales@roofmountshop.co.uk" className="font-medium hover:text-safety-orange transition-colors">sales@roofmountshop.co.uk</a>
               </div>
             </div>
             <div className="hidden md:flex items-center space-x-4">
@@ -50,12 +54,11 @@ export default function Header() {
       {/* Main Header */}
       <div className="container mx-auto px-4 relative">
         <div className="flex items-center justify-between py-2">
-          {/* Oversized Logo */}
-          <Link href="/" className="flex items-center group relative -mt-8 z-10">
+          <Link href="/" className="flex items-center group">
             <img 
               src={rmsLogo} 
               alt="The Roof Mount Shop - RMS" 
-              className="h-[120px] w-auto object-contain drop-shadow-xl"
+              className="h-14 w-auto max-w-[190px] object-contain sm:h-16 sm:max-w-[220px] lg:h-20 lg:max-w-[260px]"
               data-testid="header-logo"
             />
           </Link>
@@ -86,9 +89,24 @@ export default function Header() {
             <div 
               className="relative"
               onMouseEnter={() => setSolutionsOpen(true)}
-              onMouseLeave={() => setSolutionsOpen(false)}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement)) {
+                  setSolutionsOpen(false);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setSolutionsOpen(false);
+                }
+              }}
             >
               <button 
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={solutionsOpen}
+                aria-controls="solutions-menu"
+                onClick={() => setSolutionsOpen(true)}
+                onFocus={() => setSolutionsOpen(true)}
                 className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 py-4 ${
                   isSolutionsActive ? "text-navy" : "text-slate-700 hover:text-navy"
                 }`}
@@ -99,13 +117,13 @@ export default function Header() {
               </button>
 
               {solutionsOpen && (
-                <div className="absolute top-full left-0 pt-0 w-72 z-50">
+                <div id="solutions-menu" className="absolute top-full left-0 pt-0 w-72 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="bg-white rounded-xl shadow-xl border border-slate-200 py-2">
                   <Link 
                     href="/solutions/starlink-roof-mounts"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                    className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                   >
-                    <Satellite className="h-5 w-5 text-safety-orange" />
+                    <Satellite className="h-5 w-5 text-safety-orange transition-transform duration-300 group-hover:scale-110" />
                     <div>
                       <span className="font-semibold text-sm text-slate-800 block">Starlink Roof Mounts</span>
                       <span className="text-xs text-slate-500">Satellite dish mounting solutions</span>
@@ -113,9 +131,9 @@ export default function Header() {
                   </Link>
                   <Link 
                     href="/solutions/telecom-5g-small-cell"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                    className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                   >
-                    <Radio className="h-5 w-5 text-safety-orange" />
+                    <Radio className="h-5 w-5 text-safety-orange transition-transform duration-300 group-hover:scale-110" />
                     <div>
                       <span className="font-semibold text-sm text-slate-800 block">Telecom & 5G Small Cell</span>
                       <span className="text-xs text-slate-500">MNO and ISP deployments</span>
@@ -124,9 +142,9 @@ export default function Header() {
 
                   <Link 
                     href="/solutions/defence-tactical"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                    className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                   >
-                    <Shield className="h-5 w-5 text-safety-orange" />
+                    <Shield className="h-5 w-5 text-safety-orange transition-transform duration-300 group-hover:scale-110" />
                     <div>
                       <span className="font-semibold text-sm text-slate-800 block">Defence & Tactical</span>
                       <span className="text-xs text-slate-500">Tactical comms & surveillance</span>
@@ -141,9 +159,24 @@ export default function Header() {
             <div 
               className="relative"
               onMouseEnter={() => setTechnicalOpen(true)}
-              onMouseLeave={() => setTechnicalOpen(false)}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement)) {
+                  setTechnicalOpen(false);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setTechnicalOpen(false);
+                }
+              }}
             >
               <button 
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={technicalOpen}
+                aria-controls="technical-menu"
+                onClick={() => setTechnicalOpen(true)}
+                onFocus={() => setTechnicalOpen(true)}
                 className={`relative font-semibold text-base transition-all duration-300 flex items-center gap-1 py-4 ${
                   isTechnicalActive ? "text-navy" : "text-slate-700 hover:text-navy"
                 }`}
@@ -154,13 +187,13 @@ export default function Header() {
               </button>
 
               {technicalOpen && (
-                <div className="absolute top-full left-0 pt-0 w-72 z-50">
+                <div id="technical-menu" className="absolute top-full left-0 pt-0 w-72 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="bg-white rounded-xl shadow-xl border border-slate-200 py-2">
                   <Link 
                     href="/technical/wind-loading-charts"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                    className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                   >
-                    <Wind className="h-5 w-5 text-safety-orange" />
+                    <Wind className="h-5 w-5 text-safety-orange transition-transform duration-300 group-hover:scale-110" />
                     <div>
                       <span className="font-semibold text-sm text-slate-800 block">Wind Loading Charts</span>
                       <span className="text-xs text-slate-500">Ballast calculation guidance</span>
@@ -168,9 +201,9 @@ export default function Header() {
                   </Link>
                   <Link 
                     href="/technical/installation-guides"
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
+                    className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors"
                   >
-                    <BookOpen className="h-5 w-5 text-safety-orange" />
+                    <BookOpen className="h-5 w-5 text-safety-orange transition-transform duration-300 group-hover:scale-110" />
                     <div>
                       <span className="font-semibold text-sm text-slate-800 block">Installation Guides</span>
                       <span className="text-xs text-slate-500">Assembly instructions & safety</span>
@@ -184,43 +217,53 @@ export default function Header() {
 
           {/* Mobile Menu */}
           <div className="flex items-center space-x-4">
-            <Sheet>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="lg:hidden hover:bg-navy/10" data-testid="mobile-menu-button">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Open navigation menu"
+                  className="lg:hidden hover:bg-navy/10"
+                  data-testid="mobile-menu-button"
+                >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent className="w-80 overflow-y-auto">
+                <SheetHeader className="sr-only">
+                  <SheetTitle>Site navigation</SheetTitle>
+                  <SheetDescription>Choose a page to visit on The Roof Mount Shop.</SheetDescription>
+                </SheetHeader>
                 <div className="mt-8">
                   <div className="mb-8 flex justify-center">
                     <img 
                       src={rmsLogo} 
                       alt="The Roof Mount Shop - RMS" 
-                      className="h-24 w-auto object-contain"
+                      className="h-14 w-auto object-contain"
                     />
                   </div>
                   
                   <nav className="flex flex-col space-y-2">
-                    <Link href="/" className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
+                    <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
                       Home
                     </Link>
-                    <Link href="/products" className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
+                    <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-slate-900 hover:text-navy transition-colors py-2">
                       Products
                     </Link>
 
                     <div className="pt-3 pb-1">
                       <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Solutions</span>
                     </div>
-                    <Link href="/solutions/starlink-roof-mounts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                    <Link href="/solutions/starlink-roof-mounts" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <Satellite className="h-4 w-4 text-safety-orange" />
                       Starlink Roof Mounts
                     </Link>
-                    <Link href="/solutions/telecom-5g-small-cell" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                    <Link href="/solutions/telecom-5g-small-cell" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <Radio className="h-4 w-4 text-safety-orange" />
                       Telecom & 5G Small Cell
                     </Link>
 
-                    <Link href="/solutions/defence-tactical" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                    <Link href="/solutions/defence-tactical" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <Shield className="h-4 w-4 text-safety-orange" />
                       Defence & Tactical
                     </Link>
@@ -228,11 +271,11 @@ export default function Header() {
                     <div className="pt-3 pb-1">
                       <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Technical</span>
                     </div>
-                    <Link href="/technical/wind-loading-charts" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                    <Link href="/technical/wind-loading-charts" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <Wind className="h-4 w-4 text-safety-orange" />
                       Wind Loading Charts
                     </Link>
-                    <Link href="/technical/installation-guides" className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
+                    <Link href="/technical/installation-guides" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 text-slate-700 hover:text-navy transition-colors py-2 pl-2">
                       <BookOpen className="h-4 w-4 text-safety-orange" />
                       Installation Guides
                     </Link>

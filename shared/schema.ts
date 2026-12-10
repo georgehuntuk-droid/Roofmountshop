@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { boolean, integer, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const productSchema = z.object({
   id: z.number(),
@@ -62,3 +63,67 @@ export const invoicePaymentRequestSchema = z.object({
 });
 
 export type InvoicePaymentRequest = z.infer<typeof invoicePaymentRequestSchema>;
+
+export const categorySchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  slug: z.string(),
+  description: z.string(),
+  productCount: z.number(),
+});
+
+export type Category = z.infer<typeof categorySchema>;
+
+export const categories = pgTable("categories", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  description: text("description").notNull(),
+  productCount: integer("product_count").notNull().default(0),
+});
+
+export const products = pgTable("products", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  sku: varchar("sku", { length: 100 }).notNull(),
+  description: text("description").notNull(),
+  price: varchar("price", { length: 50 }).notNull(),
+  categoryId: integer("category_id").notNull(),
+  loadCapacity: varchar("load_capacity", { length: 255 }),
+  material: varchar("material", { length: 255 }),
+  size: varchar("size", { length: 255 }),
+  inStock: boolean("in_stock").notNull().default(true),
+  featured: boolean("featured").notNull().default(false),
+  imageUrl: text("image_url").notNull(),
+});
+
+export const customers = pgTable("customers", {
+  id: serial("id").primaryKey(),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+  firstName: varchar("first_name", { length: 100 }).notNull(),
+  lastName: varchar("last_name", { length: 100 }).notNull(),
+  phone: varchar("phone", { length: 50 }),
+  company: varchar("company", { length: 255 }),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const customerRegisterSchema = z.object({
+  email: z.string().email("Valid email is required"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  phone: z.string().optional(),
+  company: z.string().optional(),
+});
+
+export const customerLoginSchema = z.object({
+  email: z.string().email("Valid email is required"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export type Customer = typeof customers.$inferSelect;
+export type InsertCustomer = typeof customers.$inferInsert;

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useSEO } from "@/hooks/useSEO";
+import { SITE_URL } from "@/lib/seo";
 import { FileText, Download, ArrowRight, CheckCircle, AlertTriangle, HardHat, Wrench } from "lucide-react";
 
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
@@ -12,13 +13,13 @@ import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM
 
 export default function InstallationGuides() {
   useSEO({
-    title: "Installation Guides - Roof Mount Assembly Instructions | The Roof Mount Shop",
-    description: "Step-by-step installation guides for RMS non-penetrating roof mounts. Download assembly instructions for the RMS-125 and RMS-250. Safety guidance and best practices for flat roof installations.",
-    keywords: "roof mount installation guide, non-penetrating mount assembly, RMS-125 instructions, RMS-250 assembly guide, flat roof antenna installation, roof mount setup guide",
-    canonicalUrl: "https://roofmount.co.uk/technical/installation-guides",
+    title: "NPRM Installation Guides | Roof Mount Assembly | RMS",
+    description: "Download installation and assembly guides for UK-made NPRM non-penetrating roof mounts. Find RMS-125 and RMS-250 instructions and flat-roof safety guidance.",
+    keywords: "NPRM installation guide, non-penetrating roof mount assembly, RMS-125 instructions, RMS-250 assembly guide, flat roof antenna installation",
+    canonicalUrl: `${SITE_URL}/technical/installation-guides`,
     ogTitle: "Installation Guides | The Roof Mount Shop",
     ogDescription: "Download assembly instructions for RMS non-penetrating roof mounts. Step-by-step guides with safety information.",
-    ogUrl: "https://roofmount.co.uk/technical/installation-guides"
+    ogUrl: `${SITE_URL}/technical/installation-guides`
   });
 
   return (
@@ -36,7 +37,7 @@ export default function InstallationGuides() {
                 Installation Guides
               </h1>
               <p className="text-xl text-slate-600 leading-relaxed">
-                Step-by-step assembly instructions and safety guidance for all RMS non-penetrating 
+                Step-by-step assembly instructions and safety guidance for all RMS NPRM (non-penetrating roof mount)
                 roof mounts. Download, print, and take to site.
               </p>
             </div>
@@ -288,7 +289,7 @@ export default function InstallationGuides() {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a 
-                href="mailto:sales@roofmount.co.uk" 
+                href="mailto:sales@roofmountshop.co.uk"
                 className="inline-flex items-center px-8 py-4 bg-safety-orange hover:bg-safety-orange/90 text-white font-semibold rounded-lg text-lg transition-colors"
               >
                 Contact Technical Support

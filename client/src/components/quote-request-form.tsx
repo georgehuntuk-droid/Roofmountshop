@@ -5,7 +5,7 @@ interface QuoteRequestFormProps {
 }
 
 function buildMailtoLink(product?: string, quantity?: number): string {
-  const to = "sales@roofmount.co.uk";
+  const to = "sales@roofmountshop.co.uk";
   const subject = product
     ? `Technical Quote Request — ${product}`
     : "Technical Quote Request";

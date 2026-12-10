@@ -5,10 +5,17 @@ import { CheckCircle, Package, ArrowLeft, AlertCircle, Loader2 } from "lucide-re
 import { useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { useSEO } from "@/hooks/useSEO";
 import type { Order } from "@shared/schema";
 
 export default function OrderSuccess() {
   const [, setLocation] = useLocation();
+
+  useSEO({
+    title: "Order Confirmation | The Roof Mount Shop",
+    description: "View the status of your Roof Mount Shop order.",
+    robots: "noindex, nofollow",
+  });
   
   const urlParams = new URLSearchParams(window.location.search);
   const sessionId = urlParams.get('session_id');
@@ -131,7 +138,7 @@ export default function OrderSuccess() {
             <h3 className="text-xl font-semibold text-slate-800 mb-4">Payment Complete</h3>
             <p className="text-slate-600 mb-6">
               A payment confirmation has been sent to your email address.
-              For any questions, contact us at sales@roofmount.co.uk
+              For any questions, contact us at sales@roofmountshop.co.uk
             </p>
             <Button onClick={() => setLocation("/")} size="lg">
               <ArrowLeft className="mr-2 h-4 w-4" />

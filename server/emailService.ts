@@ -5,7 +5,7 @@ import type { Order } from '@shared/schema';
 const createTransporter = () => {
   // For development - log emails to console
   // In production, configure with your SMTP provider
-  return nodemailer.createTransporter({
+  return nodemailer.createTransport({
     streamTransport: true,
     newline: 'unix',
     buffer: true,
@@ -25,7 +25,7 @@ export async function sendOrderStatusEmail(order: Order, newStatus: string): Pro
     const emailData = generateOrderStatusEmail(order, newStatus);
     
     const mailOptions = {
-      from: 'sales@roofmount.co.uk',
+      from: 'sales@roofmountshop.co.uk',
       to: order.customerEmail,
       subject: emailData.subject,
       html: emailData.html,
@@ -36,7 +36,7 @@ export async function sendOrderStatusEmail(order: Order, newStatus: string): Pro
     console.log(`To: ${mailOptions.to}`);
     console.log(`Subject: ${mailOptions.subject}`);
     console.log(`Status: ${newStatus}`);
-    console.log(`Order: ${order.orderNumber}`);
+    console.log(`Order: ${order.id}`);
     console.log('========================\n');
 
     // Send the email (in development this just logs)
@@ -50,32 +50,32 @@ export async function sendOrderStatusEmail(order: Order, newStatus: string): Pro
 function generateOrderStatusEmail(order: Order, status: string): EmailData {
   const statusMessages = {
     pending: {
-      subject: `Order Confirmation - ${order.orderNumber}`,
+      subject: `Order Confirmation - ${order.id}`,
       message: 'Thank you for your order! We have received your order and it is currently being processed.',
       nextSteps: 'We will review your order details and contact you within 24 hours to confirm delivery arrangements.'
     },
     confirmed: {
-      subject: `Order Confirmed - ${order.orderNumber}`,
+      subject: `Order Confirmed - ${order.id}`,
       message: 'Great news! Your order has been confirmed and is now in our system.',
       nextSteps: 'Your order will be prepared for shipping and you will receive tracking information soon.'
     },
     processing: {
-      subject: `Order Processing - ${order.orderNumber}`,
+      subject: `Order Processing - ${order.id}`,
       message: 'Your order is currently being prepared in our warehouse.',
       nextSteps: 'Your items are being carefully packaged and will be shipped within 1-2 business days.'
     },
     shipped: {
-      subject: `Order Shipped - ${order.orderNumber}`,
+      subject: `Order Shipped - ${order.id}`,
       message: 'Your order has been shipped and is on its way to you!',
       nextSteps: 'You should receive your delivery within 2-3 business days. Please ensure someone is available to receive the delivery.'
     },
     delivered: {
-      subject: `Order Delivered - ${order.orderNumber}`,
+      subject: `Order Delivered - ${order.id}`,
       message: 'Your order has been successfully delivered.',
       nextSteps: 'Thank you for choosing RoofMount! If you have any questions about your products, please don\'t hesitate to contact us.'
     },
     cancelled: {
-      subject: `Order Cancelled - ${order.orderNumber}`,
+      subject: `Order Cancelled - ${order.id}`,
       message: 'Your order has been cancelled as requested.',
       nextSteps: 'If this was an error or you have questions, please contact our sales team immediately.'
     }
@@ -111,35 +111,35 @@ function generateOrderStatusEmail(order: Order, status: string): EmailData {
       
       <div class="content">
         <h2>Order Status Update</h2>
-        <p>Hello ${order.customerName},</p>
+        <p>Hello ${order.customerEmail || 'Customer'},</p>
         
         <p>${statusInfo.message}</p>
         
         <div class="order-details">
           <h3>Order Details:</h3>
-          <p><strong>Order Number:</strong> ${order.orderNumber}</p>
+          <p><strong>Order Number:</strong> ${order.id}</p>
           <p><strong>Status:</strong> <span class="status-badge">${status}</span></p>
-          <p><strong>Total Amount:</strong> £${parseFloat(order.totalAmount).toFixed(2)}</p>
+          <p><strong>Total Amount:</strong> £${(order.totalGBP / 100).toFixed(2)}</p>
           <p><strong>Order Date:</strong> ${new Date(order.createdAt).toLocaleDateString()}</p>
         </div>
         
         <p><strong>Next Steps:</strong> ${statusInfo.nextSteps}</p>
         
-        <p>If you have any questions about your order, please don't hesitate to contact us at sales@roofmount.co.uk or call us during business hours.</p>
+        <p>If you have any questions about your order, please don't hesitate to contact us at sales@roofmountshop.co.uk or call us during business hours.</p>
         
         <p>Best regards,<br>The RoofMount Team</p>
       </div>
       
       <div class="footer">
         <p>RoofMount - Professional Mounting Solutions</p>
-        <p>Email: sales@roofmount.co.uk | Web: roofmount.co.uk</p>
+        <p>Email: sales@roofmountshop.co.uk | Web: www.roofmountshop.co.uk</p>
       </div>
     </body>
     </html>
   `;
 
   return {
-    to: order.customerEmail,
+    to: order.customerEmail || '',
     subject: statusInfo.subject,
     html
   };

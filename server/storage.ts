@@ -98,7 +98,7 @@ export class MemStorage implements IStorage {
       sku: 'RMS-HD',
       description: 'The largest mount in the RMS range. Designed for heavy payloads and tall antenna arrays requiring maximum clear pole length. Manufactured from S355 structural grade steel with full material traceability. Galvanised to BS EN ISO 1461. 3.1 metre pole, 114.3mm diameter support poles standard. 2000 x 2000mm footprint. Assembled from easily handled parts, the frame is ideal when installation prohibits fixing. Comprising of an extruded polystyrene foam base and an integral mesh support for concrete block ballast. The frame can be supplied with the top support pole to customer requirements. Concrete ballast not supplied.',
       priceGBP: 0,
-      imageUrl: '/attached_assets/image-dc45711d-44ce-41c4-836d-6bc0abaad5d7_1772667192613.avif',
+      imageUrl: '/attached_assets/d8fbe1ec509b8cd4e091920c03f59f2f_1772666634981.png',
       loadCapacity: 'Approx. 350 kg (frame only, excl. ballast)',
       material: 'S355 Structural Grade Steel — Galvanised to BS EN ISO 1461',
       size: '2000mm x 2000mm (Square), Standard Concrete Blocks',

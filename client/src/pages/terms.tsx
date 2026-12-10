@@ -1,12 +1,13 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useSEO } from "@/hooks/useSEO";
+import { SITE_URL } from "@/lib/seo";
 
 export default function Terms() {
   useSEO({
     title: "Terms & Conditions | RMS Roof Mount Systems",
     description: "Terms and conditions for purchasing industrial roof mounting systems from RMS Roof Mount Systems.",
-    canonicalUrl: "https://roofmount.co.uk/terms"
+    canonicalUrl: `${SITE_URL}/terms`
   });
 
   return (
@@ -48,7 +49,7 @@ export default function Terms() {
               <h2 className="font-heading text-xl font-semibold text-navy mt-8 mb-4">4. Returns & Refunds</h2>
               <p className="text-slate-700 mb-4">
                 Due to the heavy and industrial nature of these goods, returns are subject to a restocking fee. 
-                Please contact our support team at sales@roofmount.co.uk before returning any palletised goods.
+                Please contact our support team at sales@roofmountshop.co.uk before returning any palletised goods.
               </p>
               <p className="text-slate-700 mb-4">
                 Products must be returned in their original condition and packaging. Return shipping costs are the 
@@ -77,7 +78,7 @@ export default function Terms() {
                 For any queries regarding these terms, please contact us at:
               </p>
               <ul className="list-none text-slate-700 mb-4">
-                <li><strong>Email:</strong> sales@roofmount.co.uk</li>
+                <li><strong>Email:</strong> sales@roofmountshop.co.uk</li>
                 <li><strong>Phone:</strong> 0161 234 5678</li>
               </ul>
             </div>

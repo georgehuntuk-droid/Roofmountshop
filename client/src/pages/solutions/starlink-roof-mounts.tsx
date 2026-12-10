@@ -5,19 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useSEO } from "@/hooks/useSEO";
+import { SITE_URL } from "@/lib/seo";
 import { CheckCircle, ArrowRight, Shield, Zap, Wind, Wrench } from "lucide-react";
 
 import miniMountImage from "@assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg";
 
 export default function StarlinkRoofMounts() {
   useSEO({
-    title: "Starlink Roof Mounts - Non-Penetrating Satellite Mounts | The Roof Mount Shop",
-    description: "Purpose-built non-penetrating roof mounts for Starlink satellite dishes. No drilling, no roof damage. Galvanised steel, ballasted design. UK manufactured and shipped direct.",
-    keywords: "starlink roof mount, starlink dish mount, starlink flat roof mount, non-penetrating starlink mount, starlink antenna mount, satellite roof mount UK",
-    canonicalUrl: "https://roofmount.co.uk/solutions/starlink-roof-mounts",
+    title: "NPRM Starlink Roof Mounts | Non-Penetrating Satellite Mounts",
+    description: "UK-made NPRM roof mounts for Starlink satellite dishes. A ballasted, non-penetrating design that avoids drilling and protects flat roof membranes.",
+    keywords: "NPRM Starlink roof mount, Starlink dish mount, Starlink flat roof mount, non-penetrating Starlink mount, satellite roof mount UK",
+    canonicalUrl: `${SITE_URL}/solutions/starlink-roof-mounts`,
     ogTitle: "Starlink Roof Mounts - Non-Penetrating | The Roof Mount Shop",
     ogDescription: "Purpose-built non-penetrating roof mounts for Starlink satellite dishes. No drilling required. UK manufactured.",
-    ogUrl: "https://roofmount.co.uk/solutions/starlink-roof-mounts"
+    ogUrl: `${SITE_URL}/solutions/starlink-roof-mounts`
   });
 
   return (
@@ -36,7 +37,7 @@ export default function StarlinkRoofMounts() {
                   Starlink Roof Mounts
                 </h1>
                 <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                  Non-penetrating, ballasted roof mounts designed for Starlink satellite dishes. 
+                  NPRM (non-penetrating roof mount), ballasted systems designed for Starlink satellite dishes.
                   Install on flat roofs without drilling a single hole. Protect your roof membrane 
                   and maintain your building warranty.
                 </p>

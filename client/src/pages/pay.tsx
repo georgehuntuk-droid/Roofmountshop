@@ -11,10 +11,17 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { CreditCard, Loader2, ShieldCheck } from "lucide-react";
 import { invoicePaymentRequestSchema, type InvoicePaymentRequest } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
-import logoImage from "@assets/Generated_Image_November_25_2025_-_4_57AM_1764039725730.png";
+import { useSEO } from "@/hooks/useSEO";
+const logoImage = "/rms-roof-mount-shop-logo.png";
 
 export default function Pay() {
   const [error, setError] = useState<string | null>(null);
+
+  useSEO({
+    title: "Invoice Payment | The Roof Mount Shop",
+    description: "Securely pay an approved Roof Mount Shop invoice using your invoice reference and payment details.",
+    robots: "noindex, nofollow",
+  });
 
   const form = useForm<InvoicePaymentRequest>({
     resolver: zodResolver(invoicePaymentRequestSchema),
@@ -40,7 +47,7 @@ export default function Pay() {
       }
     },
     onError: () => {
-      setError("Failed to create payment session. Please try again or contact sales@roofmount.co.uk.");
+      setError("Failed to create payment session. Please try again or contact sales@roofmountshop.co.uk.");
     },
   });
 
@@ -56,7 +63,7 @@ export default function Pay() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
-              <img src={logoImage} alt="The Roof Mount Shop" className="h-20 w-20 object-contain" />
+              <img src={logoImage} alt="The Roof Mount Shop" className="h-auto w-48 object-contain" />
             </div>
             <CardTitle className="font-heading text-2xl text-navy">Invoice Payment</CardTitle>
             <p className="text-sm text-slate-600">

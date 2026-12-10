@@ -17,11 +17,14 @@ app.use(cors({
       return callback(null, true);
     }
     
-    // In production, allow roofmount.co.uk and any subdomain, plus Replit domains
+    // In production, allow the canonical and legacy domains, plus Replit domains
     const allowedOrigins = [
       'https://roofmount.co.uk',
       'https://www.roofmount.co.uk',
+      'https://roofmountshop.co.uk',
+      'https://www.roofmountshop.co.uk',
       /^https:\/\/.*\.roofmount\.co\.uk$/,
+      /^https:\/\/.*\.roofmountshop\.co\.uk$/,
       /^https:\/\/.*\.replit\.app$/,
       /^https:\/\/.*\.repl\.co$/
     ];
@@ -141,7 +144,6 @@ app.use((req, res, next) => {
   server.listen({
     port,
     host: "0.0.0.0",
-    reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
   });

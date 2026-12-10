@@ -7,9 +7,8 @@ import { Grid, List } from "lucide-react";
 import { useState } from "react";
 import { SEOHead } from "@/components/seo-head";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { SITE_URL } from "@/lib/seo";
 import type { Product } from "@shared/schema";
-
-// === CLEAN PRODUCTS PAGE - SIMPLE WITH 3 PRODUCTS ===
 
 export default function Products() {
   const [sortBy, setSortBy] = useState("popularity");
@@ -33,13 +32,13 @@ export default function Products() {
   return (
     <>
       <SEOHead
-        title="Industrial Roof Mount Products | RMS Roof Mount Systems UK"
-        description="Browse our complete collection of non-penetrating roof mounting solutions. RMS-125 Standard, RMS-250 Heavy Duty, RMS-MINI Compact. UK manufactured. Galvanised to BS EN ISO 1461."
-        keywords="industrial roof mount products, non-penetrating mounts, UK manufacturer, telecoms mounting, antenna mount, satellite mount, roof mounting kits, RMS"
-        canonicalUrl="https://roofmount.co.uk/products"
-        ogTitle="Industrial Roof Mount Products | RMS Roof Mount Systems"
-        ogDescription="UK manufactured non-penetrating roof mounting solutions. Direct from manufacturer. Fast UK delivery."
-        ogUrl="https://roofmount.co.uk/products"
+        title="NPRM Roof Mounts & Non-Penetrating Systems | RMS UK"
+        description="Shop UK-made NPRM non-penetrating roof mounts: compact, standard and heavy-duty systems for telecoms and satellite equipment. Galvanised S355 steel."
+        keywords="NPRM roof mounts, non-penetrating roof mount, non-penetrating roof mounts, industrial roof mount products, UK manufacturer, telecoms mounting, antenna mount, RMS"
+        canonicalUrl={`${SITE_URL}/products`}
+        ogTitle="NPRM Roof Mounts & Non-Penetrating Systems | RMS"
+        ogDescription="Explore UK-manufactured NPRM roof mount systems for telecoms, satellite and antenna installations."
+        ogUrl={`${SITE_URL}/products`}
       />
       <Header />
       
@@ -51,23 +50,18 @@ export default function Products() {
           {/* Page Header */}
           <div className="mb-8">
             <h1 className="font-heading text-3xl font-bold text-navy mb-2">
-              Industrial Roof Mount Products
+              NPRM Roof Mounts & Products
             </h1>
             <p className="text-slate-600 text-lg">
-              Browse our complete collection of non-penetrating roof mounting solutions. UK manufactured. Galvanised to BS EN ISO 1461.
+              Browse our NPRM (non-penetrating roof mount) systems, made in the UK from galvanised S355 steel.
             </p>
-            <div className="mt-4 space-y-2">
-              <h2 className="text-xl font-semibold text-slate-700">Available Products:</h2>
-              <ul className="text-slate-600 space-y-1">
-                <li>• Professional 1.25M Roof Mount Kit - Compact industrial mounting solution</li>
-                <li>• Professional 2.5M Roof Mount Kit - Heavy-duty commercial mounting system</li>
-                <li>• Compact Mini Mount Kit - Space-saving mounting for smaller applications</li>
-              </ul>
-            </div>
           </div>
 
           {/* Controls */}
-          <div className="flex justify-end items-center gap-4 mb-8">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-slate-500">
+              {isLoading ? "Loading products..." : `${products.length} products`}
+            </p>
             <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger className="w-48">
                 <SelectValue placeholder="Sort by" />
@@ -81,12 +75,18 @@ export default function Products() {
 
             <div className="flex border rounded-md">
               <button
+                type="button"
+                aria-label="Grid view"
+                aria-pressed={viewMode === "grid"}
                 onClick={() => setViewMode("grid")}
                 className={`p-2 ${viewMode === "grid" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
               >
                 <Grid className="h-4 w-4" />
               </button>
               <button
+                type="button"
+                aria-label="List view"
+                aria-pressed={viewMode === "list"}
                 onClick={() => setViewMode("list")}
                 className={`p-2 ${viewMode === "list" ? "bg-primary text-white" : "bg-white text-slate-600"}`}
               >
@@ -97,8 +97,8 @@ export default function Products() {
 
           {/* Product Grid */}
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[...Array(3)].map((_, i) => (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {[...Array(4)].map((_, i) => (
                 <div key={i} className="bg-white rounded-lg p-4 animate-pulse">
                   <div className="h-48 bg-slate-200 rounded mb-4"></div>
                   <div className="h-4 bg-slate-200 rounded mb-2"></div>

@@ -1,12 +1,13 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useSEO } from "@/hooks/useSEO";
+import { SITE_URL } from "@/lib/seo";
 
 export default function Privacy() {
   useSEO({
     title: "Privacy Policy | RMS Roof Mount Systems",
     description: "Privacy policy for RMS Roof Mount Systems - how we collect, use, and protect your personal information.",
-    canonicalUrl: "https://roofmount.co.uk/privacy"
+    canonicalUrl: `${SITE_URL}/privacy`
   });
 
   return (
@@ -87,7 +88,7 @@ export default function Privacy() {
                 For any privacy-related enquiries, please contact us at:
               </p>
               <ul className="list-none text-slate-700 mb-4">
-                <li><strong>Email:</strong> sales@roofmount.co.uk</li>
+                <li><strong>Email:</strong> sales@roofmountshop.co.uk</li>
                 <li><strong>Phone:</strong> 0161 234 5678</li>
               </ul>
             </div>
