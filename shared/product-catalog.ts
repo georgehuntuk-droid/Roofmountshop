@@ -50,7 +50,7 @@ export const PRODUCT_CATALOG: Product[] = [
     sku: "RMS-HD",
     description: "Extra-heavy-duty roof mount for tall antenna arrays.",
     priceGBP: 0,
-    imageUrl: "/attached_assets/d8fbe1ec509b8cd4e091920c03f59f2f_1772666634981.png",
+    imageUrl: "/attached_assets/image-dc45711d-44ce-41c4-836d-6bc0abaad5d7_1772667192613.avif",
     loadCapacity: "Approx. 350 kg",
     material: "S355 structural grade steel",
     size: "2000mm x 2000mm",

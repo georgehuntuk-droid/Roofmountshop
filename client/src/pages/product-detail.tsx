@@ -19,7 +19,7 @@ import type { Product } from "@shared/schema";
 import roofMount125Image from "@assets/Generated_Image_November_25_2025_-_3_42AM_1764036937861.jpeg";
 import roofMount25mImage from "@assets/Generated_Image_November_25_2025_-_2_06AM_1764030714520.jpeg";
 import miniMountImage from "@assets/Generated_Image_November_25_2025_-_4_08AM_1764036937860.jpeg";
-import hdRoofMountImage from "@assets/d8fbe1ec509b8cd4e091920c03f59f2f_1772666634981.png";
+import hdRoofMountImage from "@assets/image-dc45711d-44ce-41c4-836d-6bc0abaad5d7_1772667192613.avif";
 
 import roofMount25mVideo from "@assets/generated-video-9a2a640d-631d-41d7-a7a6-c3baca09c36f_1764031902151.mp4";
 
